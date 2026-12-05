@@ -1,0 +1,167 @@
+.gitignore
+  s_93adc12692c6f0::t_babbcf909b3388 1-2
+assets/audio/accept.wav.import
+  s_93adc12692c6f0::t_ff8ca9107f6da7 1-24
+assets/audio/bayside-menu.ogg.import
+  s_93adc12692c6f0::t_5cce9e26f10e5b 1-19
+assets/audio/complete.wav.import
+  s_93adc12692c6f0::t_022c3da23208e0 1-24
+assets/audio/hover.wav.import
+  s_93adc12692c6f0::t_7cc032619a0159 1-24
+assets/bayside-key-art.webp.import
+  s_93adc12692c6f0::t_4dcfdfb7c29493 1-40
+assets/camera-icon.png.import
+  s_93adc12692c6f0::t_fdb811bd0308f5 1-40
+assets/fonts/BarlowCondensed-ExtraBoldItalic.ttf.import
+  s_93adc12692c6f0::t_2da0d128187bf9 1-36
+assets/fonts/DMSans.ttf.import
+  s_93adc12692c6f0::t_8e01993220647f 1-36
+assets/fonts/OFL-BarlowCondensed.txt
+  s_93adc12692c6f0::t_778ea1344ab1cf 1-93
+assets/fonts/OFL-DMSans.txt
+  s_93adc12692c6f0::t_32cdb32161a87e 1-93
+assets/slider-thumb.png.import
+  s_93adc12692c6f0::t_241d15e73809bc 1-40
+data/campaign.gd
+  s_93adc12692c6f0::t_e5ede6afed3627 1-8
+data/campaign.gd.uid
+  s_93adc12692c6f0::t_3a6c5d970191d5 1
+data/campaign.tres
+  s_93adc12692c6f0::t_98bfee0f8af975 1-120
+data/profile.gd
+  s_93adc12692c6f0::t_b401a0c9757e5a 1-125
+data/profile.gd.uid
+  s_93adc12692c6f0::t_ae065e46338f3a 1
+data/progression.gd
+  s_93adc12692c6f0::t_cb937ca9f42eeb 1-22
+data/progression.gd.uid
+  s_93adc12692c6f0::t_43d53ea2fb0803 1
+data/scenario.gd
+  s_93adc12692c6f0::t_dbe136e4466a00 1-11
+data/scenario.gd.uid
+  s_93adc12692c6f0::t_33b5f7b82410f4 1
+export_presets.cfg
+  s_93adc12692c6f0::t_859a1a6712a9c2 1-28
+game.gd
+  s_93adc12692c6f0::t_a9fb920a149965 1-289
+game.gd.uid
+  s_93adc12692c6f0::t_007ccca694d96e 1
+game.tscn
+  s_93adc12692c6f0::t_a0a26ecbaa76ff 1-68
+gameplay/cameraman.gd.uid
+  s_93adc12692c6f0::t_ed20c85ac066cf 1
+gameplay/cameraman.tscn
+  s_93adc12692c6f0::t_08e789e8c311ca 1-23
+gameplay/dex_standin.gd
+  s_93adc12692c6f0::t_09df71e625b302 1-43
+gameplay/dex_standin.gd.uid
+  s_93adc12692c6f0::t_c1275820eda47d 1
+gameplay/dex_standin.tscn
+  s_93adc12692c6f0::t_782d954977c1ab 1-14
+gameplay/practice_set.gd
+  s_93adc12692c6f0::t_e4a2b2bff5461b 1-179
+gameplay/practice_set.gd.uid
+  s_93adc12692c6f0::t_f7097ec5dda7d2 1
+gameplay/practice_set.tscn
+  s_93adc12692c6f0::t_458ebedb785684 1-30
+gameplay/scenario_world.gd
+  s_93adc12692c6f0::t_ff66e5f175fb76 1-13
+gameplay/scenario_world.gd.uid
+  s_93adc12692c6f0::t_eb7dc43e91c52e 1
+gameplay/set_geometry.gd
+  s_93adc12692c6f0::t_3567134088e88c 1-58
+gameplay/set_geometry.gd.uid
+  s_93adc12692c6f0::t_f4a98c69d84a9a 1
+project.godot
+  s_93adc12692c6f0::t_c736340097457c 1-58
+source_assets/design_references/DavidUploads_YouTube_Transcripts.md
+  s_d446e53bbf4f52::t_4afaf6f81a1b19 1-5049
+source_assets/design_references/Wii_Sports_Pranks_Art_Style_Guide.md
+  s_d446e53bbf4f52::t_3d132b30f62774 1-78
+source_assets/design_references/Wii_Sports_Pranks_Game_Concept.md
+  s_d446e53bbf4f52::t_a97569d9f699eb 1-84
+source_assets/design_references/Wii_Sports_Pranks_Story_Mode_Revised_v3.md
+  s_d446e53bbf4f52::t_785020b4e0d5ef 1-581
+source_assets/design_references/Zachcray_YouTube_Transcripts.md
+  s_d446e53bbf4f52::t_d7193c4c8bb86e 1-41404
+tests/campaign_smoke.gd
+  s_93adc12692c6f0::t_61a4d750ae6ce0 1-182
+tests/campaign_smoke.gd.uid
+  s_93adc12692c6f0::t_893b2a4562dba4 1
+tests/campaign_smoke.tscn
+  s_93adc12692c6f0::t_1cc3be5f3c87ea 1-10
+ui/backdrop.gd
+  s_93adc12692c6f0::t_a03893255ed202 1-19
+ui/backdrop.gd.uid
+  s_93adc12692c6f0::t_a2307521a219d5 1
+ui/dialog.gd
+  s_93adc12692c6f0::t_97ff9a55b6701d 1-57
+ui/dialog.gd.uid
+  s_93adc12692c6f0::t_fa106e91daf58a 1
+ui/display_options.gd
+  s_93adc12692c6f0::t_7335f8568b93a9 1-21
+ui/display_options.gd.uid
+  s_93adc12692c6f0::t_b74cf93b7f3a83 1
+ui/game_ui.gd.uid
+  s_93adc12692c6f0::t_7fc12a92c5ce63 1
+ui/kit.gd.uid
+  s_93adc12692c6f0::t_855ffe7d3bd991 1
+ui/main_menu.gd
+  s_93adc12692c6f0::t_87dcf0907e72ff 1-174
+ui/main_menu.gd.uid
+  s_93adc12692c6f0::t_245ed02d60d318 1
+ui/recording_badge.gd
+  s_93adc12692c6f0::t_09f8b1fe9dc87d 1-17
+ui/recording_badge.gd.uid
+  s_93adc12692c6f0::t_7562234de84230 1
+ui/recording_hud.gd
+  s_93adc12692c6f0::t_c10770741dce7a 1-75
+ui/recording_hud.gd.uid
+  s_93adc12692c6f0::t_bfc18b52aa84bf 1
+ui/scenario_card.gd
+  s_93adc12692c6f0::t_54fb0de6b6da79 1-68
+ui/scenario_card.gd.uid
+  s_93adc12692c6f0::t_16cc9367ebfb5f 1
+ui/scenario_menu.gd
+  s_93adc12692c6f0::t_d1c60b9f5c0c35 1-84
+ui/scenario_menu.gd.uid
+  s_93adc12692c6f0::t_6d370ec6bfd1e9 1
+ui/scenario_thumbnail.gd
+  s_93adc12692c6f0::t_e22c326b18e3d6 1-113
+ui/scenario_thumbnail.gd.uid
+  s_93adc12692c6f0::t_7e7a51267b19cd 1
+ui/scene_slate.gd
+  s_93adc12692c6f0::t_1986d8d9f749f7 1-76
+ui/scene_slate.gd.uid
+  s_93adc12692c6f0::t_0febdadbf12fb4 1
+ui/settings_menu.gd
+  s_93adc12692c6f0::t_ca48c3c6ed6486 1-90
+ui/settings_menu.gd.uid
+  s_93adc12692c6f0::t_f59fa654beb0ba 1
+ui/viewfinder.gd.uid
+  s_93adc12692c6f0::t_4304e32f7b2150 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9efbab99f6dbe7a33c033468a9757e124775108c",
+  "prompts": {},
+  "sessions": {
+    "s_93adc12692c6f0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a247f7-e18c-7a90-aabd-c4f8d9bde773",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    },
+    "s_d446e53bbf4f52": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2482b-5ddc-7321-b984-5ad7613fbb96",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    }
+  }
+}
