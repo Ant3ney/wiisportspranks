@@ -1,0 +1,16 @@
+# Campaign and saves
+
+Read this when adding a playable scenario, changing scenario order, or working on progression and profile data.
+
+## Scenario scene contract
+
+- Campaign array order sets menu numbering and the predecessor used for sequential unlocking. Each `ScenarioData.id` is a stable save key. Changing a title leaves its completion intact. Changing an ID requires migrating any existing completion entries for that ID. [Campaign catalogue](../data/campaign.tres) · [Scenario resource](../data/scenario.gd)
+- Assign the scenario's `scene` in the campaign catalogue. The root extends `ScenarioWorld` and provides a `PlayerSpawn` child of type `Marker3D`. The game calls `configure()` before adding the world to the stage, then instantiates the shared cameraman at the marker's global transform. An unassigned scene uses the shared practice set. [World contract](../gameplay/scenario_world.gd) · [Scene loading](../game.gd)
+- Emit `succeeded` or `failed` from the scenario world. The game defers those callbacks and accepts them only from the active world during play or pause. The `show_development_controls` property exposes the temporary outcome buttons in Pause. [Outcome handling](../game.gd)
+
+## Progression and persistence
+
+- A scenario is available if it is first, already completed, immediately after a completed scenario, or covered by Unlock All. The Unlock All flag persists independently of completions. Reordering scenarios can change what an existing completion unlocks. [Progression rules](../data/progression.gd)
+- `Profile` owns campaign progress and player settings. It writes a `ConfigFile` to `user://profile.cfg.tmp` and renames it to `user://profile.cfg`. Success saves before the ending slate. Failure preserves earned progress. Volume and sensitivity apply immediately and save after a short debounce. [Profile autoload](../data/profile.gd) · [Game outcomes](../game.gd)
+
+The `campaign` and `relaunch` smoke modes use the same temporary profile. Run the `unlock` and `unlock-relaunch` pair with a separate clean profile. [Smoke test commands](../README.md#smoke-test) · [Smoke test cases](../tests/campaign_smoke.gd)

@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://gameplay/cameraman.gd" id="1"]
+
+[sub_resource type="CapsuleShape3D" id="Capsule"]
+radius = 0.32
+height = 1.65
+
+[node name="Cameraman" type="CharacterBody3D"]
+motion_mode = 0
+floor_snap_length = 0.25
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.825, 0)
+shape = SubResource("Capsule")
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 1.57, 0)
+current = true
+fov = 70.0
+near = 0.06
+far = 100.0

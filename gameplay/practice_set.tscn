@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://gameplay/practice_set.gd" id="1"]
+[ext_resource type="PackedScene" path="res://gameplay/dex_standin.tscn" id="2"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.46, 0.77, 0.98, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.88, 0.95, 1, 1)
+ambient_light_energy = 0.65
+reflected_light_source = 2
+
+[node name="PracticeSet" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-53, -28, 0)
+light_color = Color(1, 0.94, 0.83, 1)
+light_energy = 1.0
+shadow_enabled = false
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+position = Vector3(0, 0.03, 6.5)
+
+[node name="DexDaring" parent="." instance=ExtResource("2")]
+position = Vector3(0.1, 0, 1.4)
