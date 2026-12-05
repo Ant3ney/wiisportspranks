@@ -1,0 +1,22 @@
+project.godot
+  h_3c21c3d8302352 2-8,17,37-38,42-43,47-48,52-53,57-58,62-63
+"source_assets/character_models/Dex Daring Character Reference Sheet.png.import"
+  h_3c21c3d8302352 1-40
+"source_assets/character_models/James Park — the producer-2.png.import"
+  h_3c21c3d8302352 1-40
+"source_assets/character_models/Low-poly cameraman reference sheet.png.import"
+  h_3c21c3d8302352 1-40
+"source_assets/character_models/Officer Daniel Bell character sheet (1).png.import"
+  h_3c21c3d8302352 1-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0cedc870ee062f5cf6cdfeab54dd04f64847727a",
+  "prompts": {},
+  "humans": {
+    "h_3c21c3d8302352": {
+      "author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    }
+  }
+}
