@@ -57,7 +57,9 @@ func _init(take: BaysideTake, rules: FilmingAngerRules) -> void:
 	_rules = rules
 
 
-func accept_bump(actor: BaysideCastActor, effort: float, speed: float, deliberate := false) -> float:
+func accept_bump(
+	actor: BaysideCastActor, effort: float, speed: float, deliberate := false
+) -> float:
 	if stage >= Stage.ARREST:
 		return 0.0
 	var bump := _bumps.get(actor) as Bumps

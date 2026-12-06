@@ -112,7 +112,9 @@ func start_recording() -> void:
 	_player.camera.make_current()
 	if not _roll and not free_play:
 		direction_changed.emit(
-			"Film the action.", "WASD to move. Scroll to zoom. Hold LMB to grab, RMB to throw.", -1.0
+			"Film the action.",
+			"WASD to move. Scroll to zoom. Hold LMB to grab, RMB to throw.",
+			-1.0
 		)
 	_roll = true
 

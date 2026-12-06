@@ -140,14 +140,21 @@ func on_hand_contact(body: PhysicsBody3D, action: CameramanHands.Action) -> void
 		var strength := rules.cart_bump * (1.45 if thrown else 0.60)
 		var owner := _cart_owner(body)
 		var at := body.center()
-		if not owner.is_empty() and not _perception(_take._shoppers.actor(owner), at, 5.0, body.get_rid()):
+		if (
+			not owner.is_empty()
+			and not _perception(_take._shoppers.actor(owner), at, 5.0, body.get_rid())
+		):
 			owner = ""
 		_hand_on_object(body, at, cause, strength, owner)
 	elif body is RigidBody3D:
 		var thrown := action == Hand.THROW
 		var cause := "hands_item_throw" if thrown else "hands_item_grab"
 		var strength := rules.item_throw if thrown else rules.item_grab
-		var at := body.global_position if thrown else _take._player.camera.global_position.lerp(body.global_position, 0.44)
+		var at := (
+			body.global_position
+			if thrown
+			else _take._player.camera.global_position.lerp(body.global_position, 0.44)
+		)
 		_hand_on_object(body, at, cause, strength)
 
 
@@ -235,7 +242,17 @@ func _record_impact(
 	guard: BaysideIntervention.Dispatch = null
 ) -> void:
 	var key := body.get_instance_id()
-	if cause not in ["bump", "hands_grab", "hands_pull", "hands_shove", "hands_cart_shove", "hands_item_throw"]:
+	if (
+		cause
+		not in [
+			"bump",
+			"hands_grab",
+			"hands_pull",
+			"hands_shove",
+			"hands_cart_shove",
+			"hands_item_throw"
+		]
+	):
 		if now - _contact_at.get(key, -INF) < rules.impact_cooldown:
 			return
 		if (

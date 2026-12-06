@@ -55,8 +55,12 @@ class Complaint:
 	var queued_at: float
 
 	func _init(
-		speaker: BaysideCastActor, shopper_id: String, severity: FilmingAngerRules.Tier,
-		why: String, who: String, now: float
+		speaker: BaysideCastActor,
+		shopper_id: String,
+		severity: FilmingAngerRules.Tier,
+		why: String,
+		who: String,
+		now: float
 	) -> void:
 		actor = speaker
 		id = shopper_id
@@ -435,18 +439,27 @@ func _complaint_ready() -> bool:
 		return false
 	var actor := _complaint.actor
 	var wait := _now - _complaint.queued_at
-	if not is_instance_valid(actor) or wait > 7.0 or actor.position.distance_to(_take._player.position) > 5.5:
+	if (
+		not is_instance_valid(actor)
+		or wait > 7.0
+		or actor.position.distance_to(_take._player.position) > 5.5
+	):
 		_complaint = null
 		return false
 	if actor.using_device() or actor == _take._conflict._striker:
 		return false
 	if HAND_PRIORITY.has(_complaint.cause):
-		return _take._can_pause_for_contact() and (
-			(not actor.speaking() and not _take._dialogue.talking())
-			or (wait >= 0.55 and _take._dialogue.talking())
+		return (
+			_take._can_pause_for_contact()
+			and (
+				(not actor.speaking() and not _take._dialogue.talking())
+				or (wait >= 0.55 and _take._dialogue.talking())
+			)
 		)
-	return _take._story_can_pause() and not actor.speaking() and (
-		not _take._dialogue.talking() or wait >= _rules.story_yield_seconds
+	return (
+		_take._story_can_pause()
+		and not actor.speaking()
+		and (not _take._dialogue.talking() or wait >= _rules.story_yield_seconds)
 	)
 
 

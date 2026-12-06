@@ -107,7 +107,13 @@ func _physics_process(delta: float) -> void:
 
 
 func _notification(what: int) -> void:
-	if hands and what in [NOTIFICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_EXIT_TREE]:
+	if (
+		hands
+		and (
+			what
+			in [NOTIFICATION_PAUSED, NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_EXIT_TREE]
+		)
+	):
 		hands.release()
 
 
