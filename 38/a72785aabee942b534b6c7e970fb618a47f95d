@@ -1,0 +1,1243 @@
+gameplay/cameraman_effects.gd
+  s_24394d9f972263::t_65ef565600eae2 1-123
+gameplay/filming/anger_rules.gd
+  s_490f69399a09b1::t_5f059de75c4c1e 32-36
+  s_490f69399a09b1::t_5df183de0396f4 23-26
+gameplay/cameraman_audio.gd
+  s_24394d9f972263::t_584ad0f7c7a3b2 1-81
+data/bayside/cart_encounters.json
+  s_490f69399a09b1::t_1756bf97582bc7 1,402-403
+  s_490f69399a09b1::t_465a27c3a42d74 2-401
+source_assets/level_01/render_audio.py
+  s_490f69399a09b1::t_49280a9e8a0d36 324-325
+  s_490f69399a09b1::t_cd65397ba4ef86 321-322
+  s_490f69399a09b1::t_4748615ed732dd 44,54,331-349,356,374-378
+  s_490f69399a09b1::t_a7491dcb238fef 355
+gameplay/bayside/authority_routes.gd
+  s_490f69399a09b1::t_09dcab18c49508 8-10
+  s_490f69399a09b1::t_2514e4c2507ab3 7,17-21,25-32,50-67,73,94,109-110
+  s_490f69399a09b1::t_c3cd889b523d13 111-112
+gameplay/filming/conversation.gd
+  s_490f69399a09b1::t_3f78488c2002c5 100-106
+  s_490f69399a09b1::t_4a7a6df515188c 32,144
+  s_490f69399a09b1::t_94e15c9a4ec4f2 179
+  s_490f69399a09b1::t_d0fb09c499d419 91-99
+  s_490f69399a09b1::t_3d3c1471933db9 49
+  s_490f69399a09b1::t_49280a9e8a0d36 180-181
+  s_490f69399a09b1::t_eb9c1a6c5fc2ed 145
+ai_context/bayside-audio.md
+  s_490f69399a09b1::t_09f086e267f61a 14
+  s_490f69399a09b1::t_7249b15d362a65 13
+  s_24394d9f972263::t_8de702e6e89836 6
+gameplay/bayside/player_conflict.gd
+  s_490f69399a09b1::t_3411f8095b4150 29,206-207,210
+  s_24394d9f972263::t_1686fb587af248 303,305-308
+  s_490f69399a09b1::t_b0eb59de804597 106,193-195
+  s_490f69399a09b1::t_5df183de0396f4 27-28,76-77,80-81,91,93-94,104-105,181-192,196-205,208-209,213-214
+  s_490f69399a09b1::t_5f059de75c4c1e 44,60,70,72,115,128-144,236,247-251
+  s_490f69399a09b1::t_a7491dcb238fef 211-212
+  s_490f69399a09b1::t_109b0f38dd95dd 215-216,252-253
+gameplay/bayside/level_01.tscn
+  s_490f69399a09b1::t_645fadde2b623e 12
+tests/campaign_smoke.gd
+  s_24394d9f972263::t_8de702e6e89836 214-215
+  s_24394d9f972263::t_de42b316100d38 151,156,162-163,174,197,220,289-291,293,297-298,302-303,311,314,319-320,332-371
+  s_24394d9f972263::t_c613d4cd055813 47-51,152-153,175-176,184-185,193,198-199,237-238,240-242,247
+  s_24394d9f972263::t_264103903a3f6e 372-373
+gameplay/bayside/intervention.gd
+  s_490f69399a09b1::t_bbdf5b8f46edcd 71,94,99,134-135,231-234,421-423,425-428,679-681,683,724-735
+  s_490f69399a09b1::t_81310215d7be52 83,213,415-420,489
+  s_490f69399a09b1::t_b0eb59de804597 21,276-277,619
+  s_490f69399a09b1::t_a7491dcb238fef 93,133,168-172,190-191,388,722-723
+  s_490f69399a09b1::t_2514e4c2507ab3 609-610,612-618,620-623
+  s_490f69399a09b1::t_adb22ead156113 10-18,49-68,81,142,196,201-203,207-212,214-216,284-285,424,429-450,473-483,487-488,490,492-493,495-496,498-499,501-508,512-527,530-531,639-641
+  s_490f69399a09b1::t_f0a872d0cb63e0 576-579
+  s_490f69399a09b1::t_8ce8a06573e148 217-218,736-737
+tests/level_01_smoke.gd
+  s_490f69399a09b1::t_30f374ec179903 20
+  s_490f69399a09b1::t_14e98a128a3b74 464-468
+gameplay/bayside/level_02.gd
+  s_490f69399a09b1::t_49280a9e8a0d36 471-472
+  s_490f69399a09b1::t_f0a872d0cb63e0 17-18,91-95,108,146-150,220-222,476,480-484,488-489
+README.md
+  s_490f69399a09b1::t_d7f89292505ac9 41,57-65,72
+gameplay/bayside/harassment.gd
+  s_490f69399a09b1::t_49280a9e8a0d36 22,36,48-49,66,72,130,136,167,198,201-203,322,330-333,339,354-360
+  s_490f69399a09b1::t_1c78badd72b684 81-85,373-376,378-379
+  s_490f69399a09b1::t_15ed417e364f36 1-21,23-35,37-47,52-65,67-71,73-79,86-94,99,106-115,117-129,131-135,137-166,168-197,199-200,204-227,234-321,323-329,334-338,340-353,361-372,380-383,389-406
+  s_490f69399a09b1::t_94e15c9a4ec4f2 50-51,80,95-98,100-105,228-233,377,384-388
+  s_490f69399a09b1::t_b0eb59de804597 116
+gameplay/bayside/level_02.tscn
+  s_490f69399a09b1::t_645fadde2b623e 12
+gameplay/cameraman.tscn
+  s_24394d9f972263::t_1686fb587af248 5-7,17,21-24,36-38,45,67,69,71,73,81-103,112-114
+  s_24394d9f972263::t_584ad0f7c7a3b2 1,8-10,46-62,64-65
+  s_24394d9f972263::t_3d6a7f42673b8b 66
+gameplay/cameraman.gd
+  s_24394d9f972263::t_584ad0f7c7a3b2 50,96-102,151,285
+  s_490f69399a09b1::t_81310215d7be52 81-84
+  s_490f69399a09b1::t_819cb581724f02 4-5,58,103-106,109-111,133
+  s_24394d9f972263::t_1686fb587af248 30,48-49,56-57,114,117-119,264,267,278,294-295,301-304
+  s_490f69399a09b1::t_c91d49cd098ea0 112-113
+gameplay/bayside/police_call.gd
+  s_490f69399a09b1::t_8ca3cb7614988b 1-84,88-92,97-105,109-118
+  s_490f69399a09b1::t_7c6c63a922e8ec 85-87
+  s_490f69399a09b1::t_5f059de75c4c1e 93-96
+  s_490f69399a09b1::t_1f6e170224a498 106-108
+gameplay/bayside/take_audio.gd
+  s_24394d9f972263::t_584ad0f7c7a3b2 162,244-248,251,253-256
+ai_context/first-day-on-the-job.md
+  s_490f69399a09b1::t_d7f89292505ac9 5,7
+tests/cart_pranks_smoke.gd
+  s_490f69399a09b1::t_72f6c9d9edbed7 4-43,54-62,64,84-87,108,125-134,142,157-168,172-195,199-201,210-211,219-228,233-236,241-250,255-292,296-307,314
+  s_490f69399a09b1::t_fb1356d258054f 229,231
+  s_490f69399a09b1::t_cb3f6ff844bf54 70-80,91-106,143-156,310-312
+  s_490f69399a09b1::t_d0bb2febceff11 63,169-171,196-198,202-209,212-218,230,232,237-240,251-254,293-295
+  s_490f69399a09b1::t_645fadde2b623e 44-53,135-136
+  s_490f69399a09b1::t_e6a473fb69b304 1-3
+  s_490f69399a09b1::t_8b7a87be7d6b29 65-69
+  s_490f69399a09b1::t_77574a11dbe674 81-83
+  s_490f69399a09b1::t_f03ef397a8fb83 88-90
+  s_490f69399a09b1::t_6f545204c703d5 107
+  s_490f69399a09b1::t_0d81b61660ef4d 109-111,122-124
+  s_490f69399a09b1::t_5e7708d2a1ff0c 137-141
+  s_490f69399a09b1::t_9313e6cd6750aa 308-309
+  s_490f69399a09b1::t_768753a7b572c2 313
+  s_490f69399a09b1::t_d97c7576fc03d3 315-317
+  s_490f69399a09b1::t_42bcc5e9fd276a 112-121,318
+gameplay/bayside/cart_encounters.gd
+  s_490f69399a09b1::t_2dcec20a6e34ae 284
+  s_490f69399a09b1::t_34448342e8f33e 86-88,127-130,231-233,236,265,282-283,285,348,434,437-439,592
+  s_490f69399a09b1::t_62a12241ad8a28 1-19,21-45,47-50,54-70,75-85,89-122,133-145,148-155,158-193,197-202,204-218,221-230,234-235,237,239-254,256-264,266-281,286-332,336-347,349-368,375-389,392-423,425-433,435-436,440-441,445-463,469-478,480-482,484-487,493-500,502,515-523,526-531,537-540,543,547,558-569,573-591,593-601,603-625,635-667,669-761
+  s_490f69399a09b1::t_2ec16f7d81bf66 123-126,131-132,146-147,532-536,546,668
+  s_490f69399a09b1::t_4a2a5491c9c68b 51-52,333-335,464-468,479,483,488-492,501,503-514
+  s_490f69399a09b1::t_3f78488c2002c5 46,156-157,194-196,203,255,369-372,374,390-391,424,524-525,541-542,544-545,548-554,557,570-572,626-634
+  s_490f69399a09b1::t_3d3c1471933db9 53,219-220,373,602
+  s_490f69399a09b1::t_fb1356d258054f 20,71-74
+  s_490f69399a09b1::t_30f374ec179903 238,442-444
+  s_490f69399a09b1::t_d0bb2febceff11 555-556
+data/bayside/police_call_dialogue.json
+  s_490f69399a09b1::t_42c289e0588de8 15
+  s_490f69399a09b1::t_3285a67d3357d4 1-14,16-36
+gameplay/character_body.gd
+  s_490f69399a09b1::t_819cb581724f02 62,64
+ai_context/im-on-your-side-bro.md
+  s_490f69399a09b1::t_d7f89292505ac9 6-8
+gameplay/filming/anger.gd
+  s_490f69399a09b1::t_5df183de0396f4 83-93
+tests/level_02_smoke.gd
+  s_490f69399a09b1::t_30f374ec179903 23
+  s_490f69399a09b1::t_5fd22316accc3e 394-398
+gameplay/camera_damage.gdshader
+  s_24394d9f972263::t_65ef565600eae2 1-14
+gameplay/cameraman_hands.gd
+  s_490f69399a09b1::t_81310215d7be52 20-22,33-40,42-45,49,58-62,65-66,76-78,95,106-107
+  s_490f69399a09b1::t_819cb581724f02 1-19,23-32,41,46-48,50-57,63-64,67-75,79-94,96-105,108-168
+assets/audio/cameraman-sprint-breath.ogg.import
+  s_24394d9f972263::t_c613d4cd055813 15
+  s_24394d9f972263::t_67940c3069722a 1-14,16-19
+data/bayside/authority_dialogue.json
+  s_490f69399a09b1::t_030b1b84f3c6f0 22,24-25,27-28,33
+  s_490f69399a09b1::t_cd65397ba4ef86 23,26,29-32,46-66,114-116
+gameplay/bayside/cart_prank_cast.gd
+  s_490f69399a09b1::t_cb3f6ff844bf54 118-144
+  s_490f69399a09b1::t_2ec16f7d81bf66 96,103-104,146
+  s_490f69399a09b1::t_58fa1bc9797a10 1-55,63-65,67-72,74-82,84-95,105-114,116-117,145,147-157,161-163
+  s_490f69399a09b1::t_2d5c5ee81cd84c 56,62,97-102,158-160
+  s_490f69399a09b1::t_d663958bd8b1cd 57-61
+  s_490f69399a09b1::t_fb1356d258054f 66,73,83,115
+tests/escalation_smoke.gd
+  s_490f69399a09b1::t_1c78badd72b684 237-242,254-255,263-264,301-303,309-315,334-337,349
+  s_490f69399a09b1::t_65d195e7c05e1e 44-45,297-300,367-379,383-391,395,403-406,410-411,415-420,428,432-444,448-451,466-470
+  s_490f69399a09b1::t_824a726e8efcdf 42-43,218-236,243-253,256-262,265-296,304-308,316-333,338-348,350-366
+  s_490f69399a09b1::t_2c2ee5bc022c9a 21,30-34,762-765,768-770,772-774,790
+  s_490f69399a09b1::t_2ce72c21d3c1df 380-382,392-394,396-402,407-409,412-414,421-427,429-431,445-447,452-465
+  s_490f69399a09b1::t_d0bb2febceff11 766-767
+  s_490f69399a09b1::t_6bf7f179951d87 471-472
+ai_context/index.md
+  s_490f69399a09b1::t_d7f89292505ac9 13-14
+ai_context/bayside-escalation.md
+  s_490f69399a09b1::t_3411f8095b4150 21-23,31,40
+  s_490f69399a09b1::t_09f086e267f61a 14,33,38
+ai_context/game-flow.md
+  s_24394d9f972263::t_e06b73b60dfffe 34
+  s_24394d9f972263::t_8de702e6e89836 28-29,32,36
+  s_24394d9f972263::t_fac1152fc89d50 33
+gameplay/bayside/level_01.gd
+  s_490f69399a09b1::t_f0a872d0cb63e0 70-74,88,117-121,201-203,274-275,302,306,310-311
+  s_490f69399a09b1::t_2d5c5ee81cd84c 5-16
+gameplay/bayside/shoppers.gd
+  s_490f69399a09b1::t_d0fb09c499d419 137-139,265,271
+  s_490f69399a09b1::t_2d5c5ee81cd84c 259-264
+  s_490f69399a09b1::t_0a8e5c94dff053 59,149,231,357-359,361-363
+gameplay/bayside/escalation.gd
+  s_490f69399a09b1::t_c20f4a53e77e5a 98,108,127-128,494-495
+  s_490f69399a09b1::t_5f059de75c4c1e 8,92,119,132-144,146-150,152-159,162-178,180-182,184-188,190-198,200-209,238,483-484
+  s_490f69399a09b1::t_81310215d7be52 145,151,160-161,179,183,189,199
+  s_490f69399a09b1::t_49280a9e8a0d36 129
+  s_490f69399a09b1::t_a7491dcb238fef 515-517,519-520,548-555
+  s_490f69399a09b1::t_9430c2b5238627 130-131,556-557
+gameplay/bayside/shopping_cart.gd
+  s_490f69399a09b1::t_e654926243c299 9,47
+  s_490f69399a09b1::t_2dcec20a6e34ae 25,86,99-125,134,147,162,199-200
+gameplay/bayside/cast_actor.gd
+  s_490f69399a09b1::t_4a7a6df515188c 127,339,342-347
+  s_490f69399a09b1::t_720094586e78ed 323-324,340-341
+  s_490f69399a09b1::t_2dcec20a6e34ae 422-424
+  s_24394d9f972263::t_4ec1d5adc7725d 348-349
+gameplay/zoom_defocus.gdshader
+  s_24394d9f972263::t_65ef565600eae2 6-7,10-20
+assets/audio/camera-zoom-in.ogg.import
+  s_24394d9f972263::t_de42b316100d38 15
+  s_24394d9f972263::t_385539cc046c2a 1-14,16-19
+gameplay/bayside/take.gd
+  s_490f69399a09b1::t_81310215d7be52 114-116
+  s_490f69399a09b1::t_f0a872d0cb63e0 11,21,45-46,76-77,158-161,296,309-310,352-353
+  s_490f69399a09b1::t_645fadde2b623e 10
+  s_490f69399a09b1::t_2514e4c2507ab3 149,186-194
+  s_490f69399a09b1::t_4a7a6df515188c 30-31,71-72,136,156,170,174-185
+  s_24394d9f972263::t_584ad0f7c7a3b2 96,383
+  s_490f69399a09b1::t_bbdf5b8f46edcd 284-288
+  s_490f69399a09b1::t_5f059de75c4c1e 99
+  s_490f69399a09b1::t_8a0b433a3acd6e 195-196
+ai_context/bayside-cart-pranks.md
+  s_490f69399a09b1::t_d7f89292505ac9 1-9,11-13
+  s_490f69399a09b1::t_4748615ed732dd 10
+gameplay/bayside/shelf_stock.gd
+  s_490f69399a09b1::t_2dcec20a6e34ae 8,77-99,135-141,168
+assets/audio/camera-zoom-out.ogg.import
+  s_24394d9f972263::t_de42b316100d38 15
+  s_490f69399a09b1::t_1a52d4755c66f3 1-14,16-19
+project.godot
+  s_490f69399a09b1::t_819cb581724f02 68-75
+assets/audio/bayside/authority/dynamic_bump_help_guard.ogg.import
+  s_490f69399a09b1::t_8dfba1fc991835 1-19
+assets/audio/bayside/authority/dynamic_bump_help_lena.ogg.import
+  s_490f69399a09b1::t_505bd48cd3bd6a 1-19
+assets/audio/bayside/cart_encounters/about_to_leave_01_bella.ogg.import
+  s_490f69399a09b1::t_5eaeba0f63cd4e 1-19
+assets/audio/bayside/cart_encounters/about_to_leave_01_roger.ogg.import
+  s_490f69399a09b1::t_95a95aa3e4fe1a 1-19
+assets/audio/bayside/cart_encounters/about_to_leave_02.ogg.import
+  s_490f69399a09b1::t_6b7567def45fa4 1-19
+assets/audio/bayside/cart_encounters/about_to_leave_03_bella.ogg.import
+  s_490f69399a09b1::t_564fc7e55f641b 1-19
+assets/audio/bayside/cart_encounters/about_to_leave_03_roger.ogg.import
+  s_490f69399a09b1::t_34ae7e6ed91ccc 1-19
+assets/audio/bayside/cart_encounters/about_to_leave_04.ogg.import
+  s_490f69399a09b1::t_7a9601f7dc602b 1-19
+assets/audio/bayside/cart_encounters/about_to_leave_05_bella.ogg.import
+  s_490f69399a09b1::t_93a029e8467127 1-19
+assets/audio/bayside/cart_encounters/about_to_leave_05_roger.ogg.import
+  s_490f69399a09b1::t_bc3c67ac3df613 1-19
+assets/audio/bayside/cart_encounters/about_to_leave_06.ogg.import
+  s_490f69399a09b1::t_a6021609605d44 1-19
+assets/audio/bayside/cart_encounters/apology_take_01_sarah.ogg.import
+  s_490f69399a09b1::t_5bf3594fb9fb4c 1-19
+assets/audio/bayside/cart_encounters/apology_take_01_will.ogg.import
+  s_490f69399a09b1::t_b264c5a7cca47c 1-19
+assets/audio/bayside/cart_encounters/apology_take_02.ogg.import
+  s_490f69399a09b1::t_da6d19a2b0ff5c 1-19
+assets/audio/bayside/cart_encounters/apology_take_03_sarah.ogg.import
+  s_490f69399a09b1::t_130b5928c708d8 1-19
+assets/audio/bayside/cart_encounters/apology_take_03_will.ogg.import
+  s_490f69399a09b1::t_9bf59c3fb417a5 1-19
+assets/audio/bayside/cart_encounters/apology_take_04.ogg.import
+  s_490f69399a09b1::t_65ead8e86ecf3e 1-19
+assets/audio/bayside/cart_encounters/apology_take_05_sarah.ogg.import
+  s_490f69399a09b1::t_fc71aba5c861a3 1-19
+assets/audio/bayside/cart_encounters/apology_take_05_will.ogg.import
+  s_490f69399a09b1::t_5acf9ed784a451 1-19
+assets/audio/bayside/cart_encounters/apology_take_06.ogg.import
+  s_490f69399a09b1::t_5139616509c1d5 1-19
+assets/audio/bayside/cart_encounters/call_button_01_bella.ogg.import
+  s_490f69399a09b1::t_1d21609a7c41df 1-19
+assets/audio/bayside/cart_encounters/call_button_01_sarah.ogg.import
+  s_490f69399a09b1::t_2c2d048a5ab9c4 1-19
+assets/audio/bayside/cart_encounters/call_button_02.ogg.import
+  s_490f69399a09b1::t_67abebe6dd8e23 1-19
+assets/audio/bayside/cart_encounters/call_button_03_bella.ogg.import
+  s_490f69399a09b1::t_f05687c82ed4f7 1-19
+assets/audio/bayside/cart_encounters/call_button_03_sarah.ogg.import
+  s_490f69399a09b1::t_a18f8c30b268c5 1-19
+assets/audio/bayside/cart_encounters/call_button_04.ogg.import
+  s_490f69399a09b1::t_d2dbd441f1d4fd 1-19
+assets/audio/bayside/cart_encounters/call_button_05_bella.ogg.import
+  s_490f69399a09b1::t_5081f98806b927 1-19
+assets/audio/bayside/cart_encounters/call_button_05_sarah.ogg.import
+  s_490f69399a09b1::t_957e012b65faef 1-19
+assets/audio/bayside/cart_encounters/call_button_06.ogg.import
+  s_490f69399a09b1::t_39f45152952c20 1-19
+assets/audio/bayside/cart_encounters/camera_return_01_roger.ogg.import
+  s_490f69399a09b1::t_92a8a288d49a16 1-19
+assets/audio/bayside/cart_encounters/camera_return_01_sarah.ogg.import
+  s_490f69399a09b1::t_79d5621107caf4 1-19
+assets/audio/bayside/cart_encounters/camera_return_02.ogg.import
+  s_490f69399a09b1::t_68a397da76bace 1-19
+assets/audio/bayside/cart_encounters/camera_return_03_roger.ogg.import
+  s_490f69399a09b1::t_88473ade6bad26 1-19
+assets/audio/bayside/cart_encounters/camera_return_03_sarah.ogg.import
+  s_490f69399a09b1::t_7cb9f3199a7a0e 1-19
+assets/audio/bayside/cart_encounters/camera_return_04.ogg.import
+  s_490f69399a09b1::t_039c274b8d8b12 1-19
+assets/audio/bayside/cart_encounters/camera_return_05_roger.ogg.import
+  s_490f69399a09b1::t_4d53a1b25a152e 1-19
+assets/audio/bayside/cart_encounters/camera_return_05_sarah.ogg.import
+  s_490f69399a09b1::t_037fd3a0bfafee 1-19
+assets/audio/bayside/cart_encounters/camera_return_06.ogg.import
+  s_490f69399a09b1::t_bdf5f7f9a841ea 1-19
+assets/audio/bayside/cart_encounters/clerk_crosses_01_bella.ogg.import
+  s_490f69399a09b1::t_8c742992e38bb9 1-19
+assets/audio/bayside/cart_encounters/clerk_crosses_01_sarah.ogg.import
+  s_490f69399a09b1::t_a420cf1d0e4241 1-19
+assets/audio/bayside/cart_encounters/clerk_crosses_02.ogg.import
+  s_490f69399a09b1::t_e0e608377489a1 1-19
+assets/audio/bayside/cart_encounters/clerk_crosses_03.ogg.import
+  s_490f69399a09b1::t_dbfa7d2a819015 1-19
+assets/audio/bayside/cart_encounters/clerk_crosses_04.ogg.import
+  s_490f69399a09b1::t_c4cc1512baf340 1-19
+assets/audio/bayside/cart_encounters/clerk_crosses_05.ogg.import
+  s_490f69399a09b1::t_549857f7cfb5ff 1-19
+assets/audio/bayside/cart_encounters/clerk_crosses_06.ogg.import
+  s_490f69399a09b1::t_365f115160b4e9 1-19
+assets/audio/bayside/cart_encounters/clerk_crosses_07_bella.ogg.import
+  s_490f69399a09b1::t_fad19c9ba77f2a 1-19
+assets/audio/bayside/cart_encounters/clerk_crosses_07_sarah.ogg.import
+  s_490f69399a09b1::t_e5921b37d35b85 1-19
+assets/audio/bayside/cart_encounters/eggs_01_bella.ogg.import
+  s_490f69399a09b1::t_b45f865abc344c 1-19
+assets/audio/bayside/cart_encounters/eggs_01_sarah.ogg.import
+  s_490f69399a09b1::t_82b1c1f2e6e8d5 1-19
+assets/audio/bayside/cart_encounters/eggs_01_will.ogg.import
+  s_490f69399a09b1::t_120f3d71da8fac 1-19
+assets/audio/bayside/cart_encounters/eggs_02.ogg.import
+  s_490f69399a09b1::t_428271943fdfa6 1-19
+assets/audio/bayside/cart_encounters/eggs_03_bella.ogg.import
+  s_490f69399a09b1::t_d450bd8ceb7d12 1-19
+assets/audio/bayside/cart_encounters/eggs_03_sarah.ogg.import
+  s_490f69399a09b1::t_fddea6dd1cdfdf 1-19
+assets/audio/bayside/cart_encounters/eggs_03_will.ogg.import
+  s_490f69399a09b1::t_95daaeea34a894 1-19
+assets/audio/bayside/cart_encounters/eggs_04.ogg.import
+  s_490f69399a09b1::t_2f13d258ca5940 1-19
+assets/audio/bayside/cart_encounters/eggs_05_bella.ogg.import
+  s_490f69399a09b1::t_8692a7be2c6c08 1-19
+assets/audio/bayside/cart_encounters/eggs_05_sarah.ogg.import
+  s_490f69399a09b1::t_2291ea9a389ce8 1-19
+assets/audio/bayside/cart_encounters/eggs_05_will.ogg.import
+  s_490f69399a09b1::t_cbf9fc7e460728 1-19
+assets/audio/bayside/cart_encounters/eggs_06.ogg.import
+  s_490f69399a09b1::t_bd57629ae4b912 1-19
+assets/audio/bayside/cart_encounters/false_alarm_01_bella.ogg.import
+  s_490f69399a09b1::t_c43aa6649d7528 1-19
+assets/audio/bayside/cart_encounters/false_alarm_01_roger.ogg.import
+  s_490f69399a09b1::t_c5024b5073150c 1-19
+assets/audio/bayside/cart_encounters/false_alarm_01_will.ogg.import
+  s_490f69399a09b1::t_fc84bf91256701 1-19
+assets/audio/bayside/cart_encounters/false_alarm_02.ogg.import
+  s_490f69399a09b1::t_e3d502648c7222 1-19
+assets/audio/bayside/cart_encounters/false_alarm_03_bella.ogg.import
+  s_490f69399a09b1::t_3799f31f8617c6 1-19
+assets/audio/bayside/cart_encounters/false_alarm_03_roger.ogg.import
+  s_490f69399a09b1::t_c93b094521b3ee 1-19
+assets/audio/bayside/cart_encounters/false_alarm_03_will.ogg.import
+  s_490f69399a09b1::t_e4e8c1600ed8d8 1-19
+assets/audio/bayside/cart_encounters/false_alarm_04.ogg.import
+  s_490f69399a09b1::t_14e2351099c7ec 1-19
+assets/audio/bayside/cart_encounters/false_alarm_05.ogg.import
+  s_490f69399a09b1::t_c18945a4013174 1-19
+assets/audio/bayside/cart_encounters/false_alarm_06_bella.ogg.import
+  s_490f69399a09b1::t_b4479c53112c7c 1-19
+assets/audio/bayside/cart_encounters/false_alarm_06_roger.ogg.import
+  s_490f69399a09b1::t_02d3470f859cec 1-19
+assets/audio/bayside/cart_encounters/false_alarm_06_will.ogg.import
+  s_490f69399a09b1::t_f1149ebf977551 1-19
+assets/audio/bayside/cart_encounters/final_camera_01.ogg.import
+  s_490f69399a09b1::t_d61f294a7fdf69 1-19
+assets/audio/bayside/cart_encounters/final_camera_02.ogg.import
+  s_490f69399a09b1::t_6e3a6a0865bbad 1-19
+assets/audio/bayside/cart_encounters/final_camera_03_adam.ogg.import
+  s_490f69399a09b1::t_e6cd34b7d910f9 1-19
+assets/audio/bayside/cart_encounters/final_camera_03_bella.ogg.import
+  s_490f69399a09b1::t_af902081b7672b 1-19
+assets/audio/bayside/cart_encounters/final_camera_03_roger.ogg.import
+  s_490f69399a09b1::t_be1629e561d127 1-19
+assets/audio/bayside/cart_encounters/final_camera_03_sarah.ogg.import
+  s_490f69399a09b1::t_f4c98a32e87c43 1-19
+assets/audio/bayside/cart_encounters/final_camera_03_will.ogg.import
+  s_490f69399a09b1::t_23e2c47d8da77b 1-19
+assets/audio/bayside/cart_encounters/final_camera_04.ogg.import
+  s_490f69399a09b1::t_5bd1ea153df4d4 1-19
+assets/audio/bayside/cart_encounters/final_camera_05.ogg.import
+  s_490f69399a09b1::t_2a56334c84f32c 1-19
+assets/audio/bayside/cart_encounters/final_camera_06.ogg.import
+  s_490f69399a09b1::t_e08150429a534b 1-19
+assets/audio/bayside/cart_encounters/final_camera_07.ogg.import
+  s_490f69399a09b1::t_97fa0cc0314009 1-19
+assets/audio/bayside/cart_encounters/final_camera_08.ogg.import
+  s_490f69399a09b1::t_d7fe7819cdb755 1-19
+assets/audio/bayside/cart_encounters/final_camera_09.ogg.import
+  s_490f69399a09b1::t_a570edb305b908 1-19
+assets/audio/bayside/cart_encounters/final_return_01.ogg.import
+  s_490f69399a09b1::t_50d030bd9843fd 1-19
+assets/audio/bayside/cart_encounters/final_return_02.ogg.import
+  s_490f69399a09b1::t_63489d1355b640 1-19
+assets/audio/bayside/cart_encounters/final_return_03.ogg.import
+  s_490f69399a09b1::t_8d3ada2af030b9 1-19
+assets/audio/bayside/cart_encounters/final_return_04.ogg.import
+  s_490f69399a09b1::t_ab04b1f35ca82c 1-19
+assets/audio/bayside/cart_encounters/final_return_05_adam.ogg.import
+  s_490f69399a09b1::t_bf3b72acd6e187 1-19
+assets/audio/bayside/cart_encounters/final_return_05_bella.ogg.import
+  s_490f69399a09b1::t_3ae6c714a9db50 1-19
+assets/audio/bayside/cart_encounters/final_return_05_roger.ogg.import
+  s_490f69399a09b1::t_f3266c9f993c20 1-19
+assets/audio/bayside/cart_encounters/final_return_05_sarah.ogg.import
+  s_490f69399a09b1::t_da99a68c083670 1-19
+assets/audio/bayside/cart_encounters/final_return_05_will.ogg.import
+  s_490f69399a09b1::t_1f32b47968bb0c 1-19
+assets/audio/bayside/cart_encounters/final_return_06.ogg.import
+  s_490f69399a09b1::t_70e5a56bffaa85 1-19
+assets/audio/bayside/cart_encounters/final_return_07.ogg.import
+  s_490f69399a09b1::t_91bdfcedeeef09 1-19
+assets/audio/bayside/cart_encounters/final_return_08.ogg.import
+  s_490f69399a09b1::t_c592067d5ad673 1-19
+assets/audio/bayside/cart_encounters/final_return_09.ogg.import
+  s_490f69399a09b1::t_99b0f64c7527af 1-19
+assets/audio/bayside/cart_encounters/final_return_10.ogg.import
+  s_490f69399a09b1::t_618ceae4f1ef7f 1-19
+assets/audio/bayside/cart_encounters/final_statement_01.ogg.import
+  s_490f69399a09b1::t_389731a9f4c72e 1-19
+assets/audio/bayside/cart_encounters/final_statement_02.ogg.import
+  s_490f69399a09b1::t_f6bcdd592b84a5 1-19
+assets/audio/bayside/cart_encounters/final_statement_03_adam.ogg.import
+  s_490f69399a09b1::t_a65cb8c26d7ca7 1-19
+assets/audio/bayside/cart_encounters/final_statement_03_bella.ogg.import
+  s_490f69399a09b1::t_4494d5a8d429ba 1-19
+assets/audio/bayside/cart_encounters/final_statement_03_roger.ogg.import
+  s_490f69399a09b1::t_73c99f63b300bf 1-19
+assets/audio/bayside/cart_encounters/final_statement_03_sarah.ogg.import
+  s_490f69399a09b1::t_eba9c5d1c0d4a2 1-19
+assets/audio/bayside/cart_encounters/final_statement_03_will.ogg.import
+  s_490f69399a09b1::t_a75e160de6f255 1-19
+assets/audio/bayside/cart_encounters/final_statement_04.ogg.import
+  s_490f69399a09b1::t_4d0516401c1324 1-19
+assets/audio/bayside/cart_encounters/final_statement_05.ogg.import
+  s_490f69399a09b1::t_24f9ed56d50f81 1-19
+assets/audio/bayside/cart_encounters/final_statement_06_adam.ogg.import
+  s_490f69399a09b1::t_c3055a431666e7 1-19
+assets/audio/bayside/cart_encounters/final_statement_06_bella.ogg.import
+  s_490f69399a09b1::t_4800eb82946b1e 1-19
+assets/audio/bayside/cart_encounters/final_statement_06_roger.ogg.import
+  s_490f69399a09b1::t_5047aecd15a93c 1-19
+assets/audio/bayside/cart_encounters/final_statement_06_sarah.ogg.import
+  s_490f69399a09b1::t_28a7d3ac5081a8 1-19
+assets/audio/bayside/cart_encounters/final_statement_06_will.ogg.import
+  s_490f69399a09b1::t_0d2cbce5694344 1-19
+assets/audio/bayside/cart_encounters/final_statement_07.ogg.import
+  s_490f69399a09b1::t_4445907f898fdb 1-19
+assets/audio/bayside/cart_encounters/final_statement_08.ogg.import
+  s_490f69399a09b1::t_114fbc543ef438 1-19
+assets/audio/bayside/cart_encounters/final_statement_09.ogg.import
+  s_490f69399a09b1::t_7c96be1ecd7816 1-19
+assets/audio/bayside/cart_encounters/front_desk_01.ogg.import
+  s_490f69399a09b1::t_b8ef60aec6c825 1-19
+assets/audio/bayside/cart_encounters/front_desk_02.ogg.import
+  s_490f69399a09b1::t_a3805487b550f8 1-19
+assets/audio/bayside/cart_encounters/front_desk_03.ogg.import
+  s_490f69399a09b1::t_774333d31d4b4f 1-19
+assets/audio/bayside/cart_encounters/front_desk_04.ogg.import
+  s_490f69399a09b1::t_cc276010b12eae 1-19
+assets/audio/bayside/cart_encounters/front_desk_05.ogg.import
+  s_490f69399a09b1::t_548bfff02847ec 1-19
+assets/audio/bayside/cart_encounters/front_desk_06.ogg.import
+  s_490f69399a09b1::t_318cc67b54a2e4 1-19
+assets/audio/bayside/cart_encounters/inspection_01_bella.ogg.import
+  s_490f69399a09b1::t_a21b8a3c123baa 1-19
+assets/audio/bayside/cart_encounters/inspection_01_will.ogg.import
+  s_490f69399a09b1::t_ad6ee09df7e3d7 1-19
+assets/audio/bayside/cart_encounters/inspection_02.ogg.import
+  s_490f69399a09b1::t_79c8c6f3003335 1-19
+assets/audio/bayside/cart_encounters/inspection_03_bella.ogg.import
+  s_490f69399a09b1::t_492d3b57084606 1-19
+assets/audio/bayside/cart_encounters/inspection_03_will.ogg.import
+  s_490f69399a09b1::t_51024b9326e66a 1-19
+assets/audio/bayside/cart_encounters/inspection_04.ogg.import
+  s_490f69399a09b1::t_c80dc39c3c4fd8 1-19
+assets/audio/bayside/cart_encounters/inspection_05.ogg.import
+  s_490f69399a09b1::t_be0b4bdf5824a7 1-19
+assets/audio/bayside/cart_encounters/inspection_06_bella.ogg.import
+  s_490f69399a09b1::t_f1365809427ff7 1-19
+assets/audio/bayside/cart_encounters/inspection_06_will.ogg.import
+  s_490f69399a09b1::t_c7daf67672e60b 1-19
+assets/audio/bayside/cart_encounters/inspection_07.ogg.import
+  s_490f69399a09b1::t_552abf17124378 1-19
+assets/audio/bayside/cart_encounters/last_word_01_adam.ogg.import
+  s_490f69399a09b1::t_d1e721b4460560 1-19
+assets/audio/bayside/cart_encounters/last_word_01_roger.ogg.import
+  s_490f69399a09b1::t_295656b50b8882 1-19
+assets/audio/bayside/cart_encounters/last_word_02.ogg.import
+  s_490f69399a09b1::t_3f3abd1f23aee6 1-19
+assets/audio/bayside/cart_encounters/last_word_03_adam.ogg.import
+  s_490f69399a09b1::t_d0e7d26f459022 1-19
+assets/audio/bayside/cart_encounters/last_word_03_roger.ogg.import
+  s_490f69399a09b1::t_1a93183bc48db0 1-19
+assets/audio/bayside/cart_encounters/last_word_04.ogg.import
+  s_490f69399a09b1::t_3dedbeaa1f7aa6 1-19
+assets/audio/bayside/cart_encounters/last_word_05_adam.ogg.import
+  s_490f69399a09b1::t_c33221df8f3fae 1-19
+assets/audio/bayside/cart_encounters/last_word_05_roger.ogg.import
+  s_490f69399a09b1::t_c8167ce4329441 1-19
+assets/audio/bayside/cart_encounters/last_word_06.ogg.import
+  s_490f69399a09b1::t_ba08380ebffb4d 1-19
+assets/audio/bayside/cart_encounters/lost_cart_01_roger.ogg.import
+  s_490f69399a09b1::t_c921739793fcc4 1-19
+assets/audio/bayside/cart_encounters/lost_cart_01_will.ogg.import
+  s_490f69399a09b1::t_24d31348cc80de 1-19
+assets/audio/bayside/cart_encounters/lost_cart_02.ogg.import
+  s_490f69399a09b1::t_14c6cfaebb020e 1-19
+assets/audio/bayside/cart_encounters/lost_cart_03_roger.ogg.import
+  s_490f69399a09b1::t_86adbf04c6174b 1-19
+assets/audio/bayside/cart_encounters/lost_cart_03_will.ogg.import
+  s_490f69399a09b1::t_ac3ebcd5343440 1-19
+assets/audio/bayside/cart_encounters/lost_cart_04.ogg.import
+  s_490f69399a09b1::t_4ad1d3fd4d8205 1-19
+assets/audio/bayside/cart_encounters/lost_cart_05_roger.ogg.import
+  s_490f69399a09b1::t_e1de5f685d2015 1-19
+assets/audio/bayside/cart_encounters/lost_cart_05_will.ogg.import
+  s_490f69399a09b1::t_5c52dcc4ba45f6 1-19
+assets/audio/bayside/cart_encounters/lost_cart_06.ogg.import
+  s_490f69399a09b1::t_ef939b69287053 1-19
+assets/audio/bayside/cart_encounters/quiet_exit_01.ogg.import
+  s_490f69399a09b1::t_46052b7fb96124 1-19
+assets/audio/bayside/cart_encounters/quiet_exit_02.ogg.import
+  s_490f69399a09b1::t_50f07af026eda6 1-19
+assets/audio/bayside/cart_encounters/receipts_01_roger.ogg.import
+  s_490f69399a09b1::t_c5da6647299e61 1-19
+assets/audio/bayside/cart_encounters/receipts_01_sarah.ogg.import
+  s_490f69399a09b1::t_3660fd34c20e7e 1-19
+assets/audio/bayside/cart_encounters/receipts_01_will.ogg.import
+  s_490f69399a09b1::t_2db5a51631541a 1-19
+assets/audio/bayside/cart_encounters/receipts_02.ogg.import
+  s_490f69399a09b1::t_c7eda14b50cfeb 1-19
+assets/audio/bayside/cart_encounters/receipts_03_roger.ogg.import
+  s_490f69399a09b1::t_70a0049278c75f 1-19
+assets/audio/bayside/cart_encounters/receipts_03_sarah.ogg.import
+  s_490f69399a09b1::t_e70a97790ee7bd 1-19
+assets/audio/bayside/cart_encounters/receipts_03_will.ogg.import
+  s_490f69399a09b1::t_e9c46c4ae8bf9c 1-19
+assets/audio/bayside/cart_encounters/receipts_04.ogg.import
+  s_490f69399a09b1::t_208ee44fd8a3ce 1-19
+assets/audio/bayside/cart_encounters/receipts_05_roger.ogg.import
+  s_490f69399a09b1::t_9f0f192a6e662c 1-19
+assets/audio/bayside/cart_encounters/receipts_05_sarah.ogg.import
+  s_490f69399a09b1::t_548d5f608ea949 1-19
+assets/audio/bayside/cart_encounters/receipts_05_will.ogg.import
+  s_490f69399a09b1::t_1b5bf3c5557d58 1-19
+assets/audio/bayside/cart_encounters/receipts_06.ogg.import
+  s_490f69399a09b1::t_fd36439396d778 1-19
+assets/audio/bayside/cart_encounters/security_camera_01_roger.ogg.import
+  s_490f69399a09b1::t_70225dcb6f8820 1-19
+assets/audio/bayside/cart_encounters/security_camera_01_sarah.ogg.import
+  s_490f69399a09b1::t_d9e8e0625a1acc 1-19
+assets/audio/bayside/cart_encounters/security_camera_01_will.ogg.import
+  s_490f69399a09b1::t_83cb6e0ef74e1f 1-19
+assets/audio/bayside/cart_encounters/security_camera_02.ogg.import
+  s_490f69399a09b1::t_a812b09780be29 1-19
+assets/audio/bayside/cart_encounters/security_camera_03_roger.ogg.import
+  s_490f69399a09b1::t_9aa672a87b0738 1-19
+assets/audio/bayside/cart_encounters/security_camera_03_sarah.ogg.import
+  s_490f69399a09b1::t_a06e293babaf99 1-19
+assets/audio/bayside/cart_encounters/security_camera_03_will.ogg.import
+  s_490f69399a09b1::t_9cfbfb1dcdcf07 1-19
+assets/audio/bayside/cart_encounters/security_camera_04.ogg.import
+  s_490f69399a09b1::t_8f3d6f6b024792 1-19
+assets/audio/bayside/cart_encounters/security_camera_05_roger.ogg.import
+  s_490f69399a09b1::t_31d29a19d0f0f6 1-19
+assets/audio/bayside/cart_encounters/security_camera_05_sarah.ogg.import
+  s_490f69399a09b1::t_067d069913761b 1-19
+assets/audio/bayside/cart_encounters/security_camera_05_will.ogg.import
+  s_490f69399a09b1::t_7ae67997328fa2 1-19
+assets/audio/bayside/cart_encounters/security_camera_06.ogg.import
+  s_490f69399a09b1::t_9fb199ff09a835 1-19
+assets/audio/bayside/cart_encounters/shopping_list_01_roger.ogg.import
+  s_490f69399a09b1::t_499540c2f46ce9 1-19
+assets/audio/bayside/cart_encounters/shopping_list_01_will.ogg.import
+  s_490f69399a09b1::t_2a8721a3eaa8f0 1-19
+assets/audio/bayside/cart_encounters/shopping_list_02.ogg.import
+  s_490f69399a09b1::t_ab6acfb4ad3f12 1-19
+assets/audio/bayside/cart_encounters/shopping_list_03_roger.ogg.import
+  s_490f69399a09b1::t_dd56e8415b04a7 1-19
+assets/audio/bayside/cart_encounters/shopping_list_03_will.ogg.import
+  s_490f69399a09b1::t_30be361420eee4 1-19
+assets/audio/bayside/cart_encounters/shopping_list_04.ogg.import
+  s_490f69399a09b1::t_2e7052afcc4daf 1-19
+assets/audio/bayside/cart_encounters/shopping_list_05_roger.ogg.import
+  s_490f69399a09b1::t_bee10ffacddb41 1-19
+assets/audio/bayside/cart_encounters/shopping_list_05_will.ogg.import
+  s_490f69399a09b1::t_75a9ee6aa4323f 1-19
+assets/audio/bayside/cart_encounters/shopping_list_06.ogg.import
+  s_490f69399a09b1::t_54660c147fcdf9 1-19
+assets/audio/bayside/cart_encounters/space_01_adam.ogg.import
+  s_490f69399a09b1::t_cb035ec987e4bb 1-19
+assets/audio/bayside/cart_encounters/space_02.ogg.import
+  s_490f69399a09b1::t_c9ba8dfa8a3568 1-19
+assets/audio/bayside/cart_encounters/space_03_adam.ogg.import
+  s_490f69399a09b1::t_3f6575ea43ef31 1-19
+assets/audio/bayside/cart_encounters/space_04.ogg.import
+  s_490f69399a09b1::t_5aaef77a100234 1-19
+assets/audio/bayside/cart_encounters/space_05_adam.ogg.import
+  s_490f69399a09b1::t_b26d1eb8c29f69 1-19
+assets/audio/bayside/cart_encounters/space_06.ogg.import
+  s_490f69399a09b1::t_1a8e8e3b95b736 1-19
+assets/audio/bayside/cart_encounters/take_the_list_01_bella.ogg.import
+  s_490f69399a09b1::t_c371e9160e1a14 1-19
+assets/audio/bayside/cart_encounters/take_the_list_01_will.ogg.import
+  s_490f69399a09b1::t_df7b066d9afe73 1-19
+assets/audio/bayside/cart_encounters/take_the_list_02.ogg.import
+  s_490f69399a09b1::t_eced075f153bf2 1-19
+assets/audio/bayside/cart_encounters/take_the_list_03_bella.ogg.import
+  s_490f69399a09b1::t_7d7b2ecd63d7dd 1-19
+assets/audio/bayside/cart_encounters/take_the_list_03_will.ogg.import
+  s_490f69399a09b1::t_45146eba53d118 1-19
+assets/audio/bayside/cart_encounters/take_the_list_04.ogg.import
+  s_490f69399a09b1::t_eace0fdbccd368 1-19
+assets/audio/bayside/cart_encounters/take_the_list_05_bella.ogg.import
+  s_490f69399a09b1::t_0d39a0c783f297 1-19
+assets/audio/bayside/cart_encounters/take_the_list_05_will.ogg.import
+  s_490f69399a09b1::t_bc03a2c3515688 1-19
+assets/audio/bayside/cart_encounters/take_the_list_06.ogg.import
+  s_490f69399a09b1::t_550bb1afa4efda 1-19
+assets/audio/bayside/cart_encounters/tile_count_01_bella.ogg.import
+  s_490f69399a09b1::t_2bcaa3eb4edc2d 1-19
+assets/audio/bayside/cart_encounters/tile_count_01_roger.ogg.import
+  s_490f69399a09b1::t_7f6374bd56c04e 1-19
+assets/audio/bayside/cart_encounters/tile_count_01_will.ogg.import
+  s_490f69399a09b1::t_bb0d74af5d1b36 1-19
+assets/audio/bayside/cart_encounters/tile_count_02.ogg.import
+  s_490f69399a09b1::t_d32f847558cabf 1-19
+assets/audio/bayside/cart_encounters/tile_count_03_bella.ogg.import
+  s_490f69399a09b1::t_ca65d2bdff5b38 1-19
+assets/audio/bayside/cart_encounters/tile_count_03_roger.ogg.import
+  s_490f69399a09b1::t_8ccf5f0b593b09 1-19
+assets/audio/bayside/cart_encounters/tile_count_03_will.ogg.import
+  s_490f69399a09b1::t_507f73cf0d26bf 1-19
+assets/audio/bayside/cart_encounters/tile_count_04.ogg.import
+  s_490f69399a09b1::t_f19d6977114bed 1-19
+assets/audio/bayside/cart_encounters/tile_count_05.ogg.import
+  s_490f69399a09b1::t_224046d47ddb21 1-19
+assets/audio/bayside/cart_encounters/tile_count_06_bella.ogg.import
+  s_490f69399a09b1::t_93a786e23c21de 1-19
+assets/audio/bayside/cart_encounters/tile_count_06_roger.ogg.import
+  s_490f69399a09b1::t_901d787a5ccc91 1-19
+assets/audio/bayside/cart_encounters/tile_count_06_will.ogg.import
+  s_490f69399a09b1::t_3a139b23982c77 1-19
+assets/audio/bayside/cart_encounters/undo_01_bella.ogg.import
+  s_490f69399a09b1::t_3f410d329a9347 1-19
+assets/audio/bayside/cart_encounters/undo_01_sarah.ogg.import
+  s_490f69399a09b1::t_0948a3067fbc4d 1-19
+assets/audio/bayside/cart_encounters/undo_02.ogg.import
+  s_490f69399a09b1::t_0b96ec99efd742 1-19
+assets/audio/bayside/cart_encounters/undo_03_bella.ogg.import
+  s_490f69399a09b1::t_2a3a6d65f0e2b5 1-19
+assets/audio/bayside/cart_encounters/undo_03_sarah.ogg.import
+  s_490f69399a09b1::t_91f010d914c026 1-19
+assets/audio/bayside/cart_encounters/undo_04.ogg.import
+  s_490f69399a09b1::t_d206110a86cf22 1-19
+assets/audio/bayside/cart_encounters/undo_05_bella.ogg.import
+  s_490f69399a09b1::t_4c3d65fbce471f 1-19
+assets/audio/bayside/cart_encounters/undo_05_sarah.ogg.import
+  s_490f69399a09b1::t_cf06958298e359 1-19
+assets/audio/bayside/cart_encounters/undo_06.ogg.import
+  s_490f69399a09b1::t_aaa761797d2345 1-19
+assets/audio/bayside/cart_encounters/undo_07_bella.ogg.import
+  s_490f69399a09b1::t_5130a347d4fd4e 1-19
+assets/audio/bayside/cart_encounters/undo_07_sarah.ogg.import
+  s_490f69399a09b1::t_59713bac2ba3fd 1-19
+assets/audio/bayside/cart_encounters/witness_bag_01_bella.ogg.import
+  s_490f69399a09b1::t_913de8b6e82093 1-19
+assets/audio/bayside/cart_encounters/witness_bag_01_roger.ogg.import
+  s_490f69399a09b1::t_f3387fb8861fd1 1-19
+assets/audio/bayside/cart_encounters/witness_bag_01_will.ogg.import
+  s_490f69399a09b1::t_95b904e3b6b36c 1-19
+assets/audio/bayside/cart_encounters/witness_bag_02_roger.ogg.import
+  s_490f69399a09b1::t_76e0f5bb185466 1-19
+assets/audio/bayside/cart_encounters/witness_bag_02_sarah.ogg.import
+  s_490f69399a09b1::t_a5e08b7d4845f6 1-19
+assets/audio/bayside/cart_encounters/witness_bag_03.ogg.import
+  s_490f69399a09b1::t_5663237ae8c36f 1-19
+assets/audio/bayside/cart_encounters/witness_bag_04_bella.ogg.import
+  s_490f69399a09b1::t_b6b15ef1be5bb5 1-19
+assets/audio/bayside/cart_encounters/witness_bag_04_roger.ogg.import
+  s_490f69399a09b1::t_330717cf3696c7 1-19
+assets/audio/bayside/cart_encounters/witness_bag_04_will.ogg.import
+  s_490f69399a09b1::t_0458744fa0ceff 1-19
+assets/audio/bayside/cart_encounters/witness_bag_05.ogg.import
+  s_490f69399a09b1::t_b98680934a7593 1-19
+assets/audio/bayside/cart_encounters/witness_bag_06_roger.ogg.import
+  s_490f69399a09b1::t_f8a4d2098c8909 1-19
+assets/audio/bayside/cart_encounters/witness_bag_06_sarah.ogg.import
+  s_490f69399a09b1::t_e597c57cb23c22 1-19
+assets/audio/bayside/cart_encounters/witness_bag_07.ogg.import
+  s_490f69399a09b1::t_dea8d75b985815 1-19
+assets/audio/bayside/cart_encounters/witness_heard_01_roger.ogg.import
+  s_490f69399a09b1::t_ea822e78548c14 1-19
+assets/audio/bayside/cart_encounters/witness_heard_01_sarah.ogg.import
+  s_490f69399a09b1::t_68966fe2a11a24 1-19
+assets/audio/bayside/cart_encounters/witness_heard_01_will.ogg.import
+  s_490f69399a09b1::t_e61b72ef6c0c33 1-19
+assets/audio/bayside/cart_encounters/witness_heard_02_roger.ogg.import
+  s_490f69399a09b1::t_05f6ea1a783432 1-19
+assets/audio/bayside/cart_encounters/witness_heard_02_sarah.ogg.import
+  s_490f69399a09b1::t_80aa2ac8673cb4 1-19
+assets/audio/bayside/cart_encounters/witness_heard_03.ogg.import
+  s_490f69399a09b1::t_05a3da57a393b4 1-19
+assets/audio/bayside/cart_encounters/witness_heard_04_roger.ogg.import
+  s_490f69399a09b1::t_d810958be89489 1-19
+assets/audio/bayside/cart_encounters/witness_heard_04_sarah.ogg.import
+  s_490f69399a09b1::t_5b6d59860f3bfc 1-19
+assets/audio/bayside/cart_encounters/witness_heard_05.ogg.import
+  s_490f69399a09b1::t_346168e504e48b 1-19
+assets/audio/bayside/cart_encounters/witness_heard_06_roger.ogg.import
+  s_490f69399a09b1::t_2e48c1e6cae4d7 1-19
+assets/audio/bayside/cart_encounters/witness_heard_06_sarah.ogg.import
+  s_490f69399a09b1::t_b4327f9a47c79d 1-19
+assets/audio/bayside/cart_encounters/witness_heard_06_will.ogg.import
+  s_490f69399a09b1::t_5045b4afdd445f 1-19
+assets/audio/bayside/cart_encounters/work_break_01_roger.ogg.import
+  s_490f69399a09b1::t_c5281d7a5750d3 1-19
+assets/audio/bayside/cart_encounters/work_break_01_will.ogg.import
+  s_490f69399a09b1::t_1c98a24d5e417b 1-19
+assets/audio/bayside/cart_encounters/work_break_02.ogg.import
+  s_490f69399a09b1::t_5f3745097820b5 1-19
+assets/audio/bayside/cart_encounters/work_break_03_roger.ogg.import
+  s_490f69399a09b1::t_8313372e0bc693 1-19
+assets/audio/bayside/cart_encounters/work_break_03_will.ogg.import
+  s_490f69399a09b1::t_1f52252b4bcfe9 1-19
+assets/audio/bayside/cart_encounters/work_break_04.ogg.import
+  s_490f69399a09b1::t_2aa0c8f85298bd 1-19
+assets/audio/bayside/cart_encounters/work_break_05_roger.ogg.import
+  s_490f69399a09b1::t_08ff9f8eb16f00 1-19
+assets/audio/bayside/cart_encounters/work_break_05_will.ogg.import
+  s_490f69399a09b1::t_37d6bde2adbdfb 1-19
+assets/audio/bayside/cart_encounters/work_break_06.ogg.import
+  s_490f69399a09b1::t_c13b7ca67e3699 1-19
+assets/audio/bayside/cart_encounters/wrong_handle_01_bella.ogg.import
+  s_490f69399a09b1::t_e2deb61ab2f7cb 1-19
+assets/audio/bayside/cart_encounters/wrong_handle_01_roger.ogg.import
+  s_490f69399a09b1::t_3e5df1cdafcead 1-19
+assets/audio/bayside/cart_encounters/wrong_handle_01_will.ogg.import
+  s_490f69399a09b1::t_3b0d791644d1b3 1-19
+assets/audio/bayside/cart_encounters/wrong_handle_02.ogg.import
+  s_490f69399a09b1::t_cf705477a100de 1-19
+assets/audio/bayside/cart_encounters/wrong_handle_03_bella.ogg.import
+  s_490f69399a09b1::t_bef2560ba7407a 1-19
+assets/audio/bayside/cart_encounters/wrong_handle_03_roger.ogg.import
+  s_490f69399a09b1::t_eadc8f6541715a 1-19
+assets/audio/bayside/cart_encounters/wrong_handle_03_will.ogg.import
+  s_490f69399a09b1::t_1a08c895512d81 1-19
+assets/audio/bayside/cart_encounters/wrong_handle_04.ogg.import
+  s_490f69399a09b1::t_36521967c46b3b 1-19
+assets/audio/bayside/cart_encounters/wrong_handle_05_bella.ogg.import
+  s_490f69399a09b1::t_4d15d18f3f0799 1-19
+assets/audio/bayside/cart_encounters/wrong_handle_05_roger.ogg.import
+  s_490f69399a09b1::t_8ee23c2f76d249 1-19
+assets/audio/bayside/cart_encounters/wrong_handle_05_will.ogg.import
+  s_490f69399a09b1::t_b92de1351e6c80 1-19
+assets/audio/bayside/cart_encounters/wrong_handle_06.ogg.import
+  s_490f69399a09b1::t_88e3a13927c871 1-19
+assets/audio/bayside/cart_encounters/wrong_line_01_bella.ogg.import
+  s_490f69399a09b1::t_7cfcb9107e37d8 1-19
+assets/audio/bayside/cart_encounters/wrong_line_01_roger.ogg.import
+  s_490f69399a09b1::t_90049bbd3465cb 1-19
+assets/audio/bayside/cart_encounters/wrong_line_01_sarah.ogg.import
+  s_490f69399a09b1::t_7d8a17c3758304 1-19
+assets/audio/bayside/cart_encounters/wrong_line_02.ogg.import
+  s_490f69399a09b1::t_46b6f164264aac 1-19
+assets/audio/bayside/cart_encounters/wrong_line_03_bella.ogg.import
+  s_490f69399a09b1::t_6167536b7a5bec 1-19
+assets/audio/bayside/cart_encounters/wrong_line_03_roger.ogg.import
+  s_490f69399a09b1::t_4e7a877f3949d1 1-19
+assets/audio/bayside/cart_encounters/wrong_line_03_sarah.ogg.import
+  s_490f69399a09b1::t_400d6f1af7f71c 1-19
+assets/audio/bayside/cart_encounters/wrong_line_04.ogg.import
+  s_490f69399a09b1::t_fe67c66b1c09b1 1-19
+assets/audio/bayside/cart_encounters/wrong_line_05_bella.ogg.import
+  s_490f69399a09b1::t_b25f7e7d914a21 1-19
+assets/audio/bayside/cart_encounters/wrong_line_05_roger.ogg.import
+  s_490f69399a09b1::t_089e70529fa975 1-19
+assets/audio/bayside/cart_encounters/wrong_line_05_sarah.ogg.import
+  s_490f69399a09b1::t_fc2a9db74ad37d 1-19
+assets/audio/bayside/cart_encounters/wrong_line_06.ogg.import
+  s_490f69399a09b1::t_6d545dcb23b1a6 1-19
+assets/audio/bayside/cart_encounters/wrong_way_01_bella.ogg.import
+  s_490f69399a09b1::t_d94e8ebb3a863a 1-19
+assets/audio/bayside/cart_encounters/wrong_way_01_roger.ogg.import
+  s_490f69399a09b1::t_86872d1ca744da 1-19
+assets/audio/bayside/cart_encounters/wrong_way_01_will.ogg.import
+  s_490f69399a09b1::t_e5e20eac530cda 1-19
+assets/audio/bayside/cart_encounters/wrong_way_02.ogg.import
+  s_490f69399a09b1::t_4d11197ec95ad2 1-19
+assets/audio/bayside/cart_encounters/wrong_way_03_bella.ogg.import
+  s_490f69399a09b1::t_48df4d2d8755f8 1-19
+assets/audio/bayside/cart_encounters/wrong_way_03_roger.ogg.import
+  s_490f69399a09b1::t_79d98d3a9f98b5 1-19
+assets/audio/bayside/cart_encounters/wrong_way_03_will.ogg.import
+  s_490f69399a09b1::t_f88b42e8a186e8 1-19
+assets/audio/bayside/cart_encounters/wrong_way_04.ogg.import
+  s_490f69399a09b1::t_7f06e4deae8e91 1-19
+assets/audio/bayside/cart_encounters/wrong_way_05_bella.ogg.import
+  s_490f69399a09b1::t_633e4e29ac6239 1-19
+assets/audio/bayside/cart_encounters/wrong_way_05_roger.ogg.import
+  s_490f69399a09b1::t_1a29271082d4af 1-19
+assets/audio/bayside/cart_encounters/wrong_way_05_will.ogg.import
+  s_490f69399a09b1::t_975189c79f9176 1-19
+assets/audio/bayside/cart_encounters/wrong_way_06.ogg.import
+  s_490f69399a09b1::t_02c6aea0697363 1-19
+assets/audio/bayside/police_call/police_phone_bump_again_cal.ogg.import
+  s_490f69399a09b1::t_9147f91aaa068d 1-19
+assets/audio/bayside/police_call/police_phone_bump_again_clerk.ogg.import
+  s_490f69399a09b1::t_6384bb70a41818 1-19
+assets/audio/bayside/police_call/police_phone_bump_again_guard.ogg.import
+  s_490f69399a09b1::t_d031a3f85a5947 1-19
+assets/audio/bayside/police_call/police_phone_bump_again_leila.ogg.import
+  s_490f69399a09b1::t_f54afdf4a692fb 1-19
+assets/audio/bayside/police_call/police_phone_bump_again_lena.ogg.import
+  s_490f69399a09b1::t_6accb360477522 1-19
+assets/audio/bayside/police_call/police_phone_bump_again_manager.ogg.import
+  s_490f69399a09b1::t_5695630c9e9da9 1-19
+assets/audio/bayside/police_call/police_phone_bump_again_mara.ogg.import
+  s_490f69399a09b1::t_20d103c92fe85f 1-19
+assets/audio/bayside/police_call/police_phone_bump_again_marcos.ogg.import
+  s_490f69399a09b1::t_aef1486ae213cd 1-19
+assets/audio/bayside/police_call/police_phone_bump_again_nina.ogg.import
+  s_490f69399a09b1::t_48b8b0644792c0 1-19
+assets/audio/bayside/police_call/police_phone_bump_again_owen.ogg.import
+  s_490f69399a09b1::t_ec7bf6181308cf 1-19
+assets/audio/bayside/police_call/police_phone_bump_again_renee.ogg.import
+  s_490f69399a09b1::t_4ddb24202d84a0 1-19
+assets/audio/bayside/police_call/police_phone_bump_again_tariq.ogg.import
+  s_490f69399a09b1::t_10f30cfe6bd441 1-19
+assets/audio/bayside/police_call/police_phone_bump_cal.ogg.import
+  s_490f69399a09b1::t_9e7d017d385a01 1-19
+assets/audio/bayside/police_call/police_phone_bump_clerk.ogg.import
+  s_490f69399a09b1::t_3dcf31ad6761b7 1-19
+assets/audio/bayside/police_call/police_phone_bump_guard.ogg.import
+  s_490f69399a09b1::t_f6c9681d0d3827 1-19
+assets/audio/bayside/police_call/police_phone_bump_leila.ogg.import
+  s_490f69399a09b1::t_8d643693fc4eb4 1-19
+assets/audio/bayside/police_call/police_phone_bump_lena.ogg.import
+  s_490f69399a09b1::t_36148d1fc05a48 1-19
+assets/audio/bayside/police_call/police_phone_bump_manager.ogg.import
+  s_490f69399a09b1::t_536df8d90967af 1-19
+assets/audio/bayside/police_call/police_phone_bump_mara.ogg.import
+  s_490f69399a09b1::t_ec03071cbef156 1-19
+assets/audio/bayside/police_call/police_phone_bump_marcos.ogg.import
+  s_490f69399a09b1::t_954cb6dbc719dd 1-19
+assets/audio/bayside/police_call/police_phone_bump_nina.ogg.import
+  s_490f69399a09b1::t_a94664ade08505 1-19
+assets/audio/bayside/police_call/police_phone_bump_owen.ogg.import
+  s_490f69399a09b1::t_ca9beededbe464 1-19
+assets/audio/bayside/police_call/police_phone_bump_renee.ogg.import
+  s_490f69399a09b1::t_66e8f9ce534b9b 1-19
+assets/audio/bayside/police_call/police_phone_bump_tariq.ogg.import
+  s_490f69399a09b1::t_ee6003b9311603 1-19
+assets/audio/bayside/police_call/police_phone_camera_again_cal.ogg.import
+  s_490f69399a09b1::t_432d74be92c247 1-19
+assets/audio/bayside/police_call/police_phone_camera_again_clerk.ogg.import
+  s_490f69399a09b1::t_f8fc64d16805d9 1-19
+assets/audio/bayside/police_call/police_phone_camera_again_guard.ogg.import
+  s_490f69399a09b1::t_60c14ab6147eee 1-19
+assets/audio/bayside/police_call/police_phone_camera_again_leila.ogg.import
+  s_490f69399a09b1::t_4d1f05c23b3c7a 1-19
+assets/audio/bayside/police_call/police_phone_camera_again_lena.ogg.import
+  s_490f69399a09b1::t_f4d8f1f5d09a26 1-19
+assets/audio/bayside/police_call/police_phone_camera_again_manager.ogg.import
+  s_490f69399a09b1::t_a880d9cbbf4bb6 1-19
+assets/audio/bayside/police_call/police_phone_camera_again_mara.ogg.import
+  s_490f69399a09b1::t_97922f9d202ca6 1-19
+assets/audio/bayside/police_call/police_phone_camera_again_marcos.ogg.import
+  s_490f69399a09b1::t_6b3a12ec3a95ea 1-19
+assets/audio/bayside/police_call/police_phone_camera_again_nina.ogg.import
+  s_490f69399a09b1::t_152a864c6a3c7e 1-19
+assets/audio/bayside/police_call/police_phone_camera_again_owen.ogg.import
+  s_490f69399a09b1::t_e147c4e8b5cce1 1-19
+assets/audio/bayside/police_call/police_phone_camera_again_renee.ogg.import
+  s_490f69399a09b1::t_9aace3718826c3 1-19
+assets/audio/bayside/police_call/police_phone_camera_again_tariq.ogg.import
+  s_490f69399a09b1::t_752065b337ddd8 1-19
+assets/audio/bayside/police_call/police_phone_camera_cal.ogg.import
+  s_490f69399a09b1::t_5e624b359f77b7 1-19
+assets/audio/bayside/police_call/police_phone_camera_clerk.ogg.import
+  s_490f69399a09b1::t_1eb263b30c5854 1-19
+assets/audio/bayside/police_call/police_phone_camera_guard.ogg.import
+  s_490f69399a09b1::t_798f49426db1e1 1-19
+assets/audio/bayside/police_call/police_phone_camera_leila.ogg.import
+  s_490f69399a09b1::t_a44ca0f06545b8 1-19
+assets/audio/bayside/police_call/police_phone_camera_lena.ogg.import
+  s_490f69399a09b1::t_02517dcd46927f 1-19
+assets/audio/bayside/police_call/police_phone_camera_manager.ogg.import
+  s_490f69399a09b1::t_f4b2cc34edd1e1 1-19
+assets/audio/bayside/police_call/police_phone_camera_mara.ogg.import
+  s_490f69399a09b1::t_39c71c6490ce0a 1-19
+assets/audio/bayside/police_call/police_phone_camera_marcos.ogg.import
+  s_490f69399a09b1::t_57221f240d04b4 1-19
+assets/audio/bayside/police_call/police_phone_camera_nina.ogg.import
+  s_490f69399a09b1::t_75fff52791d9d3 1-19
+assets/audio/bayside/police_call/police_phone_camera_owen.ogg.import
+  s_490f69399a09b1::t_686ce6d98c3cbd 1-19
+assets/audio/bayside/police_call/police_phone_camera_renee.ogg.import
+  s_490f69399a09b1::t_9357fe7130d6c4 1-19
+assets/audio/bayside/police_call/police_phone_camera_tariq.ogg.import
+  s_490f69399a09b1::t_0e7204c2ccfd5a 1-19
+assets/audio/bayside/police_call/police_phone_cart_again_cal.ogg.import
+  s_490f69399a09b1::t_95bff48800677b 1-19
+assets/audio/bayside/police_call/police_phone_cart_again_clerk.ogg.import
+  s_490f69399a09b1::t_2c0c3dba2c70fe 1-19
+assets/audio/bayside/police_call/police_phone_cart_again_guard.ogg.import
+  s_490f69399a09b1::t_58115315cfcf2f 1-19
+assets/audio/bayside/police_call/police_phone_cart_again_leila.ogg.import
+  s_490f69399a09b1::t_fe361916fca7e3 1-19
+assets/audio/bayside/police_call/police_phone_cart_again_lena.ogg.import
+  s_490f69399a09b1::t_3e0a9aef5454b5 1-19
+assets/audio/bayside/police_call/police_phone_cart_again_manager.ogg.import
+  s_490f69399a09b1::t_854bb5802f7cd0 1-19
+assets/audio/bayside/police_call/police_phone_cart_again_mara.ogg.import
+  s_490f69399a09b1::t_804d0143e765a5 1-19
+assets/audio/bayside/police_call/police_phone_cart_again_marcos.ogg.import
+  s_490f69399a09b1::t_6a4f8deb1aecac 1-19
+assets/audio/bayside/police_call/police_phone_cart_again_nina.ogg.import
+  s_490f69399a09b1::t_3da525145011f1 1-19
+assets/audio/bayside/police_call/police_phone_cart_again_owen.ogg.import
+  s_490f69399a09b1::t_3d40d47b297829 1-19
+assets/audio/bayside/police_call/police_phone_cart_again_renee.ogg.import
+  s_490f69399a09b1::t_d0b9066e3de7a2 1-19
+assets/audio/bayside/police_call/police_phone_cart_again_tariq.ogg.import
+  s_490f69399a09b1::t_f7127ecb9c0ac6 1-19
+assets/audio/bayside/police_call/police_phone_cart_cal.ogg.import
+  s_490f69399a09b1::t_2dfe2bdb19123d 1-19
+assets/audio/bayside/police_call/police_phone_cart_clerk.ogg.import
+  s_490f69399a09b1::t_79c8b92ef8188b 1-19
+assets/audio/bayside/police_call/police_phone_cart_guard.ogg.import
+  s_490f69399a09b1::t_4a04d74f70a8ed 1-19
+assets/audio/bayside/police_call/police_phone_cart_leila.ogg.import
+  s_490f69399a09b1::t_5550bd239b177d 1-19
+assets/audio/bayside/police_call/police_phone_cart_lena.ogg.import
+  s_490f69399a09b1::t_df04acf6f2ae2c 1-19
+assets/audio/bayside/police_call/police_phone_cart_manager.ogg.import
+  s_490f69399a09b1::t_7221ab46e785cf 1-19
+assets/audio/bayside/police_call/police_phone_cart_mara.ogg.import
+  s_490f69399a09b1::t_80a6fa38ef6f97 1-19
+assets/audio/bayside/police_call/police_phone_cart_marcos.ogg.import
+  s_490f69399a09b1::t_6c88c68908197c 1-19
+assets/audio/bayside/police_call/police_phone_cart_nina.ogg.import
+  s_490f69399a09b1::t_43a18b22f1f0a3 1-19
+assets/audio/bayside/police_call/police_phone_cart_owen.ogg.import
+  s_490f69399a09b1::t_d14459af284fd9 1-19
+assets/audio/bayside/police_call/police_phone_cart_renee.ogg.import
+  s_490f69399a09b1::t_c53a2e1968e787 1-19
+assets/audio/bayside/police_call/police_phone_cart_tariq.ogg.import
+  s_490f69399a09b1::t_e8064aaaef2122 1-19
+assets/audio/bayside/police_call/police_phone_disturbance_cal.ogg.import
+  s_490f69399a09b1::t_dae789211f724e 1-19
+assets/audio/bayside/police_call/police_phone_disturbance_clerk.ogg.import
+  s_490f69399a09b1::t_950e4d9051ba3d 1-19
+assets/audio/bayside/police_call/police_phone_disturbance_guard.ogg.import
+  s_490f69399a09b1::t_8ba99f7cac1dfe 1-19
+assets/audio/bayside/police_call/police_phone_disturbance_leila.ogg.import
+  s_490f69399a09b1::t_d22f7472a9df83 1-19
+assets/audio/bayside/police_call/police_phone_disturbance_lena.ogg.import
+  s_490f69399a09b1::t_6f3b71a40322fe 1-19
+assets/audio/bayside/police_call/police_phone_disturbance_manager.ogg.import
+  s_490f69399a09b1::t_485279bdaccce9 1-19
+assets/audio/bayside/police_call/police_phone_disturbance_mara.ogg.import
+  s_490f69399a09b1::t_994c6f85f7941b 1-19
+assets/audio/bayside/police_call/police_phone_disturbance_marcos.ogg.import
+  s_490f69399a09b1::t_8cb65a9985d1bc 1-19
+assets/audio/bayside/police_call/police_phone_disturbance_nina.ogg.import
+  s_490f69399a09b1::t_73f167e56fb829 1-19
+assets/audio/bayside/police_call/police_phone_disturbance_owen.ogg.import
+  s_490f69399a09b1::t_f130715b6dd048 1-19
+assets/audio/bayside/police_call/police_phone_disturbance_renee.ogg.import
+  s_490f69399a09b1::t_dcf0d0a799c878 1-19
+assets/audio/bayside/police_call/police_phone_disturbance_tariq.ogg.import
+  s_490f69399a09b1::t_839baed841cfe1 1-19
+assets/audio/bayside/police_call/police_phone_heard_cal.ogg.import
+  s_490f69399a09b1::t_7eaa5bfc4ac5aa 1-19
+assets/audio/bayside/police_call/police_phone_heard_clerk.ogg.import
+  s_490f69399a09b1::t_c227beeba1600f 1-19
+assets/audio/bayside/police_call/police_phone_heard_guard.ogg.import
+  s_490f69399a09b1::t_f6f93dbb0a9cac 1-19
+assets/audio/bayside/police_call/police_phone_heard_leila.ogg.import
+  s_490f69399a09b1::t_687b6ea2645fd1 1-19
+assets/audio/bayside/police_call/police_phone_heard_lena.ogg.import
+  s_490f69399a09b1::t_03e1fa3b0cc8ad 1-19
+assets/audio/bayside/police_call/police_phone_heard_manager.ogg.import
+  s_490f69399a09b1::t_14c2eda4ebfba4 1-19
+assets/audio/bayside/police_call/police_phone_heard_mara.ogg.import
+  s_490f69399a09b1::t_2751f8343392db 1-19
+assets/audio/bayside/police_call/police_phone_heard_marcos.ogg.import
+  s_490f69399a09b1::t_2167aeb3413f1d 1-19
+assets/audio/bayside/police_call/police_phone_heard_nina.ogg.import
+  s_490f69399a09b1::t_ba050425623171 1-19
+assets/audio/bayside/police_call/police_phone_heard_owen.ogg.import
+  s_490f69399a09b1::t_0a896620fe9e15 1-19
+assets/audio/bayside/police_call/police_phone_heard_renee.ogg.import
+  s_490f69399a09b1::t_1f72b9018aa4e6 1-19
+assets/audio/bayside/police_call/police_phone_heard_tariq.ogg.import
+  s_490f69399a09b1::t_c0d18004cf110e 1-19
+assets/audio/bayside/police_call/police_phone_inside_cal.ogg.import
+  s_490f69399a09b1::t_2e527812146202 1-19
+assets/audio/bayside/police_call/police_phone_inside_clerk.ogg.import
+  s_490f69399a09b1::t_c0705741331f8a 1-19
+assets/audio/bayside/police_call/police_phone_inside_guard.ogg.import
+  s_490f69399a09b1::t_ea08d0412eadde 1-19
+assets/audio/bayside/police_call/police_phone_inside_leila.ogg.import
+  s_490f69399a09b1::t_1f704313afa07c 1-19
+assets/audio/bayside/police_call/police_phone_inside_lena.ogg.import
+  s_490f69399a09b1::t_25b53009da1e21 1-19
+assets/audio/bayside/police_call/police_phone_inside_manager.ogg.import
+  s_490f69399a09b1::t_e20f2a55c42788 1-19
+assets/audio/bayside/police_call/police_phone_inside_mara.ogg.import
+  s_490f69399a09b1::t_df8dfab3a5c552 1-19
+assets/audio/bayside/police_call/police_phone_inside_marcos.ogg.import
+  s_490f69399a09b1::t_dd7c807b50e193 1-19
+assets/audio/bayside/police_call/police_phone_inside_nina.ogg.import
+  s_490f69399a09b1::t_9d6b351eecc0e7 1-19
+assets/audio/bayside/police_call/police_phone_inside_owen.ogg.import
+  s_490f69399a09b1::t_0925434d9a065d 1-19
+assets/audio/bayside/police_call/police_phone_inside_renee.ogg.import
+  s_490f69399a09b1::t_763bed98f84d1e 1-19
+assets/audio/bayside/police_call/police_phone_inside_tariq.ogg.import
+  s_490f69399a09b1::t_e9dd537857df8b 1-19
+assets/audio/bayside/police_call/police_phone_outside_cal.ogg.import
+  s_490f69399a09b1::t_6aeaf2370873a9 1-19
+assets/audio/bayside/police_call/police_phone_outside_clerk.ogg.import
+  s_490f69399a09b1::t_1af80c8ae4feca 1-19
+assets/audio/bayside/police_call/police_phone_outside_leila.ogg.import
+  s_490f69399a09b1::t_a79b1780853659 1-19
+assets/audio/bayside/police_call/police_phone_outside_lena.ogg.import
+  s_490f69399a09b1::t_227cd6e77b6c3d 1-19
+assets/audio/bayside/police_call/police_phone_outside_manager.ogg.import
+  s_490f69399a09b1::t_6dd2f8d4268c9c 1-19
+assets/audio/bayside/police_call/police_phone_outside_mara.ogg.import
+  s_490f69399a09b1::t_287a0fde6466c4 1-19
+assets/audio/bayside/police_call/police_phone_outside_marcos.ogg.import
+  s_490f69399a09b1::t_7c96025f7b1f69 1-19
+assets/audio/bayside/police_call/police_phone_outside_nina.ogg.import
+  s_490f69399a09b1::t_4a149a004d36d2 1-19
+assets/audio/bayside/police_call/police_phone_outside_owen.ogg.import
+  s_490f69399a09b1::t_d53d5911df30ca 1-19
+assets/audio/bayside/police_call/police_phone_outside_renee.ogg.import
+  s_490f69399a09b1::t_9748f77fbd5880 1-19
+assets/audio/bayside/police_call/police_phone_outside_tariq.ogg.import
+  s_490f69399a09b1::t_d049fd798d8fe5 1-19
+assets/audio/bayside/police_call/police_phone_seen_cal.ogg.import
+  s_490f69399a09b1::t_ebedcd02793e3a 1-19
+assets/audio/bayside/police_call/police_phone_seen_clerk.ogg.import
+  s_490f69399a09b1::t_f71ef5414cd2c5 1-19
+assets/audio/bayside/police_call/police_phone_seen_guard.ogg.import
+  s_490f69399a09b1::t_e839188bfc1032 1-19
+assets/audio/bayside/police_call/police_phone_seen_leila.ogg.import
+  s_490f69399a09b1::t_086bc1834d0425 1-19
+assets/audio/bayside/police_call/police_phone_seen_lena.ogg.import
+  s_490f69399a09b1::t_94e1882c6712e1 1-19
+assets/audio/bayside/police_call/police_phone_seen_manager.ogg.import
+  s_490f69399a09b1::t_dfca24244b7fd7 1-19
+assets/audio/bayside/police_call/police_phone_seen_mara.ogg.import
+  s_490f69399a09b1::t_c9adffd83fa448 1-19
+assets/audio/bayside/police_call/police_phone_seen_marcos.ogg.import
+  s_490f69399a09b1::t_b087c318204142 1-19
+assets/audio/bayside/police_call/police_phone_seen_nina.ogg.import
+  s_490f69399a09b1::t_ee247650ad9996 1-19
+assets/audio/bayside/police_call/police_phone_seen_owen.ogg.import
+  s_490f69399a09b1::t_dc37157a15268d 1-19
+assets/audio/bayside/police_call/police_phone_seen_renee.ogg.import
+  s_490f69399a09b1::t_9d0c90e3537c43 1-19
+assets/audio/bayside/police_call/police_phone_seen_tariq.ogg.import
+  s_490f69399a09b1::t_793b10d83ca329 1-19
+assets/audio/bayside/police_call/police_phone_shelf_cal.ogg.import
+  s_490f69399a09b1::t_22e32051a9998a 1-19
+assets/audio/bayside/police_call/police_phone_shelf_clerk.ogg.import
+  s_490f69399a09b1::t_a98e0a0e14b1dc 1-19
+assets/audio/bayside/police_call/police_phone_shelf_guard.ogg.import
+  s_490f69399a09b1::t_9cca6dbcf1fc0c 1-19
+assets/audio/bayside/police_call/police_phone_shelf_leila.ogg.import
+  s_490f69399a09b1::t_066e4f1e66524f 1-19
+assets/audio/bayside/police_call/police_phone_shelf_lena.ogg.import
+  s_490f69399a09b1::t_a825a52c5ad5cd 1-19
+assets/audio/bayside/police_call/police_phone_shelf_manager.ogg.import
+  s_490f69399a09b1::t_7e8305b0178df1 1-19
+assets/audio/bayside/police_call/police_phone_shelf_mara.ogg.import
+  s_490f69399a09b1::t_514c469825f092 1-19
+assets/audio/bayside/police_call/police_phone_shelf_marcos.ogg.import
+  s_490f69399a09b1::t_7444999c9c16cc 1-19
+assets/audio/bayside/police_call/police_phone_shelf_nina.ogg.import
+  s_490f69399a09b1::t_2ecb83f0de2979 1-19
+assets/audio/bayside/police_call/police_phone_shelf_owen.ogg.import
+  s_490f69399a09b1::t_a8f7f0d552fd98 1-19
+assets/audio/bayside/police_call/police_phone_shelf_renee.ogg.import
+  s_490f69399a09b1::t_338a8442683906 1-19
+assets/audio/bayside/police_call/police_phone_shelf_tariq.ogg.import
+  s_490f69399a09b1::t_029dc0b7fd9d70 1-19
+assets/audio/bayside/police_call/police_phone_staff_cal.ogg.import
+  s_490f69399a09b1::t_7bb26f37a27aa9 1-19
+assets/audio/bayside/police_call/police_phone_staff_clerk.ogg.import
+  s_490f69399a09b1::t_327e47c5164f36 1-19
+assets/audio/bayside/police_call/police_phone_staff_guard.ogg.import
+  s_490f69399a09b1::t_38c85c83a26dd4 1-19
+assets/audio/bayside/police_call/police_phone_staff_leila.ogg.import
+  s_490f69399a09b1::t_985514b6b3c284 1-19
+assets/audio/bayside/police_call/police_phone_staff_lena.ogg.import
+  s_490f69399a09b1::t_4c50ea87d39b30 1-19
+assets/audio/bayside/police_call/police_phone_staff_manager.ogg.import
+  s_490f69399a09b1::t_3e7c2fe9d5e5c7 1-19
+assets/audio/bayside/police_call/police_phone_staff_mara.ogg.import
+  s_490f69399a09b1::t_a792682dbd3b42 1-19
+assets/audio/bayside/police_call/police_phone_staff_marcos.ogg.import
+  s_490f69399a09b1::t_28c5dfa81d0d6c 1-19
+assets/audio/bayside/police_call/police_phone_staff_nina.ogg.import
+  s_490f69399a09b1::t_5a7460a96caf1f 1-19
+assets/audio/bayside/police_call/police_phone_staff_owen.ogg.import
+  s_490f69399a09b1::t_b0d63c578b322e 1-19
+assets/audio/bayside/police_call/police_phone_staff_renee.ogg.import
+  s_490f69399a09b1::t_cd0672d00a12c0 1-19
+assets/audio/bayside/police_call/police_phone_staff_tariq.ogg.import
+  s_490f69399a09b1::t_d8fdd6e811e0da 1-19
+assets/audio/bayside/police_call/police_phone_store_cal.ogg.import
+  s_490f69399a09b1::t_49196eeffef5c7 1-19
+assets/audio/bayside/police_call/police_phone_store_clerk.ogg.import
+  s_490f69399a09b1::t_faba0db700853d 1-19
+assets/audio/bayside/police_call/police_phone_store_guard.ogg.import
+  s_490f69399a09b1::t_e005af6c12345d 1-19
+assets/audio/bayside/police_call/police_phone_store_leila.ogg.import
+  s_490f69399a09b1::t_3545409e511a47 1-19
+assets/audio/bayside/police_call/police_phone_store_lena.ogg.import
+  s_490f69399a09b1::t_1d2395d0cd4334 1-19
+assets/audio/bayside/police_call/police_phone_store_manager.ogg.import
+  s_490f69399a09b1::t_6c5c893cba2bc7 1-19
+assets/audio/bayside/police_call/police_phone_store_mara.ogg.import
+  s_490f69399a09b1::t_7483c851462d67 1-19
+assets/audio/bayside/police_call/police_phone_store_marcos.ogg.import
+  s_490f69399a09b1::t_5adfb4b8d0fb5e 1-19
+assets/audio/bayside/police_call/police_phone_store_nina.ogg.import
+  s_490f69399a09b1::t_0772f15d2dcf9a 1-19
+assets/audio/bayside/police_call/police_phone_store_owen.ogg.import
+  s_490f69399a09b1::t_4029d89f30f5da 1-19
+assets/audio/bayside/police_call/police_phone_store_renee.ogg.import
+  s_490f69399a09b1::t_0b538817976561 1-19
+assets/audio/bayside/police_call/police_phone_store_tariq.ogg.import
+  s_490f69399a09b1::t_84b9917c67e669 1-19
+assets/audio/cameraman-jump.ogg.import
+  s_24394d9f972263::t_d0d29907ad865f 1-19
+assets/camera-crack.png.import
+  s_490f69399a09b1::t_c3a737b6cd861e 1-40
+data/bayside/authority_mouth.json
+  s_490f69399a09b1::t_41a3f99f1cce43 1
+data/bayside/cart_encounters_mouth.json
+  s_490f69399a09b1::t_7c7e4e0a799899 1
+gameplay/bayside/cart_encounters.gd.uid
+  s_490f69399a09b1::t_386e45d925ff01 1
+gameplay/bayside/cart_prank_cast.gd.uid
+  s_490f69399a09b1::t_9c47650e8e6b5d 1
+gameplay/bayside/police_call.gd.uid
+  s_490f69399a09b1::t_49b9a9c91638bd 1
+gameplay/camera_damage.gdshader.uid
+  s_24394d9f972263::t_88ff65158de38c 1
+gameplay/cameraman_effects.gd.uid
+  s_24394d9f972263::t_5a36f7af31bfd5 1
+tests/cart_pranks_smoke.gd.uid
+  s_490f69399a09b1::t_e57fdeecf13f02 1
+tests/cart_pranks_smoke.tscn
+  s_490f69399a09b1::t_220517a1d35082 1-10
+assets/audio/bayside/police_call/police_phone_bump_again_shopper_female.ogg.import
+  s_490f69399a09b1::t_e6e8eff33da1f6 1-19
+assets/audio/bayside/police_call/police_phone_bump_again_shopper_male.ogg.import
+  s_490f69399a09b1::t_c4e6a7f651328d 1-19
+assets/audio/bayside/police_call/police_phone_bump_shopper_female.ogg.import
+  s_490f69399a09b1::t_345f541671cff3 1-19
+assets/audio/bayside/police_call/police_phone_bump_shopper_male.ogg.import
+  s_490f69399a09b1::t_d8232f5cdb5c78 1-19
+assets/audio/bayside/police_call/police_phone_camera_again_shopper_female.ogg.import
+  s_490f69399a09b1::t_90ec338cf002c4 1-19
+assets/audio/bayside/police_call/police_phone_camera_again_shopper_male.ogg.import
+  s_490f69399a09b1::t_f31623a14243dc 1-19
+assets/audio/bayside/police_call/police_phone_camera_shopper_female.ogg.import
+  s_490f69399a09b1::t_3ce485c924460c 1-19
+assets/audio/bayside/police_call/police_phone_camera_shopper_male.ogg.import
+  s_490f69399a09b1::t_0edcc5ebb5f92c 1-19
+assets/audio/bayside/police_call/police_phone_cart_again_shopper_female.ogg.import
+  s_490f69399a09b1::t_207f694be92c54 1-19
+assets/audio/bayside/police_call/police_phone_cart_again_shopper_male.ogg.import
+  s_490f69399a09b1::t_9c84c30b0cd7c1 1-19
+assets/audio/bayside/police_call/police_phone_cart_shopper_female.ogg.import
+  s_490f69399a09b1::t_7fc40cb2e34a2b 1-19
+assets/audio/bayside/police_call/police_phone_cart_shopper_male.ogg.import
+  s_490f69399a09b1::t_963cf76eb619ad 1-19
+assets/audio/bayside/police_call/police_phone_disturbance_shopper_female.ogg.import
+  s_490f69399a09b1::t_562a42812c6473 1-19
+assets/audio/bayside/police_call/police_phone_disturbance_shopper_male.ogg.import
+  s_490f69399a09b1::t_41a808fe42c1cb 1-19
+assets/audio/bayside/police_call/police_phone_heard_shopper_female.ogg.import
+  s_490f69399a09b1::t_5ad02f690f5b41 1-19
+assets/audio/bayside/police_call/police_phone_heard_shopper_male.ogg.import
+  s_490f69399a09b1::t_218cb76f8167c7 1-19
+assets/audio/bayside/police_call/police_phone_inside_shopper_female.ogg.import
+  s_490f69399a09b1::t_ea0b13d375b533 1-19
+assets/audio/bayside/police_call/police_phone_inside_shopper_male.ogg.import
+  s_490f69399a09b1::t_415f753c01576c 1-19
+assets/audio/bayside/police_call/police_phone_outside_guard.ogg.import
+  s_490f69399a09b1::t_b2f7faba49efd6 1-19
+assets/audio/bayside/police_call/police_phone_outside_shopper_female.ogg.import
+  s_490f69399a09b1::t_fdfc102d7c2d7c 1-19
+assets/audio/bayside/police_call/police_phone_outside_shopper_male.ogg.import
+  s_490f69399a09b1::t_3b203a72c76c76 1-19
+assets/audio/bayside/police_call/police_phone_seen_shopper_female.ogg.import
+  s_490f69399a09b1::t_a3822502a8417f 1-19
+assets/audio/bayside/police_call/police_phone_seen_shopper_male.ogg.import
+  s_490f69399a09b1::t_cfce2deb61e778 1-19
+assets/audio/bayside/police_call/police_phone_shelf_shopper_female.ogg.import
+  s_490f69399a09b1::t_96c84008324260 1-19
+assets/audio/bayside/police_call/police_phone_shelf_shopper_male.ogg.import
+  s_490f69399a09b1::t_abd278f8fbacde 1-19
+assets/audio/bayside/police_call/police_phone_staff_shopper_female.ogg.import
+  s_490f69399a09b1::t_a974384b5eb24d 1-19
+assets/audio/bayside/police_call/police_phone_staff_shopper_male.ogg.import
+  s_490f69399a09b1::t_625cc4c9d0dc5d 1-19
+assets/audio/bayside/police_call/police_phone_store_shopper_female.ogg.import
+  s_490f69399a09b1::t_e86b698192711e 1-19
+assets/audio/bayside/police_call/police_phone_store_shopper_male.ogg.import
+  s_490f69399a09b1::t_8c96d31c7b7a65 1-19
+data/bayside/police_call_mouth.json
+  s_490f69399a09b1::t_87a9639c2d9230 1
+gameplay/bayside/harassment.gd.uid
+  s_490f69399a09b1::t_253775b4d6d53a 1
+gameplay/cameraman_audio.gd.uid
+  s_490f69399a09b1::t_0906b087aeb0d6 1
+gameplay/cameraman_hands.gd.uid
+  s_490f69399a09b1::t_8f6ccb70d1c8bb 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "38a72785aabee942b534b6c7e970fb618a47f95d",
+  "prompts": {},
+  "sessions": {
+    "s_24394d9f972263": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24848-8d27-70d2-ba91-0307e6f1667c",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    },
+    "s_490f69399a09b1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2485f-24c1-7582-ab1b-260c180b5322",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    }
+  }
+}
