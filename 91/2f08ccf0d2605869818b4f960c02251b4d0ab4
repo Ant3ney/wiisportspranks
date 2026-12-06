@@ -1,0 +1,223 @@
+gameplay/filming/framing.gd
+  s_490f69399a09b1::t_ba970a5d14286a 5,32,34-35
+tests/level_01_smoke.gd
+  s_490f69399a09b1::t_064cbb96bd4d7b 49-50,83-85,365-366
+  s_490f69399a09b1::t_4bd240032576be 186-189
+  s_490f69399a09b1::t_7568747879aace 245
+ai_context/level-01-site-plan.md
+  s_490f69399a09b1::t_54d95141afa391 8,10,14
+gameplay/filming/performer_pose.gd
+  s_490f69399a09b1::t_549692a6e0a708 14,49-50,62-63,79-80,103,106-120,128-133
+data/bayside/on_your_side_dialogue.json
+  s_490f69399a09b1::t_338fc243662cdb 1-6,8-69,71-83,85-135,137-202
+  s_490f69399a09b1::t_549692a6e0a708 7
+  s_24394d9f972263::t_57bf4c355f894c 70,84,136
+gameplay/set_geometry.gd
+  s_490f69399a09b1::t_070928a888a4be 29-36,41-46
+gameplay/bayside/traffic.gd
+  s_490f69399a09b1::t_2b9fe8e3c0fd1d 6-7,12,20,24-25,33,42,80,96-114,119-128
+  s_490f69399a09b1::t_c7eb2c9a993050 115-118
+gameplay/bayside/shopping_cart.gd
+  s_490f69399a09b1::t_bc91226880d146 171
+  s_490f69399a09b1::t_cdb87f1fe6fe4e 20,75-78,95-109,111-128,130
+  s_490f69399a09b1::t_2b9fe8e3c0fd1d 6,16-17,46-53,151-153,156
+  s_490f69399a09b1::t_c7eb2c9a993050 148-150
+  s_490f69399a09b1::t_b73de2f09a8188 66,69
+  s_490f69399a09b1::t_ba970a5d14286a 32-33,67-68,70-74
+ai_context/campaign.md
+  s_490f69399a09b1::t_54d95141afa391 8
+data/bayside/first_day_dialogue.json
+  s_490f69399a09b1::t_549692a6e0a708 15
+gameplay/npc/npc_actor.gd
+  s_490f69399a09b1::t_ba970a5d14286a 96-98
+gameplay/bayside/take.gd
+  s_490f69399a09b1::t_bc91226880d146 47-48
+  s_490f69399a09b1::t_ba970a5d14286a 73,75-79,100-104
+  s_490f69399a09b1::t_7568747879aace 1-41,43,49-72,74,80-81,83-99,105-197
+  s_490f69399a09b1::t_2b9fe8e3c0fd1d 42,82
+  s_490f69399a09b1::t_54d95141afa391 44-46
+gameplay/bayside/level_02.tscn
+  s_490f69399a09b1::t_d1ed6e4b5aa887 1-92
+gameplay/cameraman.tscn
+  s_24394d9f972263::t_458d7d819daeda 6
+  s_490f69399a09b1::t_ba970a5d14286a 11-12
+ai_context/first-day-on-the-job.md
+  s_490f69399a09b1::t_a212a0c4e64431 7-8
+gameplay/bayside/cart_shove.gd
+  s_490f69399a09b1::t_7568747879aace 1-32,34-37
+  s_490f69399a09b1::t_b73de2f09a8188 33
+data/npc/looks/bayside_manager.tres
+  s_490f69399a09b1::t_7568747879aace 1-8
+README.md
+  s_24394d9f972263::t_3bac559e9d9a66 10-11
+  s_490f69399a09b1::t_4ea66ed179afa3 17
+  s_490f69399a09b1::t_54d95141afa391 8,13,37,41,60-64
+  s_490f69399a09b1::t_837d9481cd4cbc 65-66
+gameplay/bayside/supermarket.gd
+  s_490f69399a09b1::t_387fcc66c7cd0a 150-151,175-176
+  s_490f69399a09b1::t_49318046317c07 10-12,60-64,66-71,262-263
+  s_490f69399a09b1::t_c7eb2c9a993050 65
+source_assets/design_references/Wii_Sports_Pranks_Story_Mode_Revised_v3.md
+  s_490f69399a09b1::t_54d95141afa391 68,101,147,149,151,153,155,157-159,161,163,165,167,169
+gameplay/bayside/level_02.gd
+  s_490f69399a09b1::t_e91fe7c6e8fb04 372-374,625
+  s_490f69399a09b1::t_54d95141afa391 81,404-407
+  s_490f69399a09b1::t_a7373c80b454bb 378
+  s_490f69399a09b1::t_d51d1a5a78c802 94-98
+  s_490f69399a09b1::t_b73de2f09a8188 508
+  s_490f69399a09b1::t_a212a0c4e64431 502-505,511
+  s_490f69399a09b1::t_cdb87f1fe6fe4e 514
+  s_24394d9f972263::t_3bafde0b5a5427 272
+  s_490f69399a09b1::t_f65c8389210be0 282-291,318,347,365,370,393,399,433,488,566
+  s_490f69399a09b1::t_ba970a5d14286a 106-220
+  s_24394d9f972263::t_7873fb89914d15 1-80,82-93,99-105,221-271,273-281,292-317,319-346,348-364,366-369,371,375-377,379-392,394-398,400-403,408-432,434-487,489-501,506-507,509-510,512-513,515-565,567-624,626-639
+ai_context/index.md
+  s_490f69399a09b1::t_54d95141afa391 13
+  s_490f69399a09b1::t_4ea66ed179afa3 15
+gameplay/bayside/shoppers.gd
+  s_490f69399a09b1::t_7568747879aace 7,50-58,231,236-237
+  s_490f69399a09b1::t_549692a6e0a708 9-20,238-242
+  s_490f69399a09b1::t_cdb87f1fe6fe4e 116,118-119,121
+  s_490f69399a09b1::t_ba970a5d14286a 88,148-150
+  s_490f69399a09b1::t_b25f192599f7d0 113-115
+gameplay/bayside/parcel.gd
+  s_490f69399a09b1::t_387fcc66c7cd0a 8,15,319-320
+  s_490f69399a09b1::t_adcd4ed57e7b60 9-14
+project.godot
+  s_24394d9f972263::t_458d7d819daeda 64-79
+  s_490f69399a09b1::t_070928a888a4be 86-92
+ai_context/npc-crowds.md
+  s_490f69399a09b1::t_54d95141afa391 36
+  s_490f69399a09b1::t_a212a0c4e64431 38-42,46
+  s_24394d9f972263::t_c7554a7c854a6e 37
+ai_context/game-flow.md
+  s_24394d9f972263::t_89bad772962fbf 19
+  s_24394d9f972263::t_3bac559e9d9a66 17-18,20-21
+gameplay/bayside/take_audio.gd
+  s_490f69399a09b1::t_59d144870da867 5,8-24,29-43,46,49-50,52,55,58,63,65-67,71-75,77-84,87,94-95,100-102,120,122,127-136,146-149,151,155-180,183-199,203-204,206-213,216-220,226,230-267,269-271,276-282,286,290,294,296,298,302,305,309-310
+  s_490f69399a09b1::t_c7eb2c9a993050 108-110,112-114,221-225,272-275
+  s_490f69399a09b1::t_2b9fe8e3c0fd1d 103-107,111,115,205,214-215,227-229,268,295,303-304
+  s_490f69399a09b1::t_387fcc66c7cd0a 85-86,88-90
+  s_490f69399a09b1::t_affc1022f1a770 116-117
+tests/level_02_smoke.gd
+  s_490f69399a09b1::t_86453bdca2096b 64,87,169,181-183,210,227,232,286,327,337,350
+  s_24394d9f972263::t_3bafde0b5a5427 295
+  s_490f69399a09b1::t_877392ed9a9ca6 309-311
+  s_490f69399a09b1::t_064cbb96bd4d7b 36-46,298-308,312-313
+  s_490f69399a09b1::t_c9d96d0cbb3e81 12-24,89-143
+  s_490f69399a09b1::t_f65c8389210be0 176,184-189
+  s_490f69399a09b1::t_4bd240032576be 211-214
+  s_490f69399a09b1::t_a6ce2027d83666 1-11,25-35,47-63,65-86,88,144-168,170-175,177-180,190-209,215-226,228-231,233-285,287-294,296-297,314-326,328-336,338-349,351-369
+tests/npc_smoke.gd
+  s_490f69399a09b1::t_24f90174bf3540 20,55-57,79-84,99-101,118-120,156-158,194-224,230,261
+  s_490f69399a09b1::t_85fced22b5707a 225-229
+  s_490f69399a09b1::t_4c7d2e2c616713 231-232,259-260,268,286-288,309-315,339-342
+ai_context/design-direction.md
+  s_490f69399a09b1::t_54d95141afa391 16,29
+gameplay/bayside/market_set.tscn
+  s_490f69399a09b1::t_7568747879aace 1-50
+ai_context/im-on-your-side-bro.md
+  s_490f69399a09b1::t_54d95141afa391 1-6,8-9
+  s_490f69399a09b1::t_a212a0c4e64431 7
+gameplay/bayside/level_01.gd
+  s_490f69399a09b1::t_ba970a5d14286a 51,69,81,127,191-192,196,221,253,322
+  s_490f69399a09b1::t_7568747879aace 2,52,72-73,93,126,151,278,344,346,349,355-357,359,361-365,369
+tests/campaign_smoke.gd
+  s_24394d9f972263::t_3bac559e9d9a66 219-222,224-234,239,243
+  s_24394d9f972263::t_8bbe1294d381f3 264
+  s_24394d9f972263::t_2601cd23ede8bd 173-174,182-218,223,235-238,240-242,244-256
+  s_24394d9f972263::t_58d4650276aafd 71,76,118,257-258
+gameplay/npc/npc_walker.gd
+  s_490f69399a09b1::t_c634d886dec14f 41,56-58,63,68-71,75-80
+  s_490f69399a09b1::t_877392ed9a9ca6 59-62
+  s_490f69399a09b1::t_09aff4c015a2c9 1-40,42-55,64-67,72-74,81-84
+gameplay/practice_set.gd
+  s_490f69399a09b1::t_070928a888a4be 75,77-78,161
+gameplay/cameraman.gd
+  s_24394d9f972263::t_f4536662551b67 75,112,173-180
+  s_24394d9f972263::t_458d7d819daeda 6,10-19,22-25,31-35,41-43,48-50,54-59,63-74,78-85,87-89,94,110-111,113-164,166-172,181-195,199-203
+  s_490f69399a09b1::t_b73de2f09a8188 165
+ai_context/bayside-audio.md
+  s_490f69399a09b1::t_4ea66ed179afa3 1-8
+source_assets/level_01/render_audio.py
+  s_490f69399a09b1::t_f38737b5191bf6 30-35,51-55,65-125,128-133,148,152,188,208,212-222,224,231-233,235-242,246,248-251,259,261-263,265,267-270,278,280-281
+  s_490f69399a09b1::t_6fe4c181b554a9 275-276
+gameplay/bayside/level_01.tscn
+  s_490f69399a09b1::t_7568747879aace 1,4,12
+gameplay/bayside/cast_actor.gd
+  s_490f69399a09b1::t_09aff4c015a2c9 2,18,25-27,42-44,80,261-263,293-297,311-314,316-320,323-324,329-335,340
+  s_490f69399a09b1::t_cdb87f1fe6fe4e 290,298-310,315,321
+  s_490f69399a09b1::t_b25f192599f7d0 158-160
+  s_490f69399a09b1::t_bc91226880d146 271
+  s_490f69399a09b1::t_d1e9d461d7631f 116-118,122-127,169-172,191,195,197,233-239,247-254,336-339,341-348,372-375
+gameplay/bayside/returning_shoppers.gd
+  s_490f69399a09b1::t_ba970a5d14286a 60-61
+  s_490f69399a09b1::t_d1ed6e4b5aa887 1-39,41-59,62-98
+  s_490f69399a09b1::t_54d95141afa391 40
+assets/audio/bayside/cart_roll_plaza.ogg.import
+  s_490f69399a09b1::t_d83a3171810c7b 1-19
+assets/audio/bayside/chatter_aisles.ogg.import
+  s_490f69399a09b1::t_299ce1f9ef4140 1-19
+assets/audio/bayside/chatter_checkout.ogg.import
+  s_490f69399a09b1::t_a885d52c4fa2bf 1-19
+assets/audio/bayside/chatter_plaza.ogg.import
+  s_490f69399a09b1::t_0ea98974a730a2 1-19
+assets/audio/bayside/checkout_scan.ogg.import
+  s_490f69399a09b1::t_058c92e5e7a3fc 1-19
+assets/audio/bayside/plaza_birds.ogg.import
+  s_490f69399a09b1::t_8e30c5d7434208 1-19
+assets/audio/bayside/plaza_birds_alt.ogg.import
+  s_490f69399a09b1::t_d6529b10599048 1-19
+assets/audio/bayside/plaza_car.ogg.import
+  s_490f69399a09b1::t_eca700467f826c 1-19
+assets/audio/bayside/step_asphalt.ogg.import
+  s_490f69399a09b1::t_1d3dfe3cf97538 1-19
+assets/audio/bayside/step_plaza_alt.ogg.import
+  s_490f69399a09b1::t_69555418ff36c7 1-19
+assets/audio/bayside/step_tile_alt.ogg.import
+  s_490f69399a09b1::t_d326909cae3bcc 1-19
+data/bayside/on_your_side_mouth.json
+  s_490f69399a09b1::t_058f81db2e216d 1
+data/campaign.tres
+  s_490f69399a09b1::t_af6b40735e6113 1,8,19,22-24,26,108,128
+gameplay/bayside/hand_basket.gd
+  s_490f69399a09b1::t_36b5d13a8e96ec 1-35
+gameplay/bayside/level_02.gd.uid
+  s_490f69399a09b1::t_cbfcf578ef1403 1
+gameplay/bayside/returning_shoppers.gd.uid
+  s_490f69399a09b1::t_f389bcdcae2f19 1
+gameplay/filming/awareness.gd
+  s_490f69399a09b1::t_97ab12382fb497 20-21,34-44
+gameplay/npc/npc_walker.gd.uid
+  s_490f69399a09b1::t_63e6b163e661ba 1
+tests/level_02_smoke.tscn
+  s_490f69399a09b1::t_722fcd0401ea8d 1-10
+gameplay/bayside/hand_basket.gd.uid
+  s_490f69399a09b1::t_f789837c1a8040 1
+tests/level_02_smoke.gd.uid
+  s_490f69399a09b1::t_e9724bac1d1461 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "912f08ccf0d2605869818b4f960c02251b4d0ab4",
+  "prompts": {},
+  "sessions": {
+    "s_24394d9f972263": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24848-8d27-70d2-ba91-0307e6f1667c",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    },
+    "s_490f69399a09b1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2485f-24c1-7582-ab1b-260c180b5322",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    }
+  }
+}
