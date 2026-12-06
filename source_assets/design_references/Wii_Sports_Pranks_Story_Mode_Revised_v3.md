@@ -96,7 +96,7 @@ The humor works best if Dex is exceptionally obnoxious while the people around h
 
 | # | Scenario | Location | Main gameplay progression |
 | --- | --- | --- | --- |
-| 1 | First Day on the Job | Public park | Basic aiming and framing |
+| 1 | First Day on the Job | Bayside Supermarket | Aiming, holding a shot, and following Dex |
 | 2 | World's Best Coach | Sports center | Moving and following Dex |
 | 3 | Everything Is Free | Boardwalk and café | Following Dex through crowds |
 | 4 | A Very Important Person | Town hall | Changing positions and escaping angry people |
@@ -119,25 +119,27 @@ The opening scenarios take place in a world that looks and feels like a normal, 
 
 ### Scenario 1 — First Day on the Job
 
-**Location:** A sunny public park with a fountain, benches, a jogging path, and a small maintenance shed.
+**Location**
 
-**Characters:** Dex, James, Walt, Nina.
+Bayside Supermarket and the plaza outside.
 
-**Opening cutscene**
+**Characters**
 
-James hands the player a camera and introduces Dex. He explains that the job is to keep him in frame, get a few usable videos, and finish the day's shoot. He adds, "I thought this would be a nice, easy job before retirement." Dex interrupts to announce that they are about to change the internet forever. Behind him, Walt is quietly eating lunch on a bench. Dex gives the player his first instruction: "Just keep rolling."
+Dex, the cameraman, James, Nina, and the supermarket shoppers and staff.
+
+**Opening**
+
+The level starts in the viewfinder on the plaza. Dex calls the new cameraman over and waits for a steady shot. He announces that he's going to move people's shopping carts to see how they react. A few people stop to look at him.
 
 **Gameplay**
 
-Dex conducts ridiculous unsolicited interviews with people in the park. He asks Walt to explain why the park is a terrible place to relax, then asks passing joggers to rate his running technique while standing completely still.
+Dex walks the cereal aisle and shoves Marcos's cart. Marcos asks why Dex touched it, retrieves it, and goes back to shopping. In beverages, Renee argues with Dex about whether her cart was in the way, then notices the camera and asks to be left out of the video.
 
-The player mostly stays in one area, learning to aim and frame Dex as he moves between people. Walt tries to ignore him. Nina looks directly at the camera and asks whether they have permission to film.
+Renee reports the incident to an employee while Dex heads to produce. Nina saw the argument in beverages and speaks up when Dex shoves another cart. An employee tries to work out what happened. The manager asks Dex and the cameraman to leave.
 
-**Ending cutscene**
+**Ending**
 
-Walt tells Dex to go away. Dex turns to the camera with a triumphant expression: "He loved it."
-
-James checks the upload later. It has a few hundred views, which is more than Dex usually gets. He reluctantly agrees to organize another shoot.
+The player follows Dex out through the automatic exit. Dex admits the shoot went badly, spots the camera, and records a triumphant outro. James asks if they got kicked out. Dex says, “Technically.” James looks at the cameraman and sighs.
 
 ---
 
@@ -393,7 +395,7 @@ The world is now at war. Familiar, colorful locations from the early levels retu
 
 **Opening cutscene**
 
-James calls to say that the crew needs to get somewhere safe. Bell tells Dex and the cameraman to head toward a civilian shelter. Dex looks at the first video from the park on his phone and announces that he wants to make a "day in the life during a war" vlog.
+James calls to say that the crew needs to get somewhere safe. Bell tells Dex and the cameraman to head toward a civilian shelter. Dex looks at the supermarket video on his phone and announces that he wants to make a "day in the life during a war" vlog.
 
 **Gameplay**
 
@@ -550,7 +552,7 @@ The war should be presented non-graphically, preserving the clean, playful visua
 
 ### Reuse characters and places
 
-Players should keep encountering familiar people. The angry café owner is much funnier when she is the same café owner from the first hour of the game. Revisiting the park, sports center, town hall, and stadium lets the player see the consequences of Dex's actions without additional exposition. It also helps limit the number of entirely new environments and character designs required.
+Players should keep encountering familiar people. The angry café owner is much funnier when she is the same café owner from the first hour of the game. Revisiting the supermarket, sports center, town hall, and stadium lets the player see the consequences of Dex's actions without additional exposition. It also helps limit the number of entirely new environments and character designs required.
 
 ### Keep the camera central
 
@@ -563,7 +565,7 @@ Initially, the cameraman records because it is the job. During the crisis, the c
 | Running joke | Setup | Payoff |
 | --- | --- | --- |
 | **"Keep rolling."** | Dex's routine instruction on the first day. | Becomes his instruction in the middle of a war and during his final confession. |
-| **"He loved it."** | Dex misreads Walt's annoyance in the park. | He tries to say the same thing after a diplomatic official storms away. James interrupts him. |
+| **"He loved it."** | Dex misreads a shopper's annoyance. | He tries to say the same thing after a diplomatic official storms away. James interrupts him. |
 | **Bev's running bill** | The café owner keeps track of her losses from the boardwalk prank. | She presents the bill to Dex when he arrives at the shelter, then again during the epilogue. |
 | **Bell's warning** | The officer warns Dex that a camera does not make something acceptable. | He repeats the same sentence when Dex asks if community service can become content. |
 | **The unfinished tennis match** | Dex interrupts Nina and Felix's game in the sports center. | They help civilians together, still argue about the score, and finally finish the match in the epilogue. |
@@ -578,4 +580,4 @@ This is a proposed story campaign, not a final technical specification. The work
 
 The story intentionally does not specify camera scoring formulas, exact camera controls, health, checkpoints, difficulty settings, individual enemy behavior, or level layouts. Those decisions should be made when developing the individual gameplay scenarios. The fictional war is presented through the camera operator's experience, not as a military simulation.
 
-The campaign follows the original concept's main rule: the player starts by filming a silly YouTuber in a pleasant park and ends by filming the same silly YouTuber in the middle of a war he helped start. The gameplay and the hijinks remain the focus.
+The campaign follows the original concept's main rule: the player starts by filming a silly YouTuber in a bright supermarket and ends by filming the same silly YouTuber in the middle of a war he helped start. The gameplay and the hijinks remain the focus.

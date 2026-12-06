@@ -4,7 +4,7 @@ Read this when changing export settings or investigating browser input, audio, l
 
 ## Export boundary
 
-The Web preset uses Godot's Compatibility renderer, WebGL 2, and single-threaded WebAssembly. The project config caps rendering at 60 FPS and requests 0.85 scale for 3D rendering. The preset exports all resources and excludes `tests/` and `build/`. Check the export log when adding large reference art, since `source_assets/` has no explicit exclusion in the preset. [Engine settings](../project.godot) · [Export preset](../export_presets.cfg) · [Build commands](../README.md#browser-build)
+The Web preset uses Godot's Compatibility renderer, WebGL 2, and single-threaded WebAssembly. The project config caps rendering at 60 FPS and requests 0.85 scale for 3D rendering. The preset includes the skinned runtime crowd kit and excludes the NPC editor dock, source art, tests, and build outputs. [Engine settings](../project.godot) · [Export preset](../export_presets.cfg) · [Build commands](../README.md#browser-build)
 
 ## Browser behavior
 

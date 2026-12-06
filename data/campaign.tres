@@ -1,15 +1,19 @@
-[gd_resource type="Resource" script_class="CampaignData" load_steps=17 format=3]
+[gd_resource type="Resource" script_class="CampaignData" load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://data/campaign.gd" id="1_campaign"]
 [ext_resource type="Script" path="res://data/scenario.gd" id="2_scenario"]
+[ext_resource type="Resource" path="res://data/npc/sports_center_crowd.tres" id="3_center"]
+[ext_resource type="Resource" path="res://data/npc/friendship_cup_crowd.tres" id="4_cup"]
+[ext_resource type="PackedScene" path="res://gameplay/bayside/level_01.tscn" id="5_market"]
 
 [sub_resource type="Resource" id="first_day"]
 script = ExtResource("2_scenario")
 id = "first-day"
 title = "First Day on the Job"
-location = "Bayside Public Park"
-setting = 0
-accent = Color(0.17, 0.58, 0.45, 1)
+location = "Bayside Supermarket"
+setting = 7
+accent = Color(0.86, 0.26, 0.26, 1)
+scene = ExtResource("5_market")
 
 [sub_resource type="Resource" id="best_coach"]
 script = ExtResource("2_scenario")
@@ -18,6 +22,7 @@ title = "World's Best Coach"
 location = "Bayside Sports Center"
 setting = 1
 accent = Color(0.16, 0.42, 0.83, 1)
+crowd_layout = ExtResource("3_center")
 
 [sub_resource type="Resource" id="everything_free"]
 script = ExtResource("2_scenario")
@@ -42,6 +47,7 @@ title = "International Content"
 location = "Friendship Cup Grounds"
 setting = 6
 accent = Color(0.2, 0.62, 0.84, 1)
+crowd_layout = ExtResource("4_cup")
 
 [sub_resource type="Resource" id="rubber_duck_incident"]
 script = ExtResource("2_scenario")

@@ -1,0 +1,503 @@
+[gd_resource type="Resource" script_class="NpcCatalog" load_steps=72 format=3]
+
+[ext_resource type="Script" path="res://data/npc/npc_catalog.gd" id="1"]
+[ext_resource type="Script" path="res://data/npc/npc_option.gd" id="2"]
+[ext_resource type="PackedScene" path="res://assets/npc/bayside_character_kit.glb" id="3"]
+[ext_resource type="Resource" path="res://data/npc/presets/residents.tres" id="4"]
+[ext_resource type="Resource" path="res://data/npc/presets/athletes.tres" id="5"]
+[ext_resource type="Resource" path="res://data/npc/presets/vendors.tres" id="6"]
+[ext_resource type="Resource" path="res://data/npc/presets/bluewater_fans.tres" id="7"]
+[ext_resource type="Resource" path="res://data/npc/presets/sunshore_fans.tres" id="8"]
+
+[sub_resource type="Resource" id="body_lean"]
+script = ExtResource("2")
+id = &"lean"
+slot = &"body"
+label = "Compact"
+mesh_name = &"body_lean"
+body_scale = 0.94
+
+[sub_resource type="Resource" id="body_regular"]
+script = ExtResource("2")
+id = &"regular"
+slot = &"body"
+label = "Regular"
+mesh_name = &"body_regular"
+body_scale = 1.0
+
+[sub_resource type="Resource" id="body_broad"]
+script = ExtResource("2")
+id = &"broad"
+slot = &"body"
+label = "Broad"
+mesh_name = &"body_broad"
+body_scale = 1.045
+
+[sub_resource type="Resource" id="head_round"]
+script = ExtResource("2")
+id = &"round"
+slot = &"head"
+label = "Round"
+mesh_name = &"head_round"
+
+[sub_resource type="Resource" id="head_square"]
+script = ExtResource("2")
+id = &"square"
+slot = &"head"
+label = "Square jaw"
+mesh_name = &"head_square"
+
+[sub_resource type="Resource" id="head_oval"]
+script = ExtResource("2")
+id = &"oval"
+slot = &"head"
+label = "Tall oval"
+mesh_name = &"head_oval"
+
+[sub_resource type="Resource" id="face_bright"]
+script = ExtResource("2")
+id = &"bright"
+slot = &"face"
+label = "Bright"
+fit_slot = &"head"
+fit_meshes = Dictionary[StringName, StringName]({&"round": &"face_bright_round", &"square": &"face_bright_square", &"oval": &"face_bright_oval"})
+
+[sub_resource type="Resource" id="face_focused"]
+script = ExtResource("2")
+id = &"focused"
+slot = &"face"
+label = "Focused"
+fit_slot = &"head"
+fit_meshes = Dictionary[StringName, StringName]({&"round": &"face_focused_round", &"square": &"face_focused_square", &"oval": &"face_focused_oval"})
+
+[sub_resource type="Resource" id="face_relaxed"]
+script = ExtResource("2")
+id = &"relaxed"
+slot = &"face"
+label = "Relaxed"
+fit_slot = &"head"
+fit_meshes = Dictionary[StringName, StringName]({&"round": &"face_relaxed_round", &"square": &"face_relaxed_square", &"oval": &"face_relaxed_oval"})
+
+[sub_resource type="Resource" id="face_kind"]
+script = ExtResource("2")
+id = &"kind"
+slot = &"face"
+label = "Gentle"
+fit_slot = &"head"
+fit_meshes = Dictionary[StringName, StringName]({&"round": &"face_kind_round", &"square": &"face_kind_square", &"oval": &"face_kind_oval"})
+
+[sub_resource type="Resource" id="hair_bald"]
+script = ExtResource("2")
+id = &"bald"
+slot = &"hair"
+label = "Shaved"
+tags = PackedStringArray("hat_fit", "band_fit")
+
+[sub_resource type="Resource" id="hair_crop"]
+script = ExtResource("2")
+id = &"crop"
+slot = &"hair"
+label = "Close crop"
+fit_slot = &"head"
+fit_meshes = Dictionary[StringName, StringName]({&"round": &"hair_crop_round", &"square": &"hair_crop_square", &"oval": &"hair_crop_oval"})
+tags = PackedStringArray("hat_fit", "band_fit")
+
+[sub_resource type="Resource" id="hair_sweep"]
+script = ExtResource("2")
+id = &"sweep"
+slot = &"hair"
+label = "Side sweep"
+fit_slot = &"head"
+fit_meshes = Dictionary[StringName, StringName]({&"round": &"hair_sweep_round", &"square": &"hair_sweep_square", &"oval": &"hair_sweep_oval"})
+
+[sub_resource type="Resource" id="hair_quiff"]
+script = ExtResource("2")
+id = &"quiff"
+slot = &"hair"
+label = "Quiff"
+fit_slot = &"head"
+fit_meshes = Dictionary[StringName, StringName]({&"round": &"hair_quiff_round", &"square": &"hair_quiff_square", &"oval": &"hair_quiff_oval"})
+
+[sub_resource type="Resource" id="hair_pony"]
+script = ExtResource("2")
+id = &"pony"
+slot = &"hair"
+label = "High ponytail"
+fit_slot = &"head"
+fit_meshes = Dictionary[StringName, StringName]({&"round": &"hair_pony_round", &"square": &"hair_pony_square", &"oval": &"hair_pony_oval"})
+tags = PackedStringArray("band_fit")
+
+[sub_resource type="Resource" id="hair_bob"]
+script = ExtResource("2")
+id = &"bob"
+slot = &"hair"
+label = "Soft bob"
+fit_slot = &"head"
+fit_meshes = Dictionary[StringName, StringName]({&"round": &"hair_bob_round", &"square": &"hair_bob_square", &"oval": &"hair_bob_oval"})
+
+[sub_resource type="Resource" id="hair_curls"]
+script = ExtResource("2")
+id = &"curls"
+slot = &"hair"
+label = "Round curls"
+fit_slot = &"head"
+fit_meshes = Dictionary[StringName, StringName]({&"round": &"hair_curls_round", &"square": &"hair_curls_square", &"oval": &"hair_curls_oval"})
+
+[sub_resource type="Resource" id="top_tee"]
+script = ExtResource("2")
+id = &"tee"
+slot = &"top"
+label = "Crewneck tee"
+fit_slot = &"body"
+fit_meshes = Dictionary[StringName, StringName]({&"lean": &"top_tee_lean", &"regular": &"top_tee_regular", &"broad": &"top_tee_broad"})
+
+[sub_resource type="Resource" id="top_polo"]
+script = ExtResource("2")
+id = &"polo"
+slot = &"top"
+label = "Polo"
+fit_slot = &"body"
+fit_meshes = Dictionary[StringName, StringName]({&"lean": &"top_polo_lean", &"regular": &"top_polo_regular", &"broad": &"top_polo_broad"})
+
+[sub_resource type="Resource" id="top_hoodie"]
+script = ExtResource("2")
+id = &"hoodie"
+slot = &"top"
+label = "Pullover hoodie"
+fit_slot = &"body"
+fit_meshes = Dictionary[StringName, StringName]({&"lean": &"top_hoodie_lean", &"regular": &"top_hoodie_regular", &"broad": &"top_hoodie_broad"})
+
+[sub_resource type="Resource" id="top_tank"]
+script = ExtResource("2")
+id = &"tank"
+slot = &"top"
+label = "Track singlet"
+fit_slot = &"body"
+fit_meshes = Dictionary[StringName, StringName]({&"lean": &"top_tank_lean", &"regular": &"top_tank_regular"})
+
+[sub_resource type="Resource" id="top_apron"]
+script = ExtResource("2")
+id = &"apron"
+slot = &"top"
+label = "Cafe apron"
+fit_slot = &"body"
+fit_meshes = Dictionary[StringName, StringName]({&"regular": &"top_apron_regular", &"broad": &"top_apron_broad"})
+
+[sub_resource type="Resource" id="top_wave_jersey"]
+script = ExtResource("2")
+id = &"wave_jersey"
+slot = &"top"
+label = "Bluewater wave jersey"
+fit_slot = &"body"
+fit_meshes = Dictionary[StringName, StringName]({&"lean": &"top_wave_jersey_lean", &"regular": &"top_wave_jersey_regular", &"broad": &"top_wave_jersey_broad"})
+tags = PackedStringArray("wave_uniform")
+requires = PackedStringArray("bluewater")
+
+[sub_resource type="Resource" id="top_sun_jersey"]
+script = ExtResource("2")
+id = &"sun_jersey"
+slot = &"top"
+label = "Sunshore sun jersey"
+fit_slot = &"body"
+fit_meshes = Dictionary[StringName, StringName]({&"lean": &"top_sun_jersey_lean", &"regular": &"top_sun_jersey_regular", &"broad": &"top_sun_jersey_broad"})
+tags = PackedStringArray("sun_uniform")
+requires = PackedStringArray("sunshore")
+
+[sub_resource type="Resource" id="bottom_chinos"]
+script = ExtResource("2")
+id = &"chinos"
+slot = &"bottom"
+label = "Chinos"
+fit_slot = &"body"
+fit_meshes = Dictionary[StringName, StringName]({&"lean": &"bottom_chinos_lean", &"regular": &"bottom_chinos_regular", &"broad": &"bottom_chinos_broad"})
+
+[sub_resource type="Resource" id="bottom_shorts"]
+script = ExtResource("2")
+id = &"shorts"
+slot = &"bottom"
+label = "Court shorts"
+fit_slot = &"body"
+fit_meshes = Dictionary[StringName, StringName]({&"lean": &"bottom_shorts_lean", &"regular": &"bottom_shorts_regular", &"broad": &"bottom_shorts_broad"})
+
+[sub_resource type="Resource" id="bottom_track"]
+script = ExtResource("2")
+id = &"track"
+slot = &"bottom"
+label = "Track pants"
+fit_slot = &"body"
+fit_meshes = Dictionary[StringName, StringName]({&"lean": &"bottom_track_lean", &"regular": &"bottom_track_regular", &"broad": &"bottom_track_broad"})
+
+[sub_resource type="Resource" id="bottom_joggers"]
+script = ExtResource("2")
+id = &"joggers"
+slot = &"bottom"
+label = "Joggers"
+fit_slot = &"body"
+fit_meshes = Dictionary[StringName, StringName]({&"lean": &"bottom_joggers_lean", &"regular": &"bottom_joggers_regular", &"broad": &"bottom_joggers_broad"})
+
+[sub_resource type="Resource" id="shoes_court"]
+script = ExtResource("2")
+id = &"court"
+slot = &"shoes"
+label = "Court shoes"
+mesh_name = &"shoes_court"
+
+[sub_resource type="Resource" id="shoes_trainer"]
+script = ExtResource("2")
+id = &"trainer"
+slot = &"shoes"
+label = "Chunky trainers"
+mesh_name = &"shoes_trainer"
+
+[sub_resource type="Resource" id="shoes_slipon"]
+script = ExtResource("2")
+id = &"slipon"
+slot = &"shoes"
+label = "Slip-ons"
+mesh_name = &"shoes_slipon"
+
+[sub_resource type="Resource" id="accessory_none"]
+script = ExtResource("2")
+id = &"none"
+slot = &"accessory"
+label = "None"
+
+[sub_resource type="Resource" id="accessory_round_glasses"]
+script = ExtResource("2")
+id = &"round_glasses"
+slot = &"accessory"
+label = "Round glasses"
+fit_slot = &"head"
+fit_meshes = Dictionary[StringName, StringName]({&"round": &"accessory_round_glasses_round", &"square": &"accessory_round_glasses_square", &"oval": &"accessory_round_glasses_oval"})
+
+[sub_resource type="Resource" id="accessory_square_glasses"]
+script = ExtResource("2")
+id = &"square_glasses"
+slot = &"accessory"
+label = "Square frames"
+fit_slot = &"head"
+fit_meshes = Dictionary[StringName, StringName]({&"round": &"accessory_square_glasses_round", &"square": &"accessory_square_glasses_square", &"oval": &"accessory_square_glasses_oval"})
+
+[sub_resource type="Resource" id="accessory_cap"]
+script = ExtResource("2")
+id = &"cap"
+slot = &"accessory"
+label = "Ball cap"
+fit_slot = &"head"
+fit_meshes = Dictionary[StringName, StringName]({&"round": &"accessory_cap_round", &"square": &"accessory_cap_square", &"oval": &"accessory_cap_oval"})
+requires = PackedStringArray("hat_fit")
+
+[sub_resource type="Resource" id="accessory_visor"]
+script = ExtResource("2")
+id = &"visor"
+slot = &"accessory"
+label = "Tennis visor"
+fit_slot = &"head"
+fit_meshes = Dictionary[StringName, StringName]({&"round": &"accessory_visor_round", &"square": &"accessory_visor_square", &"oval": &"accessory_visor_oval"})
+requires = PackedStringArray("hat_fit")
+
+[sub_resource type="Resource" id="accessory_headband"]
+script = ExtResource("2")
+id = &"headband"
+slot = &"accessory"
+label = "Sport headband"
+fit_slot = &"head"
+fit_meshes = Dictionary[StringName, StringName]({&"round": &"accessory_headband_round", &"square": &"accessory_headband_square", &"oval": &"accessory_headband_oval"})
+requires = PackedStringArray("band_fit")
+
+[sub_resource type="Resource" id="accessory_beard"]
+script = ExtResource("2")
+id = &"beard"
+slot = &"accessory"
+label = "Trimmed beard"
+fit_slot = &"head"
+fit_meshes = Dictionary[StringName, StringName]({&"round": &"accessory_beard_round", &"square": &"accessory_beard_square", &"oval": &"accessory_beard_oval"})
+
+[sub_resource type="Resource" id="skin_porcelain"]
+script = ExtResource("2")
+id = &"porcelain"
+slot = &"skin"
+label = "Porcelain"
+colors = PackedColorArray(0.964706, 0.776471, 0.627451, 1)
+
+[sub_resource type="Resource" id="skin_peach"]
+script = ExtResource("2")
+id = &"peach"
+slot = &"skin"
+label = "Peach"
+colors = PackedColorArray(0.92549, 0.666667, 0.47451, 1)
+
+[sub_resource type="Resource" id="skin_sand"]
+script = ExtResource("2")
+id = &"sand"
+slot = &"skin"
+label = "Sand"
+colors = PackedColorArray(0.85098, 0.607843, 0.396078, 1)
+
+[sub_resource type="Resource" id="skin_bronze"]
+script = ExtResource("2")
+id = &"bronze"
+slot = &"skin"
+label = "Bronze"
+colors = PackedColorArray(0.733333, 0.482353, 0.313725, 1)
+
+[sub_resource type="Resource" id="skin_umber"]
+script = ExtResource("2")
+id = &"umber"
+slot = &"skin"
+label = "Umber"
+colors = PackedColorArray(0.607843, 0.364706, 0.247059, 1)
+
+[sub_resource type="Resource" id="skin_deep"]
+script = ExtResource("2")
+id = &"deep"
+slot = &"skin"
+label = "Deep brown"
+colors = PackedColorArray(0.454902, 0.262745, 0.184314, 1)
+
+[sub_resource type="Resource" id="hair_color_espresso"]
+script = ExtResource("2")
+id = &"espresso"
+slot = &"hair_color"
+label = "Espresso"
+colors = PackedColorArray(0.2, 0.145098, 0.12549, 1)
+
+[sub_resource type="Resource" id="hair_color_chestnut"]
+script = ExtResource("2")
+id = &"chestnut"
+slot = &"hair_color"
+label = "Chestnut"
+colors = PackedColorArray(0.411765, 0.254902, 0.184314, 1)
+
+[sub_resource type="Resource" id="hair_color_copper"]
+script = ExtResource("2")
+id = &"copper"
+slot = &"hair_color"
+label = "Copper"
+colors = PackedColorArray(0.615686, 0.305882, 0.180392, 1)
+
+[sub_resource type="Resource" id="hair_color_honey"]
+script = ExtResource("2")
+id = &"honey"
+slot = &"hair_color"
+label = "Honey blonde"
+colors = PackedColorArray(0.87451, 0.65098, 0.235294, 1)
+
+[sub_resource type="Resource" id="hair_color_ash"]
+script = ExtResource("2")
+id = &"ash"
+slot = &"hair_color"
+label = "Ash brown"
+colors = PackedColorArray(0.537255, 0.447059, 0.364706, 1)
+
+[sub_resource type="Resource" id="hair_color_silver"]
+script = ExtResource("2")
+id = &"silver"
+slot = &"hair_color"
+label = "Silver"
+colors = PackedColorArray(0.768627, 0.764706, 0.72549, 1)
+
+[sub_resource type="Resource" id="hair_color_charcoal"]
+script = ExtResource("2")
+id = &"charcoal"
+slot = &"hair_color"
+label = "Black"
+colors = PackedColorArray(0.129412, 0.117647, 0.156863, 1)
+
+[sub_resource type="Resource" id="outfit_seafoam"]
+script = ExtResource("2")
+id = &"seafoam"
+slot = &"outfit"
+label = "Seafoam"
+colors = PackedColorArray(0.298039, 0.678431, 0.592157, 1, 0.192157, 0.294118, 0.329412, 1, 0.968627, 0.898039, 0.67451, 1, 0.305882, 0.458824, 0.431373, 1)
+
+[sub_resource type="Resource" id="outfit_plum"]
+script = ExtResource("2")
+id = &"plum"
+slot = &"outfit"
+label = "Plum court"
+colors = PackedColorArray(0.643137, 0.309804, 0.533333, 1, 0.203922, 0.2, 0.309804, 1, 0.87451, 0.670588, 0.792157, 1, 0.443137, 0.266667, 0.537255, 1)
+
+[sub_resource type="Resource" id="outfit_lemon"]
+script = ExtResource("2")
+id = &"lemon"
+slot = &"outfit"
+label = "Lemonade"
+colors = PackedColorArray(0.882353, 0.670588, 0.203922, 1, 0.219608, 0.298039, 0.345098, 1, 1.0, 0.945098, 0.713725, 1, 0.392157, 0.462745, 0.313725, 1)
+
+[sub_resource type="Resource" id="outfit_pine"]
+script = ExtResource("2")
+id = &"pine"
+slot = &"outfit"
+label = "Pine trail"
+colors = PackedColorArray(0.360784, 0.501961, 0.247059, 1, 0.364706, 0.286275, 0.25098, 1, 0.901961, 0.690196, 0.435294, 1, 0.521569, 0.407843, 0.313725, 1)
+
+[sub_resource type="Resource" id="outfit_pool"]
+script = ExtResource("2")
+id = &"pool"
+slot = &"outfit"
+label = "Pool blue"
+colors = PackedColorArray(0.192157, 0.560784, 0.733333, 1, 0.188235, 0.34902, 0.427451, 1, 0.54902, 0.87451, 0.87451, 1, 0.196078, 0.392157, 0.490196, 1)
+
+[sub_resource type="Resource" id="outfit_lavender"]
+script = ExtResource("2")
+id = &"lavender"
+slot = &"outfit"
+label = "Lavender"
+colors = PackedColorArray(0.533333, 0.443137, 0.729412, 1, 0.211765, 0.25098, 0.321569, 1, 0.843137, 0.768627, 0.941176, 1, 0.384314, 0.329412, 0.541176, 1)
+
+[sub_resource type="Resource" id="outfit_linen"]
+script = ExtResource("2")
+id = &"linen"
+slot = &"outfit"
+label = "Cafe linen"
+colors = PackedColorArray(0.219608, 0.32549, 0.352941, 1, 0.407843, 0.309804, 0.270588, 1, 0.933333, 0.741176, 0.490196, 1, 0.321569, 0.227451, 0.231373, 1)
+
+[sub_resource type="Resource" id="outfit_berry"]
+script = ExtResource("2")
+id = &"berry"
+slot = &"outfit"
+label = "Berry track"
+colors = PackedColorArray(0.698039, 0.258824, 0.403922, 1, 0.203922, 0.2, 0.266667, 1, 0.262745, 0.639216, 0.831373, 1, 0.188235, 0.415686, 0.768627, 1)
+
+[sub_resource type="Resource" id="outfit_bluewater"]
+script = ExtResource("2")
+id = &"bluewater"
+slot = &"outfit"
+label = "Bluewater"
+tags = PackedStringArray("bluewater")
+requires = PackedStringArray("wave_uniform")
+colors = PackedColorArray(0.133333, 0.25098, 0.603922, 1, 0.121569, 0.196078, 0.411765, 1, 0.466667, 0.8, 0.94902, 1, 0.156863, 0.309804, 0.639216, 1)
+
+[sub_resource type="Resource" id="outfit_bluewater_alt"]
+script = ExtResource("2")
+id = &"bluewater_alt"
+slot = &"outfit"
+label = "Bluewater sky"
+tags = PackedStringArray("bluewater")
+requires = PackedStringArray("wave_uniform")
+colors = PackedColorArray(0.172549, 0.360784, 0.733333, 1, 0.156863, 0.266667, 0.505882, 1, 0.607843, 0.870588, 0.956863, 1, 0.2, 0.333333, 0.705882, 1)
+
+[sub_resource type="Resource" id="outfit_sunshore"]
+script = ExtResource("2")
+id = &"sunshore"
+slot = &"outfit"
+label = "Sunshore"
+tags = PackedStringArray("sunshore")
+requires = PackedStringArray("sun_uniform")
+colors = PackedColorArray(0.984314, 0.490196, 0.141176, 1, 0.447059, 0.235294, 0.207843, 1, 1.0, 0.862745, 0.47451, 1, 0.74902, 0.352941, 0.192157, 1)
+
+[sub_resource type="Resource" id="outfit_sunshore_alt"]
+script = ExtResource("2")
+id = &"sunshore_alt"
+slot = &"outfit"
+label = "Sunshore amber"
+tags = PackedStringArray("sunshore")
+requires = PackedStringArray("sun_uniform")
+colors = PackedColorArray(0.929412, 0.603922, 0.203922, 1, 0.509804, 0.278431, 0.176471, 1, 1.0, 0.941176, 0.67451, 1, 0.662745, 0.321569, 0.164706, 1)
+
+[resource]
+script = ExtResource("1")
+models = ExtResource("3")
+options = Array[ExtResource("2")]([SubResource("body_lean"), SubResource("body_regular"), SubResource("body_broad"), SubResource("head_round"), SubResource("head_square"), SubResource("head_oval"), SubResource("face_bright"), SubResource("face_focused"), SubResource("face_relaxed"), SubResource("face_kind"), SubResource("hair_bald"), SubResource("hair_crop"), SubResource("hair_sweep"), SubResource("hair_quiff"), SubResource("hair_pony"), SubResource("hair_bob"), SubResource("hair_curls"), SubResource("top_tee"), SubResource("top_polo"), SubResource("top_hoodie"), SubResource("top_tank"), SubResource("top_apron"), SubResource("top_wave_jersey"), SubResource("top_sun_jersey"), SubResource("bottom_chinos"), SubResource("bottom_shorts"), SubResource("bottom_track"), SubResource("bottom_joggers"), SubResource("shoes_court"), SubResource("shoes_trainer"), SubResource("shoes_slipon"), SubResource("accessory_none"), SubResource("accessory_round_glasses"), SubResource("accessory_square_glasses"), SubResource("accessory_cap"), SubResource("accessory_visor"), SubResource("accessory_headband"), SubResource("accessory_beard"), SubResource("skin_porcelain"), SubResource("skin_peach"), SubResource("skin_sand"), SubResource("skin_bronze"), SubResource("skin_umber"), SubResource("skin_deep"), SubResource("hair_color_espresso"), SubResource("hair_color_chestnut"), SubResource("hair_color_copper"), SubResource("hair_color_honey"), SubResource("hair_color_ash"), SubResource("hair_color_silver"), SubResource("hair_color_charcoal"), SubResource("outfit_seafoam"), SubResource("outfit_plum"), SubResource("outfit_lemon"), SubResource("outfit_pine"), SubResource("outfit_pool"), SubResource("outfit_lavender"), SubResource("outfit_linen"), SubResource("outfit_berry"), SubResource("outfit_bluewater"), SubResource("outfit_bluewater_alt"), SubResource("outfit_sunshore"), SubResource("outfit_sunshore_alt")])
+presets = Array[Resource]([ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8")])

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NpcPreset" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npc/npc_preset.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+label = "Park visitors"
+role = &"resident"
+animation = &"Chat"
+allowed = Dictionary[StringName, PackedStringArray]({&"top": PackedStringArray("tee", "polo", "hoodie"), &"bottom": PackedStringArray("chinos", "joggers", "shorts"), &"outfit": PackedStringArray("seafoam", "plum", "lemon", "pine", "pool", "lavender", "linen")})

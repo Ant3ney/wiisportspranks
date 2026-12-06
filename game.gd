@@ -119,8 +119,15 @@ func _start_level(index: int) -> void:
 
 	var player := CAMERAMAN.instantiate() as Cameraman
 	_stage.add_child(player)
-	player.global_transform = _world.player_spawn.global_transform
+	_world.prepare_player(player)
+	_world.populate_crowd()
 	_ui.hud.begin_take(_level_index + 1)
+	_world.direction_changed.connect(_ui.hud.set_direction)
+	_world.framing_changed.connect(_ui.hud.set_framed)
+	_world.captions_changed.connect(_ui.hud.set_captions)
+	if _world.playable_opening:
+		_start_recording()
+		return
 	var slate := SceneSlate.new(
 		scenario, "Opening Cutscene", "Skip Cutscene", _start_recording, 4.0, _show_record_ready
 	)
@@ -135,6 +142,7 @@ func _show_record_ready() -> void:
 
 
 func _start_recording() -> void:
+	_world.start_recording()
 	_mouse_capture_grace = 0.60
 	_present(Screen.PLAYING, null)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -191,6 +199,9 @@ func _on_world_failure(world: ScenarioWorld) -> void:
 
 func _succeed_level() -> void:
 	Profile.record_completion(_scenario().id)
+	if _world.playable_ending:
+		_show_result(true)
+		return
 	var finish := _show_result.bind(true)
 	var slate := SceneSlate.new(
 		_scenario(), "Ending Cutscene", "Skip Cutscene", finish, 3.0, finish
@@ -203,6 +214,7 @@ func _fail_level() -> void:
 
 
 func _show_result(success: bool) -> void:
+	var take_detail := _world.take_summary() if success and _world else ""
 	_close_world()
 	var next := _level_index + 1
 	var has_next := Progression.CAMPAIGN.contains(next)
@@ -214,6 +226,8 @@ func _show_result(success: bool) -> void:
 			caption = "%d of %d scenarios completed" % [Progression.completed_count(), next]
 
 	var dialog := MenuDialog.new(title, caption, false)
+	if not take_detail.is_empty():
+		dialog.body.add_child(UiKit.label(take_detail, 18, UiKit.MUTED))
 	if success and has_next:
 		dialog.add_action("Continue to Next Level", _start_level.bind(next), UiKit.Action.PRIMARY)
 	var replay := "Replay Level" if success else "Retry Level"

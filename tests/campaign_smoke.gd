@@ -43,7 +43,6 @@ func _walk_campaign() -> void:
 	_button("Scenario02").pressed.emit()
 	assert(_host.get_child(0) is ScenarioMenu)
 	_press("Scenario01")
-	_press("SkipCutscene")
 	assert(_hud.visible and not get_tree().paused)
 	await get_tree().create_timer(0.20).timeout
 	var recorded := _hud.elapsed
@@ -58,7 +57,6 @@ func _walk_campaign() -> void:
 	assert(not get_tree().paused)
 	_pause()
 	_press("RestartLevel")
-	_press("SkipCutscene")
 	assert(is_zero_approx(_hud.elapsed))
 	_pause()
 	_press("FailLevel")
@@ -70,11 +68,13 @@ func _walk_campaign() -> void:
 		assert(
 			_game.get_node("Stage").get_child(0).scenario == Progression.CAMPAIGN.scenarios[index]
 		)
-		_press("SkipCutscene")
+		if index > 0:
+			_press("SkipCutscene")
 		_pause()
 		_press("SucceedLevel")
 		assert(Progression.is_completed(index) and Progression.completed_count() == index + 1)
-		_press("SkipCutscene")
+		if index > 0:
+			_press("SkipCutscene")
 		if index < 13:
 			_press("ContinueToNextLevel")
 		else:
@@ -83,7 +83,6 @@ func _walk_campaign() -> void:
 			_press("ScenarioSelect")
 
 	_press("Scenario01")
-	_press("SkipCutscene")
 	_pause()
 	_press("FailLevel")
 	_press("ScenarioSelect")
@@ -115,28 +114,60 @@ func _check_unlock_all() -> void:
 
 func _check_controls() -> void:
 	_press("Play")
-	_press("Scenario01")
+	_press("UnlockAll")
+	_press("Scenario02")
 	_press("SkipCutscene")
 	await get_tree().process_frame
 	assert(Input.mouse_mode == Input.MOUSE_MODE_CAPTURED)
 	var player: Cameraman = _game.get_node("Stage/Cameraman")
 	var initial := player.position
+	var camera_at_rest := player.camera.position
 	var motion := InputEventMouseMotion.new()
 	motion.screen_relative = Vector2(62, -40)
 	get_viewport().push_input(motion)
 	assert(player.rotation.y < -0.1 and player.camera.rotation.x > 0.05)
+	var aimed_pitch := player.camera.rotation.x
 	player.rotation.y = 0.0
 
-	_set_key(KEY_S, true)
-	await get_tree().create_timer(0.43).timeout
-	assert(player.position.z > initial.z + 0.8)
-	assert(is_equal_approx(player.velocity.z, Cameraman.WALK_SPEED))
+	_set_key(KEY_D, true)
+	await get_tree().create_timer(0.20, false, true).timeout
+	assert(player.velocity.x > 0.0 and player.velocity.x < Cameraman.WALK_SPEED)
+	await get_tree().create_timer(0.27, false, true).timeout
+	assert(player.position.x > initial.x + 0.8)
+	assert(is_equal_approx(player.velocity.x, Cameraman.WALK_SPEED))
+	assert(player.camera.position.distance_to(camera_at_rest) > 0.003)
+	assert(is_equal_approx(player.camera.rotation.x, aimed_pitch))
+
 	_set_key(KEY_SHIFT, true)
-	await get_tree().create_timer(0.23).timeout
-	assert(is_equal_approx(player.velocity.z, Cameraman.SPRINT_SPEED))
-	await get_tree().create_timer(0.75).timeout
+	await get_tree().create_timer(0.23, false, true).timeout
+	var gained_speed := player.velocity.x - Cameraman.WALK_SPEED
+	assert(gained_speed > 0.0 and player.velocity.x < Cameraman.SPRINT_SPEED)
+	await get_tree().create_timer(0.32, false, true).timeout
+	assert(is_equal_approx(player.velocity.x, Cameraman.SPRINT_SPEED))
+
+	_set_key(KEY_D, false)
+	_set_key(KEY_SHIFT, false)
+	var braking_start := player.position.x
+	await get_tree().create_timer(0.23, false, true).timeout
+	assert(player.position.x > braking_start + 0.5)
+	assert(player.velocity.x > 0.0 and Cameraman.SPRINT_SPEED - player.velocity.x > gained_speed)
+	await get_tree().create_timer(0.35, false, true).timeout
+	assert(is_zero_approx(player.velocity.x))
+	assert(player.camera.position.is_equal_approx(camera_at_rest))
+
+	_set_key(KEY_SHIFT, true)
+	_set_key(KEY_D, true)
+	await get_tree().create_timer(0.60, false, true).timeout
+	assert(player.velocity.x > Cameraman.WALK_SPEED)
+	_set_key(KEY_D, false)
+	_set_key(KEY_S, true)
+	await get_tree().create_timer(0.24, false, true).timeout
+	assert(is_zero_approx(player.velocity.x))
+	assert(player.velocity.z > 0.0 and player.velocity.z < Cameraman.WALK_SPEED)
+	await get_tree().create_timer(1.30, false, true).timeout
 	assert(player.position.z > 11.0 and player.position.z < 11.6)
-	assert(player.is_on_floor())
+	assert(player.is_on_floor() and player.is_on_wall())
+	assert(player.camera.position.is_equal_approx(camera_at_rest))
 	_set_key(KEY_SHIFT, false)
 	_set_key(KEY_S, false)
 	_pause()

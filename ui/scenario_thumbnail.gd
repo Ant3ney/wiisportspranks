@@ -46,6 +46,22 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 75, 240, 29), ground)
 
 	match scenario.setting:
+		ScenarioData.Setting.MARKET:
+			draw_rect(Rect2(0, 79, 240, 25), Color("#657185"))
+			draw_rect(Rect2(42, 55, 151, 23), cream)
+			draw_rect(Rect2(111, 41, 82, 36), cream)
+			draw_circle(Vector2(151, 49), 32, cream)
+			draw_circle(Vector2(151, 51), 26, sky_deep.darkened(0.14))
+			draw_rect(Rect2(111, 52, 82, 7), accent)
+			for x in [52, 74, 96, 124, 145, 166]:
+				draw_rect(Rect2(x, 61, 15, 17), sky_deep.darkened(0.19))
+			draw_rect(Rect2(143, 31, 17, 13), accent)
+			draw_line(Vector2(146, 35), Vector2(156, 35), cream, 2, true)
+			draw_circle(Vector2(148, 40), 1.5, cream)
+			draw_circle(Vector2(154, 40), 1.5, cream)
+			for x in range(81, 201, 26):
+				draw_line(Vector2(x, 90), Vector2(x - 8, 103), cream, 2, true)
+			_tree(27, 79, ground.darkened(0.18), sand.darkened(0.36))
 		ScenarioData.Setting.PARK:
 			_polygon(
 				[Vector2(46, 104), Vector2(116, 76), Vector2(132, 76), Vector2(190, 104)], cream

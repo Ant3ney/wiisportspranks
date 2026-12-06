@@ -1,0 +1,134 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://gameplay/bayside/level_01.gd" id="1_level"]
+[ext_resource type="Script" path="res://gameplay/bayside/site.gd" id="2_site"]
+[ext_resource type="Script" path="res://gameplay/bayside/shoppers.gd" id="3_shoppers"]
+[ext_resource type="Shader" path="res://gameplay/bayside/bayside_sky.gdshader" id="4_sky"]
+
+[ext_resource type="Script" path="res://gameplay/bayside/traffic.gd" id="5_traffic"]
+
+[sub_resource type="ShaderMaterial" id="SkyMaterial"]
+shader = ExtResource("4_sky")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMaterial")
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.93, 0.97, 1, 1)
+ambient_light_energy = 0.66
+reflected_light_source = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.62, 0.82, 0.94, 1)
+fog_sky_affect = 0.0
+fog_depth_begin = 1500.0
+fog_depth_end = 2800.0
+fog_depth_curve = 1.0
+
+[node name="BaysideSupermarket" type="Node3D"]
+script = ExtResource("1_level")
+playable_opening = true
+playable_ending = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-46, -34, 0)
+light_color = Color(1, 0.93, 0.80, 1)
+light_energy = 0.86
+shadow_enabled = true
+shadow_bias = 0.11
+shadow_normal_bias = 0.9
+directional_shadow_mode = 1
+directional_shadow_max_distance = 68.0
+directional_shadow_split_1 = 0.27
+
+[node name="Site" type="Node3D" parent="."]
+script = ExtResource("2_site")
+
+[node name="Shoppers" type="Node3D" parent="."]
+script = ExtResource("3_shoppers")
+
+[node name="Traffic" type="Node3D" parent="."]
+script = ExtResource("5_traffic")
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+position = Vector3(182, 0.12, -115.5)
+rotation = Vector3(0, 3.1415927, 0)
+
+[node name="DexMark" type="Marker3D" parent="."]
+position = Vector3(177, 0.12, -117.5)
+
+[node name="JamesMark" type="Marker3D" parent="."]
+position = Vector3(190, 0.12, -117.95)
+
+[node name="Routes" type="Node3D" parent="."]
+
+[node name="ToCereal" type="Node3D" parent="Routes"]
+
+[node name="Approach" type="Marker3D" parent="Routes/ToCereal"]
+position = Vector3(169, 0.12, -117.1)
+
+[node name="EntranceLine" type="Marker3D" parent="Routes/ToCereal"]
+position = Vector3(167, 0.12, -119.1)
+
+[node name="Vestibule" type="Marker3D" parent="Routes/ToCereal"]
+position = Vector3(167, 0.12, -125.7)
+
+[node name="FrontAisle" type="Marker3D" parent="Routes/ToCereal"]
+position = Vector3(167, 0.12, -131.0)
+
+[node name="CrossAisle" type="Marker3D" parent="Routes/ToCereal"]
+position = Vector3(167, 0.12, -135.5)
+
+[node name="Cereal" type="Marker3D" parent="Routes/ToCereal"]
+position = Vector3(173.15, 0.12, -135.5)
+
+[node name="ToDrinks" type="Node3D" parent="Routes"]
+
+[node name="Cereal" type="Marker3D" parent="Routes/ToDrinks"]
+position = Vector3(173.15, 0.12, -144.65)
+
+[node name="BackCrossAisle" type="Marker3D" parent="Routes/ToDrinks"]
+position = Vector3(173.15, 0.12, -149.65)
+
+[node name="Drinks" type="Marker3D" parent="Routes/ToDrinks"]
+position = Vector3(177.61, 0.12, -149.65)
+
+[node name="ToProduce" type="Node3D" parent="Routes"]
+
+[node name="Drinks" type="Marker3D" parent="Routes/ToProduce"]
+position = Vector3(177.61, 0.12, -142.5)
+
+[node name="CrossAisle" type="Marker3D" parent="Routes/ToProduce"]
+position = Vector3(177.61, 0.12, -135.60)
+
+[node name="FrontAisle" type="Marker3D" parent="Routes/ToProduce"]
+position = Vector3(167.12, 0.12, -135.60)
+
+[node name="Produce" type="Marker3D" parent="Routes/ToProduce"]
+position = Vector3(165.31, 0.12, -136.80)
+
+[node name="ToExit" type="Node3D" parent="Routes"]
+
+[node name="Produce" type="Marker3D" parent="Routes/ToExit"]
+position = Vector3(167.1, 0.12, -136.6)
+
+[node name="Queue" type="Marker3D" parent="Routes/ToExit"]
+position = Vector3(168.20, 0.12, -131.6)
+
+[node name="ExitLine" type="Marker3D" parent="Routes/ToExit"]
+position = Vector3(173, 0.12, -126.8)
+
+[node name="Vestibule" type="Marker3D" parent="Routes/ToExit"]
+position = Vector3(173, 0.12, -123.10)
+
+[node name="Plaza" type="Marker3D" parent="Routes/ToExit"]
+position = Vector3(173, 0.12, -116.20)
+
+[node name="Outro" type="Marker3D" parent="Routes/ToExit"]
+position = Vector3(185.0, 0.12, -116.10)

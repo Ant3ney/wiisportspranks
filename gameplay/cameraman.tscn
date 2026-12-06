@@ -7,6 +7,7 @@ radius = 0.32
 height = 1.65
 
 [node name="Cameraman" type="CharacterBody3D"]
+collision_mask = 3
 motion_mode = 0
 floor_snap_length = 0.25
 script = ExtResource("1")

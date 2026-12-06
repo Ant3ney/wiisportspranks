@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CrowdLayout" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://data/npc/crowd_layout.gd" id="1"]
+[ext_resource type="Script" path="res://data/npc/crowd_zone.gd" id="2"]
+[ext_resource type="Script" path="res://data/npc/crowd_role.gd" id="3"]
+[ext_resource type="Resource" path="res://data/npc/presets/athletes.tres" id="4"]
+[ext_resource type="Resource" path="res://data/npc/presets/residents.tres" id="5"]
+
+[sub_resource type="Resource" id="athlete"]
+script = ExtResource("3")
+preset = ExtResource("4")
+weight = 4
+
+[sub_resource type="Resource" id="visitor"]
+script = ExtResource("3")
+preset = ExtResource("5")
+weight = 4
+
+[sub_resource type="Resource" id="practice_court"]
+script = ExtResource("2")
+id = &"PracticeCourt"
+center = Vector3(-5.5, 0, 0)
+size = Vector2(5.7, 9)
+face_toward = Vector3(0, 0, 2)
+count = 11
+seed = 4
+roles = Array[ExtResource("3")]([SubResource("athlete")])
+
+[sub_resource type="Resource" id="visitors"]
+script = ExtResource("2")
+id = &"ParkVisitors"
+center = Vector3(5.9, 0, 0)
+size = Vector2(6.3, 9)
+face_toward = Vector3(0, 0, 3.3)
+count = 9
+seed = 5
+roles = Array[ExtResource("3")]([SubResource("visitor"), SubResource("athlete")])
+
+[resource]
+script = ExtResource("1")
+seed = 5391
+zones = Array[ExtResource("2")]([SubResource("practice_court"), SubResource("visitors")])
+keep_clear = Array[AABB]([AABB(-2.1, -1, -11.6, 4.2, 4, 23.2)])

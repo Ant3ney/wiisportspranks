@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NpcPreset" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npc/npc_preset.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+label = "Concourse vendors"
+role = &"vendor"
+animation = &"Chat"
+allowed = Dictionary[StringName, PackedStringArray]({&"top": PackedStringArray("apron"), &"bottom": PackedStringArray("chinos", "joggers"), &"shoes": PackedStringArray("slipon", "trainer"), &"outfit": PackedStringArray("seafoam", "lemon", "pine", "linen")})

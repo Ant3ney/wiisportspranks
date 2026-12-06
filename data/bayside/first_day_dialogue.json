@@ -1,0 +1,122 @@
+{
+  "call_one": [
+    {"id":"over_here", "speaker":"dex", "text":"Yo! Over here!", "tone":"call", "look":"camera", "gesture":"wave"}
+  ],
+  "call_two": [
+    {"id":"what_filming", "speaker":"dex", "text":"Bro, what are you filming?", "tone":"casual", "look":"camera", "gesture":"open"}
+  ],
+  "call_three": [
+    {"id":"right_here", "speaker":"dex", "text":"I'm right here. Come on, man.", "tone":"casual", "look":"camera", "gesture":"wave"}
+  ],
+  "intro": [
+    {"gap":0.55, "cue":"straighten_shirt"},
+    {"id":"rolling", "speaker":"dex", "text":"We're good? We're rolling?", "tone":"casual", "look":"camera", "gesture":"nod", "gap":0.55},
+    {"id":"youtube_hello", "speaker":"dex", "text":"Yo! What's good, guys! We're back with another video!", "tone":"presenter", "look":"camera", "gesture":"present", "gap":0.72, "cue":"plaza_notice"},
+    {"id":"youtube_bayside", "speaker":"dex", "text":"Bayside Supermarket, baby! I've been saving this one.", "tone":"presenter", "look":"entrance", "gesture":"point"},
+    {"id":"youtube_plan", "speaker":"dex", "text":"I'm gonna move people's carts and see how long it takes them to say something.", "tone":"presenter", "look":"camera", "gesture":"present", "gap":0.23},
+    {"id":"youtube_doubt", "speaker":"dex", "text":"It sounded better in the car. Hang on.", "tone":"nervous", "look":"entrance", "gesture":"glance", "gap":0.48},
+    {"id":"youtube_subscribe", "speaker":"dex", "text":"Hit subscribe and let's get straight into it!", "tone":"presenter", "look":"camera", "gesture":"present", "gap":0.30},
+    {"id":"come_on_in", "speaker":"dex", "text":"All right. Come on.", "tone":"quiet", "look":"entrance", "gesture":"beckon", "gap":0.75}
+  ],
+  "entry": [
+    {"id":"already_looking", "speaker":"dex", "text":"Bro, I haven't even done anything yet and people are already looking at us.", "tone":"quiet", "look":"camera", "gesture":"glance", "gap":0.30}
+  ],
+  "cereal": [
+    {"cue":"push_cart"},
+    {"id":"cereal_move", "speaker":"dex", "text":"Lemme get through here.", "tone":"blunt", "look":"cart", "wait":"cart_contact", "cue":"cereal_turn"},
+    {"id":"cereal_excuse", "speaker":"marcos", "text":"Excuse me?", "tone":"confused", "look":"dex", "gesture":"glance", "gap":0.98},
+    {"id":"cereal_whats_up", "speaker":"dex", "text":"What's up?", "tone":"casual", "look":"marcos", "gesture":"nod", "gap":0.26, "cue":"cereal_face"},
+    {"id":"cereal_why", "speaker":"marcos", "text":"You moved my cart. Is that one yours or something?", "tone":"confused", "look":"cart", "gesture":"point", "gap":0.29},
+    {"id":"cereal_in_way", "speaker":"dex", "text":"No, I just needed that part of the aisle.", "tone":"defensive", "look":"marcos", "gesture":"open"},
+    {"id":"cereal_ask", "speaker":"marcos", "text":"You could've asked. I'm right here.", "tone":"plain", "look":"dex", "gesture":"shrug", "gap":0.39},
+    {"id":"cereal_bad", "speaker":"dex", "text":"Oh. Yeah, my bad.", "tone":"polite", "look":"marcos", "gesture":"nod", "gap":0.62, "cue":"retrieve_cereal"},
+    {"id":"cereal_smirk", "speaker":"dex", "text":"I thought he was gonna be way more mad.", "tone":"amused", "look":"camera", "gesture":"glance", "gap":1.22}
+  ],
+  "beverages": [
+    {"id":"drinks_excuse", "speaker":"dex", "text":"'Scuse me.", "tone":"casual", "look":"renee", "gap":0.22},
+    {"cue":"push_cart", "gap":-0.20},
+    {"id":"drinks_move", "speaker":"dex", "text":"Come on. Move it over.", "tone":"blunt", "look":"cart", "wait":"cart_contact", "cue":"drinks_turn"},
+    {"id":"drinks_hey", "speaker":"renee", "text":"Hey! I was holding that.", "tone":"irritated", "look":"dex", "gesture":"point", "gap":-0.25},
+    {"id":"drinks_what", "speaker":"dex", "text":"What?", "tone":"confused", "look":"renee", "gap":0.12, "cue":"drinks_face"},
+    {"id":"drinks_you_pushed", "speaker":"renee", "text":"My cart. You just pushed it out of my hand.", "tone":"plain", "look":"cart", "gesture":"point", "gap":0.20},
+    {"id":"drinks_middle", "speaker":"dex", "text":"It was kinda in the middle, though.", "tone":"defensive", "look":"renee", "gesture":"open"},
+    {"id":"drinks_no", "speaker":"renee", "text":"No. It wasn't.", "tone":"irritated", "look":"dex", "gesture":"shake", "gap":-0.18},
+    {"id":"drinks_get_through", "speaker":"dex", "text":"Well, I couldn't get through.", "tone":"defensive", "look":"aisle", "gesture":"glance", "gap":0.34},
+    {"id":"drinks_room", "speaker":"renee", "text":"You could put a whole other cart right there. Look.", "tone":"irritated", "look":"aisle", "gesture":"point", "gap":0.14},
+    {"id":"drinks_my_side", "speaker":"dex", "text":"Right, but I was already on this side.", "tone":"defensive", "look":"renee", "gesture":"shrug", "gap":0.86},
+    {"id":"drinks_serious", "speaker":"renee", "text":"Are you seriously arguing with me about this?", "tone":"confused", "look":"dex", "gesture":"fold", "gap":1.15},
+    {"id":"drinks_argument", "speaker":"dex", "text":"No, I'm just... I mean, you asked.", "tone":"nervous", "look":"renee", "gesture":"open", "gap":0.26},
+    {"id":"drinks_ask_first", "speaker":"renee", "text":"It's my stuff. If you need me to move, ask me to move.", "tone":"plain", "look":"dex", "gesture":"point", "gap":-0.20},
+    {"id":"drinks_understand", "speaker":"dex", "text":"Okay. I understand.", "tone":"polite", "look":"renee", "gesture":"nod", "gap":0.32, "cue":"renee_reaches"},
+    {"id":"drinks_did_you", "speaker":"dex", "text":"Did you get that?", "tone":"quiet", "look":"camera", "gesture":"glance", "gap":0.52},
+    {"id":"drinks_recording", "speaker":"renee", "text":"Wait. Is that camera on?", "tone":"confused", "look":"camera", "gesture":"glance", "gap":0.31, "cue":"renee_objects"},
+    {"id":"drinks_video", "speaker":"dex", "text":"Yeah. We're just making a little video.", "tone":"casual", "look":"renee", "gesture":"open", "gap":0.34},
+    {"id":"drinks_no_video", "speaker":"renee", "text":"Okay. I don't want to be in it.", "tone":"plain", "look":"camera", "gesture":"fold", "gap":0.21},
+    {"id":"drinks_okay", "speaker":"dex", "text":"Okay.", "tone":"nervous", "look":"camera", "gap":0.35},
+    {"id":"drinks_still_on", "speaker":"renee", "text":"So why is he still recording?", "tone":"irritated", "look":"camera", "gesture":"point", "gap":1.47},
+    {"gap":1.55, "cue":"renee_leaves"},
+    {"id":"drinks_after", "speaker":"dex", "text":"All that over a shopping cart, bro.", "tone":"quiet", "look":"camera", "gesture":"glance", "gap":2.65}
+  ],
+  "between": [
+    {"id":"between_crazy", "speaker":"dex", "text":"Okay, that one got away from me a little.", "tone":"amused", "look":"camera", "gesture":"glance"},
+    {"id":"between_mad", "speaker":"dex", "text":"She was actually mad. Did you see her look right at you?", "tone":"quiet", "look":"report", "gesture":"glance", "gap":2.80},
+    {"id":"between_one_more", "speaker":"dex", "text":"One more good clip and we're out of here.", "tone":"casual", "look":"camera", "gesture":"nod", "gap":2.15}
+  ],
+  "produce": [
+    {"id":"produce_excuse", "speaker":"dex", "text":"Excuse me, guys.", "tone":"casual", "look":"owen"},
+    {"cue":"push_cart", "gap":-0.21},
+    {"id":"produce_move", "speaker":"dex", "text":"Let's get this out of here.", "tone":"blunt", "look":"cart", "wait":"cart_contact", "cue":"produce_turn"},
+    {"id":"produce_dont", "speaker":"owen", "text":"Hey! Don't touch that!", "tone":"raised", "look":"dex", "gesture":"point", "gap":-0.33},
+    {"id":"produce_through", "speaker":"dex", "text":"I'm just trying to get through.", "tone":"defensive", "look":"owen", "gesture":"open", "gap":0.07, "cue":"produce_face"},
+    {"id":"produce_around", "speaker":"lena", "text":"You could've gone around us.", "tone":"plain", "look":"aisle", "gesture":"point", "gap":0.21},
+    {"id":"produce_good", "speaker":"dex", "text":"I know. I know. We're good.", "tone":"defensive", "look":"lena", "gesture":"nod"},
+    {"id":"produce_problem", "speaker":"owen", "text":"No, stop. Come back here. What's your problem?", "tone":"raised", "look":"dex", "gesture":"point", "gap":-0.30, "cue":"owen_closes"},
+    {"id":"produce_back_down", "speaker":"dex", "text":"Wait, I... Hold on. Why are we yelling?", "tone":"nervous", "look":"owen", "gesture":"flinch", "gap":0.33, "cue":"dex_backs_up"},
+    {"id":"produce_because", "speaker":"owen", "text":"Because you shoved my cart. I was standing right here.", "tone":"irritated", "look":"cart", "gesture":"point", "gap":0.23},
+    {"id":"nina_witness", "speaker":"nina", "text":"He did it in the drinks aisle, too. I was right there.", "tone":"plain", "look":"owen", "gesture":"point", "gap":0.43, "when":"nina_saw_cart", "cue":"nina_joins"},
+    {"id":"nina_heard", "speaker":"nina", "text":"Was that you in the drinks aisle? I heard somebody shouting.", "tone":"confused", "look":"dex", "gap":0.43, "unless":"nina_saw_cart", "cue":"nina_joins"},
+    {"id":"produce_who", "speaker":"dex", "text":"Wait. Do we know each other?", "tone":"confused", "look":"nina", "gesture":"open", "gap":0.40},
+    {"id":"produce_videos", "speaker":"dex", "text":"Oh. You watch the videos?", "tone":"amused", "look":"nina", "gesture":"smirk", "gap":0.55},
+    {"id":"nina_shopping", "speaker":"nina", "text":"No. I've been shopping.", "tone":"blunt", "look":"dex", "gesture":"shake", "gap":-0.12, "cue":"clerk_enters"},
+    {"id":"lena_where", "speaker":"lena", "text":"Owen, your bag's still in there.", "tone":"quiet", "look":"cart", "gesture":"point", "gap":1.22},
+    {"id":"clerk_whats_happening", "speaker":"clerk", "text":"Excuse me. What happened over here?", "tone":"plain", "look":"owen", "gesture":"open", "wait":"clerk_arrived", "gap":0.70},
+    {"id":"owen_report", "speaker":"owen", "text":"This guy walked up and shoved my cart. Didn't even ask.", "tone":"irritated", "look":"clerk", "gesture":"point", "gap":0.27},
+    {"id":"lena_report", "speaker":"lena", "text":"Right out of his hands.", "tone":"plain", "look":"clerk", "gesture":"nod", "gap":-0.33},
+    {"id":"dex_polite", "speaker":"dex", "text":"Hi, sir. Sorry. We're just filming a little YouTube video.", "tone":"polite", "look":"clerk", "gesture":"open", "gap":0.23},
+    {"id":"clerk_customers", "speaker":"clerk", "text":"Okay, but you can't bother customers while they're shopping.", "tone":"plain", "look":"dex", "gesture":"shake", "gap":0.37},
+    {"id":"dex_hundred", "speaker":"dex", "text":"Absolutely. Hundred percent.", "tone":"polite", "look":"clerk", "gesture":"nod", "gap":-0.14},
+    {"id":"clerk_camera", "speaker":"clerk", "text":"And are you with him?", "tone":"confused", "look":"camera", "gesture":"glance", "gap":0.82, "cue":"manager_enters"},
+    {"id":"dex_cameraman", "speaker":"dex", "text":"Yeah. That's my cameraman.", "tone":"casual", "look":"camera", "gesture":"point", "gap":0.57},
+    {"id":"clerk_stop", "speaker":"clerk", "text":"Both of you need to stop filming, please.", "tone":"blunt", "look":"camera", "gesture":"stop", "gap":0.33},
+    {"id":"dex_kicked", "speaker":"dex", "text":"Bro, we're already getting kicked out.", "tone":"quiet", "look":"camera", "gesture":"glance", "gap":0.57},
+    {"id":"manager_leave", "speaker":"manager", "text":"Gentlemen. I've had complaints from two aisles. I need you both to leave.", "tone":"plain", "look":"dex", "gesture":"open", "wait":"manager_arrived", "gap":0.52},
+    {"id":"dex_both", "speaker":"dex", "text":"Wait, both of us?", "tone":"confused", "look":"manager", "gap":0.29},
+    {"id":"manager_yes", "speaker":"manager", "text":"Yes.", "tone":"plain", "look":"dex", "gap":0.42},
+    {"id":"dex_nothing", "speaker":"dex", "text":"He didn't even do anything.", "tone":"defensive", "look":"camera", "gesture":"point", "gap":0.50},
+    {"id":"manager_filming", "speaker":"manager", "text":"He's filming you.", "tone":"plain", "look":"camera", "gesture":"glance", "gap":0.32},
+    {"id":"dex_job", "speaker":"dex", "text":"That's his job, though.", "tone":"nervous", "look":"manager", "gesture":"shrug", "gap":0.40},
+    {"id":"manager_out", "speaker":"manager", "text":"Out, please.", "tone":"blunt", "look":"exit", "gesture":"point", "gap":0.92},
+    {"id":"dex_leaving", "speaker":"dex", "text":"Okay. Yes, ma'am. We're leaving.", "tone":"polite", "look":"manager", "gesture":"nod", "gap":0.46, "cue":"retrieve_produce"}
+  ],
+  "exit": [
+    {"id":"exit_recording", "speaker":"dex", "text":"You still recording?", "tone":"quiet", "look":"camera", "gesture":"glance", "gap":0.60},
+    {"id":"exit_insane", "speaker":"dex", "text":"I thought the guy in produce was gonna follow us the whole way.", "tone":"quiet", "look":"manager", "gesture":"glance", "gap":3.55},
+    {"id":"exit_clips", "speaker":"dex", "text":"We got, like, three clips though, right?", "tone":"quiet", "look":"camera", "gesture":"glance", "gap":4.35}
+  ],
+  "outro": [
+    {"id":"outro_embarrassed", "speaker":"dex", "text":"I don't know, man. That did not go how I thought it was gonna go.", "tone":"nervous", "look":"exit", "gesture":"glance", "gap":0.60},
+    {"id":"outro_present", "speaker":"dex", "text":"All right, guys! That's gonna wrap it up for today's video!", "tone":"presenter", "look":"camera", "gesture":"present", "gap":0.71},
+    {"id":"outro_like", "speaker":"dex", "text":"Absolute banger. Leave a like if you enjoyed it!", "tone":"presenter", "look":"camera", "gesture":"present", "gap":0.27, "cue":"james_approaches"},
+    {"id":"james_how", "speaker":"james", "text":"How'd it go?", "tone":"plain", "look":"dex", "wait":"james_arrived", "gap":0.36, "gesture":"nod"},
+    {"id":"dex_pretty_good", "speaker":"dex", "text":"Pretty good.", "tone":"casual", "look":"james", "gesture":"nod", "gap":0.55},
+    {"id":"james_kicked", "speaker":"james", "text":"Did you get kicked out?", "tone":"plain", "look":"dex", "gesture":"fold", "gap":0.63},
+    {"id":"dex_technically", "speaker":"dex", "text":"Technically.", "tone":"nervous", "look":"james", "gap":1.35},
+    {"id":"dex_video", "speaker":"dex", "text":"But we got the video.", "tone":"casual", "look":"camera", "gesture":"open", "gap":1.28},
+    {"id":"james_sigh", "speaker":"james", "text":"[Sighs] Oh, Dex.", "delivery":"[sighs] Oh, Dex.", "tone":"weary", "look":"camera", "gesture":"sigh", "gap":0.75},
+    {"gap":1.02}
+  ],
+  "pa": [
+    {"id":"pa_service", "speaker":"pa", "text":"A reminder that customer service closes at six this evening. Thank you.", "tone":"plain"},
+    {"id":"pa_pickup", "speaker":"pa", "text":"Order for Casey at the pickup counter, please.", "tone":"plain"}
+  ]
+}

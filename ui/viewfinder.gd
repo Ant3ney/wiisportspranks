@@ -5,6 +5,11 @@ var inset := Vector2(34, 30)
 var arms := 23.0
 var show_center := true
 var show_thirds := true
+var framed := false:
+	set(value):
+		if framed != value:
+			framed = value
+			queue_redraw()
 
 
 func _ready() -> void:
@@ -32,8 +37,9 @@ func _draw() -> void:
 			draw_line(Vector2(left + 6, y), Vector2(right - 6, y), grid_color, 1.0, true)
 	if show_center:
 		var center := size * 0.5
-		draw_line(center - Vector2(9, 0), center + Vector2(9, 0), Color("#fffdf2d1"), 2, true)
-		draw_line(center - Vector2(0, 9), center + Vector2(0, 9), Color("#fffdf2d1"), 2, true)
+		var focus := Color("#b0efab") if framed else Color("#fffdf2d1")
+		draw_line(center - Vector2(9, 0), center + Vector2(9, 0), focus, 2, true)
+		draw_line(center - Vector2(0, 9), center + Vector2(0, 9), focus, 2, true)
 
 
 func _corner(origin: Vector2, horizontal: Vector2, vertical: Vector2) -> void:

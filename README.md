@@ -4,13 +4,14 @@ Open [project.godot](project.godot) in Godot 4.7.2 and press **F5**. The project
 
 ## Play
 
+- **Play > First Day on the Job** opens Bayside Supermarket. Turn the camera toward Dex to start his intro, then follow him through cereal, beverages, and produce. Leave through the exit and film the outro with James.
 - **WASD** moves the cameraman, **mouse** aims, and **Shift** sprints.
 - **Escape** or **P** pauses. Use **Fail Level** and **Succeed Level** to exercise progression.
-- **Skip Cutscene** starts the take immediately. If the opening slate finishes on its own, click **Start Recording** to capture the mouse.
+- Level 1 starts in the viewfinder. In scenarios with an opening slate, use **Skip Cutscene** or wait and click **Start Recording**.
 - **Unlock All** opens the full campaign for replay. Completed scenarios are tracked independently.
 - Progress and settings save to `user://profile.cfg`. Browser saves are local to the site and browser profile. The browser restores a saved fullscreen preference on a click.
 
-The menu track and confirmation sound were generated with ElevenLabs and are bundled with the project. In the browser, audio starts after the first menu interaction.
+The supermarket dialogue, music, and effects are bundled with the game. In the browser, audio starts after the first menu interaction.
 
 ## Browser build
 
@@ -30,6 +31,12 @@ Edit [campaign.tres](data/campaign.tres) to assign a scene to a scenario. Use a 
 
 Turn off **Show Development Controls** on the root of [game.tscn](game.tscn) when the scenarios handle their own outcomes.
 
+See [Level 1 gameplay](ai_context/first-day-on-the-job.md) for dialogue, voice recording, and encounter setup. The [Bayside site plan](ai_context/level-01-site-plan.md#level-1-in-godot) links to the geometry and Blender sources.
+
+## NPC Creator
+
+In Godot, open **Project > Tools > NPC Creator** to preview, lock, reroll, and save modular looks. Play **World's Best Coach** or **International Content** to see the seeded crowds. See the [NPC kit and crowd setup](ai_context/npc-crowds.md) for the Blender source, recurring characters, and level layouts.
+
 ## Smoke test
 
 On Linux, use a temporary data directory so the test keeps your profile intact.
@@ -38,6 +45,13 @@ On Linux, use a temporary data directory so the test keeps your profile intact.
 pranks_test_data="$(mktemp -d)"
 XDG_DATA_HOME="$pranks_test_data" godot --headless res://tests/campaign_smoke.tscn -- campaign
 XDG_DATA_HOME="$pranks_test_data" godot --headless res://tests/campaign_smoke.tscn -- relaunch
+```
+
+The [Level 1 smoke test](tests/level_01_smoke.tscn) walks the entire take and checks framing through shelves, cart physics, dialogue overlap, pause, restart, and the Level 2 unlock. Give it a fresh profile.
+
+```sh
+pranks_level_data="$(mktemp -d)"
+XDG_DATA_HOME="$pranks_level_data" godot --headless --fixed-fps 60 res://tests/level_01_smoke.tscn
 ```
 
 ## AI Context

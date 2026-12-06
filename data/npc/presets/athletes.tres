@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NpcPreset" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npc/npc_preset.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+label = "Court athletes"
+role = &"athlete"
+animation = &"Idle"
+allowed = Dictionary[StringName, PackedStringArray]({&"top": PackedStringArray("tee", "tank"), &"bottom": PackedStringArray("shorts", "track"), &"shoes": PackedStringArray("court", "trainer"), &"outfit": PackedStringArray("seafoam", "plum", "lemon", "pool", "berry")})

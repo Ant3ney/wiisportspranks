@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="CrowdLayout" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://data/npc/crowd_layout.gd" id="1"]
+[ext_resource type="Script" path="res://data/npc/crowd_zone.gd" id="2"]
+[ext_resource type="Script" path="res://data/npc/crowd_role.gd" id="3"]
+[ext_resource type="Resource" path="res://data/npc/presets/bluewater_fans.tres" id="4"]
+[ext_resource type="Resource" path="res://data/npc/presets/sunshore_fans.tres" id="5"]
+[ext_resource type="Resource" path="res://data/npc/presets/vendors.tres" id="6"]
+
+[sub_resource type="Resource" id="bluewater"]
+script = ExtResource("3")
+preset = ExtResource("4")
+weight = 5
+
+[sub_resource type="Resource" id="sunshore"]
+script = ExtResource("3")
+preset = ExtResource("5")
+weight = 5
+
+[sub_resource type="Resource" id="vendor"]
+script = ExtResource("3")
+preset = ExtResource("6")
+
+[sub_resource type="Resource" id="bluewater_concourse"]
+script = ExtResource("2")
+id = &"Bluewater"
+center = Vector3(-5.9, 0, -0.75)
+size = Vector2(6.65, 9.4)
+face_toward = Vector3(-0.5, 0, 3.5)
+seed = 83
+count = 16
+spacing = 1.28
+roles = Array[ExtResource("3")]([SubResource("bluewater"), SubResource("vendor")])
+
+[sub_resource type="Resource" id="sunshore_concourse"]
+script = ExtResource("2")
+id = &"Sunshore"
+center = Vector3(5.9, 0, -0.75)
+size = Vector2(6.65, 9.4)
+face_toward = Vector3(0.5, 0, 3.5)
+seed = 23
+count = 16
+spacing = 1.28
+roles = Array[ExtResource("3")]([SubResource("sunshore"), SubResource("vendor")])
+
+[resource]
+script = ExtResource("1")
+seed = 70221
+zones = Array[ExtResource("2")]([SubResource("bluewater_concourse"), SubResource("sunshore_concourse")])
+keep_clear = Array[AABB]([AABB(-2.1, -1, -11.6, 4.2, 4, 23.2)])
