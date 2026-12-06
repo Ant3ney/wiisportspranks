@@ -19,6 +19,18 @@
   "object_bump": [
     {"id":"dynamic_bump_object", "speaker":"customer", "voice":"shopper", "text":"Stop bumping into me. There's room right there.", "tone":"irritated", "look":"camera", "gesture":"stop"}
   ],
+  "warn_bump": [
+    {"id":"dynamic_bump_warn","speaker":"customer","voice":"shopper","text":"I told you to stop. Quit shoving me!","tone":"raised","look":"camera","gesture":"stop","gap":0.04,"voice_text":{"lena":"Stop shoving me. Back up!","guard":"Back up. Quit shoving me."}}
+  ],
+  "warn_bump_again": [
+    {"id":"dynamic_bump_enough","speaker":"customer","voice":"shopper","text":"What are you doing? Get away from me!","tone":"raised","look":"camera","gesture":"stop","gap":0.04,"voice_text":{"lena":"Get away from me!","guard":"That's enough. Get away from me."}}
+  ],
+  "bump_report": [
+    {"id":"dynamic_bump_report","speaker":"customer","voice":"shopper","text":"Hey, can you help me? The person with the camera keeps shoving me.","tone":"irritated","look":"witness","gesture":"open","unless":"reported_once","gap":0.12,"voice_text":{"lena":"Can you help? That person keeps shoving me.","guard":"This person keeps pushing me."}},
+    {"id":"dynamic_bump_following","speaker":"customer","voice":"shopper","text":"Can we stand with you? They're still following us.","tone":"nervous","look":"witness","gesture":"open","when":"reported_once","gap":0.15,"voice_text":{"lena":"They're still following us.","guard":"They're still following us."}},
+    {"id":"dynamic_bump_help","speaker":"witness","voice":"shopper","text":"Come with me. We'll get some help.","tone":"firm","look":"customer","gesture":"indicate","unless":"will_defend","cue":"heard_bump_report","gap":0.18,"voice_text":{"lena":"Come with me. We'll find someone.","guard":"Over here. I'll get someone."}},
+    {"id":"dynamic_bump_defend","speaker":"witness","voice":"shopper","text":"Hey. They told you to back off. Give them some room.","tone":"raised","look":"camera","gesture":"stop","when":"will_defend","cue":"heard_bump_report","gap":0.14,"voice_text":{"lena":"Hey! Leave them alone.","guard":"Hey. Give them some room."}}
+  ],
   "question_cart": [
     {"id":"dynamic_cart_question", "speaker":"customer", "voice":"shopper", "text":"Hey, that's my cart. I'm still using it.", "tone":"blunt", "look":"camera", "gesture":"open"}
   ],
@@ -30,6 +42,27 @@
   ],
   "object_spill": [
     {"id":"dynamic_spill_object", "speaker":"customer", "voice":"shopper", "text":"Leave the shelf alone. Look at the mess you've made.", "tone":"irritated", "look":"camera", "gesture":"stop"}
+  ],
+  "hands_grab": [
+    {"id":"dynamic_hands_grab", "speaker":"customer", "voice":"shopper", "text":"Hey! Let go of me.", "tone":"alert", "look":"camera", "gesture":"stop", "gap":0.02, "voice_text":{"dex":"Yo, that's my arm. Let go.", "ricky":"Hey, we're on the same team. Let go."}}
+  ],
+  "hands_pull": [
+    {"id":"dynamic_hands_pull", "speaker":"customer", "voice":"shopper", "text":"Quit pulling me around!", "tone":"irritated", "look":"camera", "gesture":"shake", "gap":0.02, "voice_text":{"dex":"Bro. I can walk by myself.", "ricky":"Where are you taking me? Let go."}}
+  ],
+  "hands_shove": [
+    {"id":"dynamic_hands_shove", "speaker":"customer", "voice":"shopper", "text":"Whoa! What are you shoving me for?", "tone":"raised", "look":"camera", "gesture":"stop", "gap":0.02, "voice_text":{"dex":"Hey! What was that for, bro?", "ricky":"Ow. I wasn't even talking to you."}}
+  ],
+  "hands_cart_grab": [
+    {"id":"dynamic_hands_cart_grab", "speaker":"customer", "voice":"shopper", "text":"Hey, leave that cart where it is.", "tone":"firm", "look":"camera", "gesture":"open", "gap":0.04}
+  ],
+  "hands_cart_shove": [
+    {"id":"dynamic_hands_cart_shove", "speaker":"customer", "voice":"shopper", "text":"Hey! Watch where you're sending the cart!", "tone":"raised", "look":"camera", "gesture":"stop", "gap":0.02}
+  ],
+  "hands_item_grab": [
+    {"id":"dynamic_hands_item_grab", "speaker":"customer", "voice":"shopper", "text":"Careful with that, please.", "tone":"plain", "look":"camera", "gap":0.08}
+  ],
+  "hands_item_throw": [
+    {"id":"dynamic_hands_item_throw", "speaker":"customer", "voice":"shopper", "text":"Hey! Don't throw things in here.", "tone":"raised", "look":"camera", "gesture":"stop", "gap":0.02}
   ],
   "warn": [
     {"id":"dynamic_warn", "speaker":"customer", "voice":"shopper", "text":"Enough. Leave people alone or I'm getting security.", "tone":"firm", "look":"subject", "gesture":"stop"},
@@ -77,6 +110,9 @@
   ],
   "player_pursuit": [
     {"id":"dynamic_player_pursuit", "speaker":"authority", "voice":"officer", "text":"Stop right there!", "tone":"raised", "look":"camera", "gap":0.02}
+  ],
+  "player_officer_grabbed": [
+    {"id":"dynamic_player_officer_grabbed", "speaker":"authority", "voice":"officer", "text":"Hands off! Back up!", "tone":"raised", "look":"camera", "gap":0.02}
   ],
   "walkout": [
     {"clip":"l2_exit_dex", "speaker":"dex", "look":"camera", "gap":1.15},

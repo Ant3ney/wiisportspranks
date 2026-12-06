@@ -1,0 +1,403 @@
+{
+  "profile_voices": {"passive":"roger","confused":"will","impatient":"bella","friendly":"bella","easily_offended":"sarah","argumentative":"roger","aggressive":"adam","authoritative":"sarah","sarcastic":"will","indifferent":"roger"},
+  "scenes": {
+    "lost_cart": {
+      "temperaments": ["confused","passive"],
+      "heat": 0,
+      "contact": 0.76,
+      "lines": [
+        {"id":"lost_cart_01","speaker":"owner","tone":"confused","look":"cart","gap":0.64,"text":"Sorry. Was that about me?","gesture":"glance","voice_variant":true,"after":"cart_contact"},
+        {"id":"lost_cart_02","speaker":"dex","tone":"casual","look":"owner","gap":0.06,"text":"No, I was talking to the cart.","gesture":"shrug"},
+        {"id":"lost_cart_03","speaker":"owner","tone":"deadpan","look":"dex","gap":0.35,"text":"Well, I've been pushing it since the door.","voice_variant":true},
+        {"id":"lost_cart_04","speaker":"ricky","tone":"firm","look":"owner","gap":-0.19,"text":"You don't owe him a history of your cart.","gesture":"nod","when":"ricky_here"},
+        {"id":"lost_cart_05","speaker":"owner","tone":"confused","look":"ricky","gap":0.42,"text":"I wasn't giving him one.","gesture":"shake","voice_variant":true,"when":"ricky_here"},
+        {"id":"lost_cart_06","speaker":"dex","tone":"quiet","look":"camera","gap":0.31,"text":"He said it like they'd been together a while.","gesture":"smirk"}
+      ]
+    },
+    "inspection": {
+      "temperaments": ["confused","friendly","sarcastic"],
+      "heat": 0,
+      "contact": 0.42,
+      "lines": [
+        {"id":"inspection_01","speaker":"owner","tone":"confused","look":"cart","gap":0.24,"text":"Did something fall off it?","gesture":"indicate","voice_variant":true,"after":"cart_contact"},
+        {"id":"inspection_02","speaker":"dex","tone":"casual","look":"cart","gap":0.08,"text":"I wanted to see if it pulled left.","gesture":"indicate"},
+        {"id":"inspection_03","speaker":"owner","tone":"confused","look":"dex","gap":0.27,"text":"You pushed it to the left.","gesture":"shake","voice_variant":true},
+        {"id":"inspection_04","speaker":"ricky","tone":"deadpan","look":"dex","gap":-0.16,"text":"Are you certified to do that?","gesture":"point","when":"ricky_here"},
+        {"id":"inspection_05","speaker":"dex","tone":"confused","look":"ricky","gap":0.28,"text":"Wait. You need a license for a cart now?","gesture":"shrug","when":"ricky_here"},
+        {"id":"inspection_06","speaker":"owner","tone":"amused","look":"cart","gap":0.27,"text":"Look. It goes straight when I push it.","gesture":"nod","voice_variant":true},
+        {"id":"inspection_07","speaker":"dex","tone":"quiet","look":"camera","gap":0.19,"text":"There you go. Passed.","gesture":"smirk"}
+      ]
+    },
+    "shopping_list": {
+      "temperaments": ["passive","indifferent","confused"],
+      "heat": 0,
+      "contact": 0.36,
+      "lines": [
+        {"id":"shopping_list_01","speaker":"owner","tone":"firm","look":"cart","gap":0.25,"text":"Wait. My list is in there.","gesture":"indicate","voice_variant":true,"after":"cart_contact"},
+        {"id":"shopping_list_02","speaker":"dex","tone":"casual","look":"cart","gap":0.09,"text":"Oh, you can have the list.","gesture":"open"},
+        {"id":"shopping_list_03","speaker":"owner","tone":"deadpan","look":"dex","gap":0.49,"text":"I was gonna keep the cart too.","voice_variant":true},
+        {"id":"shopping_list_04","speaker":"ricky","tone":"firm","look":"dex","gap":-0.13,"text":"You heard them. Leave their groceries alone.","gesture":"stop","when":"ricky_here"},
+        {"id":"shopping_list_05","speaker":"owner","tone":"confused","look":"ricky","gap":0.29,"text":"I haven't put anything in it yet.","gesture":"shake","voice_variant":true,"when":"ricky_here"},
+        {"id":"shopping_list_06","speaker":"dex","tone":"quiet","look":"owner","gap":0.16,"text":"Yeah. Sorry. I thought you just wanted the paper.","gesture":"nod"}
+      ]
+    },
+    "tile_count": {
+      "temperaments": ["impatient","argumentative","sarcastic"],
+      "heat": 1,
+      "contact": 0.49,
+      "lines": [
+        {"id":"tile_count_01","speaker":"owner","tone":"irritated","look":"dex","gap":0.13,"text":"There was room. You went out of your way to do that.","gesture":"indicate","voice_variant":true,"after":"cart_contact"},
+        {"id":"tile_count_02","speaker":"dex","tone":"casual","look":"cart","gap":0.08,"text":"How many tiles is that, though? One and a half?","gesture":"point"},
+        {"id":"tile_count_03","speaker":"owner","tone":"deadpan","look":"dex","gap":0.28,"text":"You could fit another cart through there.","voice_variant":true},
+        {"id":"tile_count_04","speaker":"ricky","tone":"firm","look":"dex","gap":-0.27,"text":"I counted four and I wasn't even looking.","gesture":"point","when":"ricky_here"},
+        {"id":"tile_count_05","speaker":"dex","tone":"confused","look":"ricky","gap":0.24,"text":"Then what were you counting?","gesture":"open","when":"ricky_here"},
+        {"id":"tile_count_06","speaker":"owner","tone":"irritated","look":"cart","gap":0.31,"text":"I don't care how wide it is. Let me get to my cart.","gesture":"shake","voice_variant":true}
+      ]
+    },
+    "wrong_handle": {
+      "temperaments": ["confused","friendly","passive"],
+      "heat": 0,
+      "contact": 0.58,
+      "lines": [
+        {"id":"wrong_handle_01","speaker":"owner","tone":"confused","look":"dex","gap":0.39,"text":"Were you waiting for me to give it to you?","gesture":"glance","voice_variant":true,"after":"cart_contact"},
+        {"id":"wrong_handle_02","speaker":"dex","tone":"casual","look":"owner","gap":0.06,"text":"I thought you were handing it off.","gesture":"shrug"},
+        {"id":"wrong_handle_03","speaker":"owner","tone":"confused","look":"dex","gap":0.23,"text":"Both my hands were over here.","gesture":"open","voice_variant":true},
+        {"id":"wrong_handle_04","speaker":"ricky","tone":"deadpan","look":"owner","gap":-0.14,"text":"Show me where you had your hands.","gesture":"indicate","when":"ricky_here"},
+        {"id":"wrong_handle_05","speaker":"owner","tone":"firm","look":"ricky","gap":0.19,"text":"No. I'm shopping. What's this got to do with you?","gesture":"shake","voice_variant":true,"when":"ricky_here"},
+        {"id":"wrong_handle_06","speaker":"dex","tone":"quiet","look":"owner","gap":0.34,"text":"Nothing. Let's leave it there.","gesture":"nod"}
+      ]
+    },
+    "eggs": {
+      "temperaments": ["easily_offended","impatient","confused"],
+      "heat": 1,
+      "contact": 0.58,
+      "prop": "eggs",
+      "space": "open",
+      "lines": [
+        {"id":"eggs_01","speaker":"owner","tone":"alert","look":"cart","gap":0.25,"text":"Hey. Wait. There's eggs in there.","gesture":"flinch","voice_variant":true,"after":"cart_contact"},
+        {"id":"eggs_02","speaker":"dex","tone":"nervous","look":"cart","gap":0.22,"text":"I didn't hear anything.","gesture":"glance","cue":"check_cart"},
+        {"id":"eggs_03","speaker":"owner","tone":"firm","look":"dex","gap":0.39,"text":"Can I listen without you talking?","gesture":"stop","voice_variant":true},
+        {"id":"eggs_04","speaker":"ricky","tone":"firm","look":"cart","gap":0.85,"text":"If one of those is cracked, that's on him.","gesture":"indicate","when":"ricky_here"},
+        {"id":"eggs_05","speaker":"owner","tone":"irritated","look":"ricky","gap":-0.1,"text":"Can I listen without either of you talking?","gesture":"stop","voice_variant":true,"when":"ricky_here"},
+        {"id":"eggs_06","speaker":"dex","tone":"quiet","look":"owner","gap":0.56,"text":"Yeah. Sorry.","gesture":"nod"}
+      ]
+    },
+    "take_the_list": {
+      "temperaments": ["friendly","sarcastic"],
+      "heat": 0,
+      "contact": 0.47,
+      "lines": [
+        {"id":"take_the_list_01","speaker":"owner","tone":"amused","look":"dex","gap":0.22,"text":"What are you, the new personal shopper?","gesture":"open","voice_variant":true,"after":"cart_contact"},
+        {"id":"take_the_list_02","speaker":"dex","tone":"casual","look":"owner","gap":0.09,"text":"I could be. What do you need?","gesture":"shrug"},
+        {"id":"take_the_list_03","speaker":"owner","tone":"deadpan","look":"dex","gap":0.24,"text":"Coffee. The kind with the orange lid. I'll wait here.","gesture":"indicate","voice_variant":true},
+        {"id":"take_the_list_04","speaker":"ricky","tone":"firm","look":"dex","gap":-0.24,"text":"No. He doesn't work here. I can vouch for that.","gesture":"point","when":"ricky_here"},
+        {"id":"take_the_list_05","speaker":"owner","tone":"confused","look":"ricky","gap":0.32,"text":"How long have you been watching him?","voice_variant":true,"when":"ricky_here"},
+        {"id":"take_the_list_06","speaker":"dex","tone":"quiet","look":"camera","gap":0.37,"text":"I kinda wish he hadn't jumped in there.","gesture":"smirk"}
+      ]
+    },
+    "undo": {
+      "temperaments": ["authoritative","impatient","easily_offended"],
+      "heat": 1,
+      "contact": 0.36,
+      "space": "open",
+      "lines": [
+        {"id":"undo_01","speaker":"owner","tone":"firm","look":"dex","gap":0.2,"text":"Put it back, please.","gesture":"stop","voice_variant":true,"after":"cart_contact"},
+        {"id":"undo_02","speaker":"dex","tone":"polite","look":"owner","gap":0.07,"text":"Yeah, okay.","gesture":"nod","cue":"put_back"},
+        {"id":"undo_03","speaker":"owner","tone":"firm","look":"cart","gap":0.04,"text":"All the way back. The handle was here.","gesture":"indicate","voice_variant":true},
+        {"id":"undo_04","speaker":"ricky","tone":"raised","look":"dex","gap":-0.22,"text":"Do it the first time they ask, man.","gesture":"point","when":"ricky_here"},
+        {"id":"undo_05","speaker":"owner","tone":"firm","look":"ricky","gap":0.13,"text":"Let him do it, then.","gesture":"stop","voice_variant":true,"when":"ricky_here"},
+        {"id":"undo_06","speaker":"dex","tone":"nervous","look":"owner","gap":0.28,"text":"Are we good there?","gesture":"open"},
+        {"id":"undo_07","speaker":"owner","tone":"deadpan","look":"dex","gap":0.49,"text":"I just want to keep shopping.","gesture":"nod","cue":"wait_for_cart","voice_variant":true}
+      ]
+    },
+    "camera_return": {
+      "temperaments": ["authoritative","easily_offended","argumentative"],
+      "heat": 1,
+      "contact": 0.51,
+      "lines": [
+        {"id":"camera_return_01","speaker":"owner","tone":"firm","look":"camera","gap":0.26,"text":"Is that on? Point it somewhere else.","gesture":"stop","voice_variant":true,"after":"cart_contact"},
+        {"id":"camera_return_02","speaker":"dex","tone":"casual","look":"owner","gap":0.07,"text":"It's on me. I'm the one doing the thing.","gesture":"open"},
+        {"id":"camera_return_03","speaker":"owner","tone":"irritated","look":"cart","gap":0.11,"text":"I was doing groceries. You made me the thing.","gesture":"point","voice_variant":true},
+        {"id":"camera_return_04","speaker":"ricky","tone":"raised","look":"camera","gap":-0.24,"text":"You can blur us both, right?","gesture":"point","when":"ricky_here"},
+        {"id":"camera_return_05","speaker":"owner","tone":"confused","look":"ricky","gap":0.33,"text":"Who are you? Why are you in it?","gesture":"shake","voice_variant":true,"when":"ricky_here"},
+        {"id":"camera_return_06","speaker":"dex","tone":"quiet","look":"camera","gap":0.23,"text":"I was gonna ask the same thing.","gesture":"smirk"}
+      ]
+    },
+    "receipts": {
+      "temperaments": ["sarcastic","argumentative","authoritative"],
+      "heat": 1,
+      "contact": 0.4,
+      "prop": "receipt",
+      "lines": [
+        {"id":"receipts_01","speaker":"owner","tone":"confused","look":"dex","gap":0.22,"text":"Why'd you pick my cart?","gesture":"open","voice_variant":true,"after":"cart_contact"},
+        {"id":"receipts_02","speaker":"dex","tone":"casual","look":"cart","gap":0.16,"text":"I thought it was one of the spares.","gesture":"shrug"},
+        {"id":"receipts_03","speaker":"owner","tone":"deadpan","look":"cart","gap":0.35,"text":"Then there's a receipt with my lunch on it in the spare.","gesture":"indicate","voice_variant":true},
+        {"id":"receipts_04","speaker":"ricky","tone":"firm","look":"owner","gap":-0.13,"text":"Do you still have the receipt?","gesture":"open","when":"ricky_here"},
+        {"id":"receipts_05","speaker":"owner","tone":"irritated","look":"ricky","gap":0.24,"text":"It's right in front of you. Stop asking me questions.","gesture":"shake","voice_variant":true,"when":"ricky_here"},
+        {"id":"receipts_06","speaker":"dex","tone":"quiet","look":"camera","gap":0.33,"text":"I liked it better when it was a spare.","gesture":"smirk"}
+      ]
+    },
+    "wrong_way": {
+      "temperaments": ["impatient","argumentative","sarcastic"],
+      "heat": 1,
+      "contact": 0.4,
+      "lines": [
+        {"id":"wrong_way_01","speaker":"owner","tone":"irritated","look":"dex","gap":0.14,"text":"Going that way? You just came from that way.","gesture":"point","voice_variant":true,"after":"cart_contact"},
+        {"id":"wrong_way_02","speaker":"dex","tone":"casual","look":"owner","gap":0.1,"text":"Well, yeah. I forgot what I was looking for.","gesture":"open"},
+        {"id":"wrong_way_03","speaker":"owner","tone":"firm","look":"cart","gap":0.16,"text":"Now you're blocking where I was going.","gesture":"indicate","voice_variant":true},
+        {"id":"wrong_way_04","speaker":"ricky","tone":"firm","look":"owner","gap":-0.19,"text":"Which way were we going? I can check the aisle.","gesture":"open","when":"ricky_here"},
+        {"id":"wrong_way_05","speaker":"owner","tone":"deadpan","look":"ricky","gap":0.23,"text":"There was no 'we' when I came in here.","gesture":"shake","voice_variant":true,"when":"ricky_here"},
+        {"id":"wrong_way_06","speaker":"dex","tone":"quiet","look":"cart","gap":0.24,"text":"Yeah. Come around. I'll wait.","gesture":"shrug","cue":"give_room"}
+      ]
+    },
+    "about_to_leave": {
+      "temperaments": ["indifferent","passive","friendly"],
+      "heat": 0,
+      "contact": 0.64,
+      "lines": [
+        {"id":"about_to_leave_01","speaker":"owner","tone":"deadpan","look":"cart","gap":0.33,"text":"Are you finished? I'm trying to get out of here.","gesture":"glance","voice_variant":true,"after":"cart_contact"},
+        {"id":"about_to_leave_02","speaker":"dex","tone":"casual","look":"owner","gap":0.06,"text":"Pretty much. Did it bother you?","gesture":"shrug"},
+        {"id":"about_to_leave_03","speaker":"owner","tone":"deadpan","look":"dex","gap":0.24,"text":"It bothers me that you're still here.","voice_variant":true},
+        {"id":"about_to_leave_04","speaker":"ricky","tone":"firm","look":"owner","gap":-0.15,"text":"Do you want to get somebody? I'll come with you.","gesture":"indicate","when":"ricky_here"},
+        {"id":"about_to_leave_05","speaker":"owner","tone":"firm","look":"ricky","gap":0.22,"text":"I want to get home.","gesture":"stop","voice_variant":true,"when":"ricky_here"},
+        {"id":"about_to_leave_06","speaker":"dex","tone":"quiet","look":"camera","gap":0.37,"text":"That's a short clip.","gesture":"smirk"}
+      ]
+    },
+    "witness_heard": {
+      "temperaments": ["confused","argumentative","easily_offended"],
+      "heat": 1,
+      "contact": 0.7,
+      "witness": true,
+      "space": "open",
+      "lines": [
+        {"id":"witness_heard_01","speaker":"owner","tone":"confused","look":"witness","gap":0.28,"text":"Did you see where he moved it from?","gesture":"open","voice_variant":true,"after":"cart_contact"},
+        {"id":"witness_heard_02","speaker":"witness","tone":"deadpan","look":"owner","gap":0.24,"text":"I heard the wheels. I was looking at the shelf.","gesture":"shrug","voice_variant":true},
+        {"id":"witness_heard_03","speaker":"dex","tone":"casual","look":"witness","gap":-0.16,"text":"Right. So you heard me helping.","gesture":"nod"},
+        {"id":"witness_heard_04","speaker":"witness","tone":"firm","look":"dex","gap":0.14,"text":"I heard the wheels, man.","gesture":"stop","cut":"dex","voice_variant":true},
+        {"id":"witness_heard_05","speaker":"ricky","tone":"firm","look":"witness","gap":-0.2,"text":"Don't let him tell you what you heard.","gesture":"point","when":"ricky_here"},
+        {"id":"witness_heard_06","speaker":"owner","tone":"irritated","look":"cart","gap":0.28,"text":"Never mind. I can go get it.","gesture":"shake","voice_variant":true}
+      ]
+    },
+    "witness_bag": {
+      "temperaments": ["friendly","sarcastic","indifferent"],
+      "heat": 0,
+      "contact": 0.55,
+      "witness": true,
+      "prop": "bag",
+      "space": "open",
+      "lines": [
+        {"id":"witness_bag_01","speaker":"owner","tone":"confused","look":"witness","gap":0.3,"text":"Can you see my bag from there?","gesture":"glance","voice_variant":true,"after":"cart_contact"},
+        {"id":"witness_bag_02","speaker":"witness","tone":"firm","look":"cart","gap":0.17,"text":"Yeah. It's still in the cart.","gesture":"indicate","voice_variant":true},
+        {"id":"witness_bag_03","speaker":"dex","tone":"polite","look":"owner","gap":-0.15,"text":"Want me to grab it for you?","gesture":"open"},
+        {"id":"witness_bag_04","speaker":"owner","tone":"firm","look":"dex","gap":0.1,"text":"No, I've got it. You've done enough.","gesture":"stop","cut":"dex","voice_variant":true},
+        {"id":"witness_bag_05","speaker":"ricky","tone":"raised","look":"dex","gap":-0.21,"text":"You. Stay right there. I'll get the bag.","gesture":"point","when":"ricky_here"},
+        {"id":"witness_bag_06","speaker":"witness","tone":"deadpan","look":"ricky","gap":0.25,"text":"You leave it too.","gesture":"shake","voice_variant":true,"when":"ricky_here"},
+        {"id":"witness_bag_07","speaker":"dex","tone":"quiet","look":"camera","gap":0.41,"text":"We were up to three people on that bag.","gesture":"smirk"}
+      ]
+    },
+    "call_button": {
+      "temperaments": ["authoritative","easily_offended","impatient"],
+      "heat": 2,
+      "contact": 0.42,
+      "lines": [
+        {"id":"call_button_01","speaker":"owner","tone":"firm","look":"dex","gap":0.14,"text":"Move away from me a bit. I'm getting someone.","gesture":"stop","voice_variant":true,"after":"cart_contact"},
+        {"id":"call_button_02","speaker":"dex","tone":"nervous","look":"owner","gap":0.08,"text":"Like, to bring us another cart?","gesture":"open"},
+        {"id":"call_button_03","speaker":"owner","tone":"irritated","look":"dex","gap":0.19,"text":"No. Someone who works here.","gesture":"shake","cue":"report_incident","voice_variant":true},
+        {"id":"call_button_04","speaker":"ricky","tone":"raised","look":"dex","gap":-0.24,"text":"Really think you're still in charge of the carts, huh?","gesture":"point","when":"ricky_here"},
+        {"id":"call_button_05","speaker":"owner","tone":"firm","look":"ricky","gap":0.13,"text":"I can talk to them without you.","gesture":"stop","voice_variant":true,"when":"ricky_here"},
+        {"id":"call_button_06","speaker":"dex","tone":"quiet","look":"camera","gap":0.32,"text":"Okay. We should go over there.","gesture":"glance"}
+      ]
+    },
+    "space": {
+      "temperaments": ["aggressive"],
+      "heat": 2,
+      "contact": 0.36,
+      "space": "open",
+      "lines": [
+        {"id":"space_01","speaker":"owner","tone":"raised","look":"dex","gap":0.12,"text":"Hey. Get your hands off my cart.","gesture":"stop","voice_variant":true,"after":"cart_contact"},
+        {"id":"space_02","speaker":"dex","tone":"nervous","look":"owner","gap":0.08,"text":"They're off. Look. Yeah.","gesture":"open"},
+        {"id":"space_03","speaker":"owner","tone":"irritated","look":"dex","gap":0.18,"text":"Then why are you still in my face?","gesture":"point","cue":"square_up","voice_variant":true},
+        {"id":"space_04","speaker":"ricky","tone":"raised","look":"owner","gap":-0.23,"text":"Let him walk away. I'm right here if you want to talk.","gesture":"open","when":"ricky_here"},
+        {"id":"space_05","speaker":"owner","tone":"firm","look":"ricky","gap":0.18,"text":"I want both of you out of my way.","gesture":"stop","voice_variant":true,"when":"ricky_here"},
+        {"id":"space_06","speaker":"dex","tone":"quiet","look":"camera","gap":0.31,"text":"Give him space. Come this way.","gesture":"glance"}
+      ]
+    },
+    "last_word": {
+      "temperaments": ["aggressive","argumentative"],
+      "heat": 2,
+      "contact": 0.37,
+      "space": "open",
+      "lines": [
+        {"id":"last_word_01","speaker":"owner","tone":"raised","look":"dex","gap":0.13,"text":"Come back. You got something to say to me?","gesture":"point","voice_variant":true,"after":"cart_contact"},
+        {"id":"last_word_02","speaker":"dex","tone":"nervous","look":"owner","gap":0.12,"text":"No. I said sorry.","gesture":"shrug"},
+        {"id":"last_word_03","speaker":"owner","tone":"irritated","look":"dex","gap":0.12,"text":"You said 'move' first.","gesture":"open","cue":"follow_dex","voice_variant":true},
+        {"id":"last_word_04","speaker":"ricky","tone":"firm","look":"owner","gap":-0.2,"text":"I can repeat it if you didn't hear the whole thing.","gesture":"nod","when":"ricky_here"},
+        {"id":"last_word_05","speaker":"owner","tone":"raised","look":"ricky","gap":-0.08,"text":"I heard him. I heard you, too.","gesture":"stop","voice_variant":true,"when":"ricky_here"},
+        {"id":"last_word_06","speaker":"dex","tone":"quiet","look":"owner","gap":0.31,"text":"You're right. I'm gonna leave it alone.","gesture":"open"}
+      ]
+    },
+    "apology_take": {
+      "temperaments": ["easily_offended","sarcastic","authoritative"],
+      "heat": 1,
+      "contact": 0.57,
+      "lines": [
+        {"id":"apology_take_01","speaker":"owner","tone":"firm","look":"dex","gap":0.24,"text":"Why are you smiling?","gesture":"open","voice_variant":true,"after":"cart_contact"},
+        {"id":"apology_take_02","speaker":"dex","tone":"polite","look":"camera","gap":0.21,"text":"I'd like to apologize for what I just did.","gesture":"nod"},
+        {"id":"apology_take_03","speaker":"owner","tone":"irritated","look":"dex","gap":-0.33,"text":"You can apologize to me.","gesture":"stop","cut":"dex","voice_variant":true},
+        {"id":"apology_take_04","speaker":"ricky","tone":"firm","look":"camera","gap":0.07,"text":"And I want everyone watching to know I tried to stop it.","gesture":"indicate","when":"ricky_here"},
+        {"id":"apology_take_05","speaker":"owner","tone":"irritated","look":"ricky","gap":0.23,"text":"Then get out of the shot too.","gesture":"shake","voice_variant":true,"when":"ricky_here"},
+        {"id":"apology_take_06","speaker":"dex","tone":"quiet","look":"owner","gap":0.48,"text":"Sorry. To you. I'll go.","gesture":"nod"}
+      ]
+    },
+    "security_camera": {
+      "temperaments": ["argumentative","sarcastic","authoritative"],
+      "heat": 2,
+      "contact": 0.52,
+      "lines": [
+        {"id":"security_camera_01","speaker":"owner","tone":"firm","look":"dex","gap":0.2,"text":"There's a camera over your head. They can see what you're doing.","gesture":"point","voice_variant":true,"after":"cart_contact"},
+        {"id":"security_camera_02","speaker":"dex","tone":"confused","look":"camera","gap":0.19,"text":"Can the store send us that? It'd be a better angle.","gesture":"glance"},
+        {"id":"security_camera_03","speaker":"owner","tone":"irritated","look":"dex","gap":0.1,"text":"I mean they're gonna come talk to you.","gesture":"shake","cue":"report_incident","voice_variant":true},
+        {"id":"security_camera_04","speaker":"ricky","tone":"firm","look":"owner","gap":-0.16,"text":"I'd like a copy as well.","gesture":"open","when":"ricky_here"},
+        {"id":"security_camera_05","speaker":"owner","tone":"deadpan","look":"ricky","gap":0.38,"text":"For what? You just got here.","voice_variant":true,"when":"ricky_here"},
+        {"id":"security_camera_06","speaker":"dex","tone":"quiet","look":"camera","gap":0.3,"text":"Never mind. Yours is fine.","gesture":"smirk"}
+      ]
+    },
+    "wrong_line": {
+      "temperaments": ["impatient","indifferent","authoritative"],
+      "heat": 1,
+      "contact": 0.45,
+      "region": "checkout",
+      "lines": [
+        {"id":"wrong_line_01","speaker":"owner","tone":"irritated","look":"dex","gap":0.16,"text":"You can't take my place. I was here.","gesture":"stop","voice_variant":true,"after":"cart_contact"},
+        {"id":"wrong_line_02","speaker":"dex","tone":"confused","look":"cart","gap":0.09,"text":"Wait, there's a line?","gesture":"open"},
+        {"id":"wrong_line_03","speaker":"owner","tone":"firm","look":"dex","gap":0.32,"text":"Yes. I was in it. Then I was getting my cart.","gesture":"indicate","voice_variant":true},
+        {"id":"wrong_line_04","speaker":"ricky","tone":"firm","look":"owner","gap":-0.24,"text":"I can hold your place. Is it just you?","gesture":"nod","when":"ricky_here"},
+        {"id":"wrong_line_05","speaker":"owner","tone":"irritated","look":"ricky","gap":0.22,"text":"Now there's three of us standing where I was.","gesture":"shake","voice_variant":true,"when":"ricky_here"},
+        {"id":"wrong_line_06","speaker":"dex","tone":"polite","look":"owner","gap":0.26,"text":"I'm leaving. You can have the spot.","gesture":"nod","cue":"give_room"}
+      ]
+    },
+    "work_break": {
+      "temperaments": ["passive","sarcastic","indifferent"],
+      "heat": 0,
+      "contact": 0.44,
+      "lines": [
+        {"id":"work_break_01","speaker":"owner","tone":"deadpan","look":"dex","gap":0.26,"text":"I got ten minutes to buy dinner. Can I have the cart back?","gesture":"shake","voice_variant":true,"after":"cart_contact"},
+        {"id":"work_break_02","speaker":"dex","tone":"casual","look":"owner","gap":0.11,"text":"What are we making?","gesture":"open"},
+        {"id":"work_break_03","speaker":"owner","tone":"irritated","look":"dex","gap":0.15,"text":"Nine minutes now.","gesture":"stop","voice_variant":true},
+        {"id":"work_break_04","speaker":"ricky","tone":"firm","look":"dex","gap":-0.32,"text":"You gonna pay for the time you're wasting?","gesture":"point","when":"ricky_here"},
+        {"id":"work_break_05","speaker":"owner","tone":"deadpan","look":"ricky","gap":0.34,"text":"It isn't billable. I just need to shop.","gesture":"shake","voice_variant":true,"when":"ricky_here"},
+        {"id":"work_break_06","speaker":"dex","tone":"quiet","look":"owner","gap":0.31,"text":"Yeah. Go ahead. Sorry.","gesture":"nod"}
+      ]
+    },
+    "false_alarm": {
+      "temperaments": ["friendly","confused","passive"],
+      "heat": 0,
+      "contact": 0.62,
+      "lines": [
+        {"id":"false_alarm_01","speaker":"owner","tone":"alert","look":"cart","gap":0.18,"text":"Oh. I thought it started rolling by itself.","gesture":"glance","voice_variant":true,"after":"cart_contact"},
+        {"id":"false_alarm_02","speaker":"dex","tone":"casual","look":"owner","gap":0.16,"text":"No, that was me.","gesture":"shrug"},
+        {"id":"false_alarm_03","speaker":"owner","tone":"confused","look":"dex","gap":0.35,"text":"Wait. Then why'd you do it?","voice_variant":true},
+        {"id":"false_alarm_04","speaker":"ricky","tone":"firm","look":"owner","gap":-0.18,"text":"Exactly. Don't let him dodge that question.","gesture":"nod","when":"ricky_here"},
+        {"id":"false_alarm_05","speaker":"dex","tone":"nervous","look":"owner","gap":0.41,"text":"I... didn't think that far ahead.","gesture":"open"},
+        {"id":"false_alarm_06","speaker":"owner","tone":"confused","look":"cart","gap":0.24,"text":"I believe you.","gesture":"shake","voice_variant":true}
+      ]
+    },
+    "clerk_crosses": {
+      "temperaments": ["authoritative","impatient","easily_offended"],
+      "heat": 1,
+      "contact": 0.25,
+      "clerk": true,
+      "space": "open",
+      "lines": [
+        {"id":"clerk_crosses_01","speaker":"owner","tone":"firm","look":"clerk","gap":0.2,"text":"Excuse me. Is he supposed to be doing that?","gesture":"open","voice_variant":true,"after":"cart_contact"},
+        {"id":"clerk_crosses_02","speaker":"clerk","tone":"deadpan","look":"cart","gap":0.25,"text":"Sir. Do you need a cart?","gesture":"glance"},
+        {"id":"clerk_crosses_03","speaker":"dex","tone":"casual","look":"clerk","gap":0.09,"text":"No. Thanks, though.","gesture":"shrug"},
+        {"id":"clerk_crosses_04","speaker":"clerk","tone":"firm","look":"dex","gap":0.16,"text":"Then leave this one where it is. I've got a delivery to put away.","gesture":"stop"},
+        {"id":"clerk_crosses_05","speaker":"ricky","tone":"firm","look":"clerk","gap":-0.28,"text":"Do you want me to get the manager?","gesture":"indicate","when":"ricky_here"},
+        {"id":"clerk_crosses_06","speaker":"clerk","tone":"deadpan","look":"ricky","gap":0.16,"text":"I know where she is.","gesture":"shake","when":"ricky_here"},
+        {"id":"clerk_crosses_07","speaker":"owner","tone":"quiet","look":"cart","gap":0.31,"text":"It's all right. I've got it.","gesture":"nod","voice_variant":true}
+      ]
+    },
+    "front_desk": {
+      "temperaments": [],
+      "heat": 0,
+      "contact": 0,
+      "lines": [
+        {"id":"front_desk_01","speaker":"clerk","tone":"firm","look":"dex","gap":0.39,"text":"Hey. A customer came over about you moving their cart.","gesture":"stop"},
+        {"id":"front_desk_02","speaker":"dex","tone":"polite","look":"clerk","gap":0.15,"text":"Oh. Okay. Did they get it back?","gesture":"open"},
+        {"id":"front_desk_03","speaker":"clerk","tone":"firm","look":"dex","gap":0.16,"text":"They got it back. Leave people's carts alone.","gesture":"shake"},
+        {"id":"front_desk_04","speaker":"ricky","tone":"deadpan","look":"clerk","gap":-0.23,"text":"Thank you. I've been trying to get that across.","gesture":"nod","when":"ricky_here"},
+        {"id":"front_desk_05","speaker":"clerk","tone":"firm","look":"ricky","gap":0.15,"text":"I could hear you from two aisles away.","gesture":"stop","when":"ricky_here"},
+        {"id":"front_desk_06","speaker":"dex","tone":"quiet","look":"camera","gap":0.37,"text":"Let's keep moving.","gesture":"glance"}
+      ]
+    },
+    "final_return": {
+      "temperaments": [],
+      "heat": 0,
+      "contact": 0,
+      "space": "open",
+      "guard_opening": ["l2_guard_gents","l2_guard_hi","l2_guard_report","l2_guard_video"],
+      "guard_break_at": "final_return_04",
+      "guard_break": ["l2_guard_help","l2_guard_ask","l2_guard_dex_aside","l2_guard_be_quiet","l2_guard_both"],
+      "lines": [
+        {"id":"final_return_01","speaker":"clerk","tone":"firm","look":"dex","gap":0.18,"text":"I asked you to leave the carts alone. This one's moved too.","gesture":"stop"},
+        {"id":"final_return_02","speaker":"dex","tone":"polite","look":"clerk","gap":0.12,"text":"I'll put it back. Hang on.","gesture":"nod","cue":"put_back"},
+        {"id":"final_return_03","speaker":"ricky","tone":"raised","look":"clerk","gap":-0.23,"text":"You should ask him what he was doing in the last aisle first.","gesture":"point","when":"ricky_here"},
+        {"id":"final_return_04","speaker":"guard","tone":"firm","look":"ricky","gap":0.09,"text":"Give him room. I can hear you fine from here.","gesture":"stop","when":"guard_here"},
+        {"id":"final_return_05","speaker":"owner","tone":"firm","look":"clerk","gap":0.26,"text":"I can take it from here. I just want the aisle back.","gesture":"open","cue":"wait_for_cart","voice_variant":true},
+        {"id":"final_return_06","speaker":"manager","tone":"firm","look":"clerk","gap":0.39,"text":"This is the same group you told me about?","gesture":"glance"},
+        {"id":"final_return_07","speaker":"clerk","tone":"firm","look":"manager","gap":0.15,"text":"Yeah. I spoke to them already.","gesture":"nod"},
+        {"id":"final_return_08","speaker":"dex","tone":"polite","look":"manager","gap":0.12,"text":"We're wrapping up anyway.","gesture":"open"},
+        {"id":"final_return_09","speaker":"ricky","tone":"raised","look":"owner","gap":-0.25,"text":"We? I came here for cereal.","gesture":"open","when":"ricky_here"},
+        {"id":"final_return_10","speaker":"manager","tone":"firm","look":"exit","gap":0.31,"text":"Then shop another day. All of you, out the front doors.","gesture":"point"}
+      ]
+    },
+    "final_camera": {
+      "temperaments": [],
+      "heat": 0,
+      "contact": 0,
+      "guard_opening": ["l2_guard_gents","l2_guard_hi"],
+      "guard_break_at": "final_camera_05",
+      "guard_break": ["l2_guard_job","l2_guard_excuse","l2_guard_stumble","l2_guard_voice"],
+      "lines": [
+        {"id":"final_camera_01","speaker":"clerk","tone":"firm","look":"camera","gap":0.24,"text":"Take the camera off the customers, please.","gesture":"stop"},
+        {"id":"final_camera_02","speaker":"dex","tone":"polite","look":"clerk","gap":0.16,"text":"Yeah. I said it was on me.","gesture":"open"},
+        {"id":"final_camera_03","speaker":"owner","tone":"irritated","look":"dex","gap":-0.13,"text":"You keep coming over to us, though.","gesture":"shake","voice_variant":true},
+        {"id":"final_camera_04","speaker":"ricky","tone":"raised","look":"guard","gap":-0.21,"text":"And how many times do people have to say that?","gesture":"point","when":"ricky_here"},
+        {"id":"final_camera_05","speaker":"guard","tone":"firm","look":"ricky","gap":0.07,"text":"I'm trying to hear the customer.","gesture":"stop","cut":"ricky","when":"guard_here"},
+        {"id":"final_camera_06","speaker":"manager","tone":"firm","look":"dex","gap":0.26,"text":"It's you again. I heard about the first cart. Now we're standing here about another one.","gesture":"open"},
+        {"id":"final_camera_07","speaker":"dex","tone":"nervous","look":"manager","gap":0.17,"text":"Are we done if I stop talking?","gesture":"shrug"},
+        {"id":"final_camera_08","speaker":"ricky","tone":"firm","look":"manager","gap":-0.19,"text":"I wasn't even talking until you came in.","gesture":"open","when":"ricky_here"},
+        {"id":"final_camera_09","speaker":"manager","tone":"firm","look":"exit","gap":0.27,"text":"You're both done. I'll walk you out.","gesture":"point"}
+      ]
+    },
+    "final_statement": {
+      "temperaments": [],
+      "heat": 0,
+      "contact": 0,
+      "guard_opening": ["l2_guard_gents","l2_guard_hi","l2_guard_report","l2_guard_video"],
+      "guard_break_at": "final_statement_05",
+      "guard_break": ["l2_guard_why_me","l2_guard_yelling","l2_guard_listening","l2_guard_hear_self","l2_guard_dex_laugh"],
+      "lines": [
+        {"id":"final_statement_01","speaker":"clerk","tone":"firm","look":"manager","gap":0.21,"text":"These are the people I called you about.","gesture":"indicate"},
+        {"id":"final_statement_02","speaker":"manager","tone":"firm","look":"owner","gap":0.32,"text":"Tell me what happened here, please.","gesture":"open"},
+        {"id":"final_statement_03","speaker":"owner","tone":"firm","look":"cart","gap":0.19,"text":"He pushed mine. I was about to go get it when...","gesture":"indicate","voice_variant":true},
+        {"id":"final_statement_04","speaker":"ricky","tone":"raised","look":"manager","gap":-0.32,"text":"I saw everything. Ask me.","gesture":"point","when":"ricky_here"},
+        {"id":"final_statement_05","speaker":"guard","tone":"firm","look":"ricky","gap":0.12,"text":"Take a step back. They're talking now.","gesture":"stop","cut":"ricky","when":"guard_here"},
+        {"id":"final_statement_06","speaker":"owner","tone":"deadpan","look":"manager","gap":0.27,"text":"That's all I was gonna say.","gesture":"shrug","voice_variant":true},
+        {"id":"final_statement_07","speaker":"dex","tone":"polite","look":"manager","gap":0.16,"text":"Yeah. That's pretty much it.","gesture":"open"},
+        {"id":"final_statement_08","speaker":"ricky","tone":"raised","look":"dex","gap":-0.24,"text":"That is not everything!","gesture":"point","when":"ricky_here"},
+        {"id":"final_statement_09","speaker":"manager","tone":"firm","look":"exit","gap":0.26,"text":"That's enough for me. Let's head outside.","gesture":"point"}
+      ]
+    },
+    "quiet_exit": {
+      "temperaments": [],
+      "heat": 0,
+      "contact": 0,
+      "lines": [
+        {"id":"quiet_exit_01","speaker":"dex","text":"You still recording? I'm trying to walk normal.","tone":"quiet","look":"camera","gesture":"glance","gap":0.95},
+        {"id":"quiet_exit_02","speaker":"dex","text":"I think she can hear me. Okay, keep walking.","tone":"nervous","look":"manager","gesture":"glance","gap":4.3}
+      ]
+    }
+  }
+}

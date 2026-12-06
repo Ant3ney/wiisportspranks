@@ -9,6 +9,7 @@
 script = ExtResource("1_level")
 playable_opening = true
 playable_ending = true
+randomized_cart_pranks = true
 escalation_rules = ExtResource("4_escalation")
 
 [node name="Set" parent="." instance=ExtResource("2_set")]

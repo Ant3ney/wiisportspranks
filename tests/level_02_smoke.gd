@@ -20,6 +20,7 @@ var _block_return := false
 
 func _ready() -> void:
 	await get_tree().process_frame
+	get_tree().node_added.connect(_select_authored_blocking)
 	for argument in OS.get_cmdline_user_args():
 		if argument == "blocked-return":
 			_block_return = true
@@ -390,3 +391,8 @@ func _press(name: String) -> void:
 	var button := _button(name)
 	assert(button and not button.disabled, name)
 	button.pressed.emit()
+
+
+func _select_authored_blocking(node: Node) -> void:
+	if node is BaysideTake:
+		node.randomized_cart_pranks = false

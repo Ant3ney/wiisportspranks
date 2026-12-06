@@ -29,6 +29,7 @@ var flags: Dictionary[String, bool] = {}
 var scene := ""
 var elapsed := 0.0
 var suspended := false
+var line_ready: Callable
 
 var _scenes: Dictionary
 var _names: Dictionary
@@ -45,7 +46,7 @@ var _previous_end := 0.0
 
 func _init(scenes: Dictionary, names: Dictionary, audio_folder: String, mouth: Dictionary) -> void:
 	_scenes = scenes
-	_names = names
+	_names = names.duplicate()
 	_audio_folder = audio_folder
 	_mouth = mouth
 
@@ -87,6 +88,22 @@ func voice_speaker(id: String, voice: String) -> void:
 	_speaker_voices[id] = voice
 
 
+func add_mouth_tracks(tracks: Dictionary) -> void:
+	_mouth.merge(tracks)
+
+
+func play_rows(next_scene: String, rows: Array) -> void:
+	_scenes[next_scene] = rows
+	play(next_scene)
+
+
+func line_in(scene_id: String, id: String) -> Dictionary:
+	for row: Dictionary in _scenes.get(scene_id, []):
+		if row.get("id") == id:
+			return row.duplicate()
+	return {}
+
+
 func _clear_voices() -> void:
 	if not _active.is_empty():
 		for caption in _active:
@@ -124,6 +141,8 @@ func advance(delta: float) -> void:
 		var waiting_for: String = row.get("wait", "")
 		if not waiting_for.is_empty() and not flags.get(waiting_for, false):
 			return
+		if row.has("id") and line_ready.is_valid() and not line_ready.call(row):
+			return
 		_index += 1
 		if row.has("edit"):
 			edit_reached.emit(row["edit"])
@@ -157,7 +176,9 @@ func _speak(row: Dictionary) -> void:
 	var speaker: String = row["speaker"]
 	var recording: String = row["id"]
 	if row.get("voice_variant", false):
-		recording += "_" + _speaker_voices.get(speaker, "")
+		var voice: String = _speaker_voices.get(speaker, "")
+		recording += "_" + voice
+		text = row.get("voice_text", {}).get(voice, text)
 	var stream := stream_for(recording, row.get("audio_folder", ""))
 	var mouth: Array = _mouth.get(recording, [])
 	var length := stream.get_length() if stream else maxf(1.0, text.length() * 0.071)

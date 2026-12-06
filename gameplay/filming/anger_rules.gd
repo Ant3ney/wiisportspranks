@@ -20,11 +20,20 @@ enum Weapon { NONE, BLADE, FIREARM }
 @export var bump_memory := 8.0
 @export var bump_interval := 0.58
 @export var sustained_shove_interval := 1.25
+@export_range(2, 8) var shoves_to_seek_help := 3
+@export_range(3, 9) var shoves_to_punch := 5
+@export var help_search_radius := 16.0
+@export var help_follow_distance := 5.5
 @export var police_bump_limit := 3.0
 
 @export_group("Disturbances")
 @export var walk_bump := 5.0
 @export var run_bump := 11.0
+@export var person_grab := 12.0
+@export var person_pull := 16.0
+@export var person_shove := 24.0
+@export var item_grab := 1.5
+@export var item_throw := 17.0
 @export var cart_bump := 15.0
 @export var shelf_spill := 14.0
 @export var authored_prank := 6.0

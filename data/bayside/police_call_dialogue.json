@@ -1,0 +1,36 @@
+{
+  "opening": [
+    {"id":"police_phone_store","speaker":"caller","voice":"shopper","tone":"plain","gap":0.46,"text":"Hello? Yeah. I'm at Bayside Supermarket."}
+  ],
+  "bump": [
+    {"id":"police_phone_bump","speaker":"caller","voice":"shopper","tone":"irritated","gap":0.9,"text":"This person with a camera shoved me. Yeah, they kept the camera up the whole time.","unless":"alternate"},
+    {"id":"police_phone_bump_again","speaker":"caller","voice":"shopper","tone":"firm","gap":0.78,"text":"Somebody keeps walking into me. Well, I call it shoving when they keep coming back.","when":"alternate"}
+  ],
+  "cart": [
+    {"id":"police_phone_cart","speaker":"caller","voice":"shopper","tone":"confused","gap":0.86,"text":"Somebody just shoved my shopping cart. No, it's still here. I can see it. It's just over there now.","unless":"alternate"},
+    {"id":"police_phone_cart_again","speaker":"caller","voice":"shopper","tone":"irritated","gap":0.92,"text":"They moved my cart. No, I didn't ask them to. If I'd asked them, I wouldn't be calling you.","when":"alternate"}
+  ],
+  "filming": [
+    {"id":"police_phone_camera","speaker":"caller","voice":"shopper","tone":"nervous","gap":0.84,"text":"Somebody's got a camera pointed at me. No, I don't know what it's for. I'm just in the store.","unless":"alternate"},
+    {"id":"police_phone_camera_again","speaker":"caller","voice":"shopper","tone":"irritated","gap":0.91,"text":"They keep pointing the camera at me. No, I don't know the channel. I didn't subscribe.","when":"alternate"}
+  ],
+  "spill": [
+    {"id":"police_phone_shelf","speaker":"caller","voice":"shopper","tone":"irritated","gap":0.84,"text":"Someone knocked a bunch of stuff off the shelf. No, I don't know the aisle number. I'm looking at the floor."}
+  ],
+  "heard": [
+    {"id":"police_phone_heard","speaker":"caller","voice":"shopper","tone":"nervous","gap":0.92,"text":"There's some kind of argument going on. I can hear them from here. No, I didn't see how it started."}
+  ],
+  "seen": [
+    {"id":"police_phone_seen","speaker":"caller","voice":"shopper","tone":"confused","gap":0.77,"text":"I saw some of it. I missed the first part. Everyone keeps talking over the person I'm trying to hear."}
+  ],
+  "continued": [
+    {"id":"police_phone_staff","speaker":"caller","voice":"shopper","tone":"weary","gap":0.82,"text":"We've already spoken to them. I started with one complaint and now people are coming over to give me theirs."}
+  ],
+  "disturbance": [
+    {"id":"police_phone_disturbance","speaker":"caller","voice":"shopper","tone":"nervous","gap":0.89,"text":"We're having a bit of a situation here. Sorry, can you say that again? It's loud on my end."}
+  ],
+  "location": [
+    {"id":"police_phone_inside","speaker":"caller","voice":"shopper","tone":"plain","gap":1.26,"text":"Inside the store, yes. Which aisle? Hang on. I don't usually look up.","unless":"outside"},
+    {"id":"police_phone_outside","speaker":"caller","voice":"shopper","tone":"plain","gap":1.19,"text":"I'm out front. Bayside. Yes, the supermarket. That's the one.","when":"outside"}
+  ]
+}

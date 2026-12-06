@@ -59,6 +59,6 @@ func take_push(delta: float) -> Vector3:
 	return motion
 
 
-func _push_along(direction: Vector3, speed: float) -> void:
+func _push_along(direction: Vector3, speed: float, limit := PUSH_LIMIT) -> void:
 	var missing := maxf(0.0, speed - _push_velocity.dot(direction))
-	_push_velocity = (_push_velocity + direction * missing).limit_length(PUSH_LIMIT)
+	_push_velocity = (_push_velocity + direction * missing).limit_length(limit)

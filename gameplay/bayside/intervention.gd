@@ -7,9 +7,18 @@ const RESIDENTS := preload("res://data/npc/presets/residents.tres")
 const STORY_AUDIO := "res://assets/audio/bayside"
 const APPROACH_DISTANCE := 3.20
 const REACTION_CAUSES := ["filming", "bump", "cart", "spill"]
+const HAND_PRIORITY := {
+	"hands_item_grab": 1,
+	"hands_cart_grab": 2,
+	"hands_cart_shove": 3,
+	"hands_item_throw": 3,
+	"hands_grab": 4,
+	"hands_pull": 5,
+	"hands_shove": 6,
+}
 const Highlight := FilmingHighlights.Kind
 
-enum Mode { AUTHORED, COMPLAINT, WARNING, INTERVIEW, ESCORT, OUTRO, COMPLETE, DETENTION }
+enum Mode {AUTHORED, COMPLAINT, HARASSMENT, WARNING, INTERVIEW, ESCORT, OUTRO, COMPLETE, DETENTION}
 enum Response { DISPATCHED, APPROACHING, WITH_CREW, MONITORING, RESOLVED }
 
 
@@ -37,8 +46,29 @@ class Dispatch:
 		due = arrival
 
 
+class Complaint:
+	var actor: BaysideCastActor
+	var id: String
+	var tier: FilmingAngerRules.Tier
+	var cause: String
+	var subject: String
+	var queued_at: float
+
+	func _init(
+		speaker: BaysideCastActor, shopper_id: String, severity: FilmingAngerRules.Tier,
+		why: String, who: String, now: float
+	) -> void:
+		actor = speaker
+		id = shopper_id
+		tier = severity
+		cause = why
+		subject = who
+		queued_at = now
+
+
 var mode := Mode.AUTHORED
 var dialogue: FilmingConversation
+var harassment: BaysideHarassment
 var resolution := Tier.CALM
 var cases: Dictionary[FilmingAngerRules.Tier, Dispatch] = {}
 var _take: BaysideTake
@@ -48,11 +78,9 @@ var _held: Array[BaysideCastActor] = []
 var _speakers: Dictionary[String, Node3D] = {}
 var _now := 0.0
 var _active: Dispatch
-var _complaint := ""
-var _complaint_tier := Tier.CALM
+var _complaint: Complaint
 var _complaint_cause := ""
-var _complaint_subject := ""
-var _complaint_at := 0.0
+var _recent_hand_lines: Dictionary[String, float] = {}
 var _escort_elapsed := 0.0
 var _escort_last_progress := Vector3.ZERO
 var _guest: BaysideCastActor
@@ -62,10 +90,13 @@ func _init(take: BaysideTake, settings: FilmingAngerRules) -> void:
 	_take = take
 	_rules = settings
 	dialogue = _load_scenes()
+	dialogue.line_ready = _foreground_ready
+	harassment = BaysideHarassment.new(take, self, settings)
 	dialogue.captions_changed.connect(take.captions_changed.emit)
 	dialogue.edit_reached.connect(take._audio.play_edit)
 	dialogue.line_started.connect(_line)
 	dialogue.speaker_cut.connect(_cut)
+	dialogue.cue_reached.connect(_cue)
 
 
 func held() -> Array[BaysideCastActor]:
@@ -99,13 +130,16 @@ func begin_player_conflict(officer: BaysideCastActor = null) -> void:
 	if mode == Mode.DETENTION:
 		return
 	dialogue.stop()
+	_take._police_call.stop()
+	if mode == Mode.HARASSMENT:
+		harassment.release()
 	if not _take.free_play:
 		_take._cancel_story()
 	for arrival: Dispatch in cases.values():
 		if is_instance_valid(arrival.actor):
 			arrival.actor.halt()
 	_active = null
-	_complaint = ""
+	_complaint = null
 	_speakers.clear()
 	_held = _take._crew()
 	if officer:
@@ -131,7 +165,11 @@ func can_request(kind: FilmingAngerRules.Tier) -> bool:
 
 
 func request(
-	kind: FilmingAngerRules.Tier, caller: BaysideCastActor, at: Vector3, cause: String
+	kind: FilmingAngerRules.Tier,
+	caller: BaysideCastActor,
+	at: Vector3,
+	cause: String,
+	knowledge := BaysidePoliceCall.Knowledge.UNKNOWN
 ) -> bool:
 	if not can_request(kind):
 		return false
@@ -149,21 +187,33 @@ func request(
 		arrival.actor.halt()
 	cases[kind] = arrival
 	caller.look_at_point(at)
+	if kind == Tier.CALL_POLICE:
+		_take._police_call.start(caller, cause, knowledge)
 	return true
 
 
 func offer_complaint(id: String, tier: FilmingAngerRules.Tier) -> bool:
-	if mode != Mode.AUTHORED or not _complaint.is_empty():
+	if mode != Mode.AUTHORED or _complaint:
 		return false
 	if not _take.free_play and _take._story_ending():
 		return false
-	_complaint = id
-	_complaint_at = _now
-	_complaint_tier = tier
 	var person := _take._escalation.people[id]
-	_complaint_cause = person.last_cause
-	_complaint_subject = person.subject
+	_complaint = Complaint.new(
+		_take._shoppers.actor(id), id, tier, person.last_cause, person.subject, _now
+	)
 	return true
+
+
+func offer_hand_complaint(actor: BaysideCastActor, id: String, cause: String) -> void:
+	if mode > Mode.ESCORT:
+		return
+	var priority: int = HAND_PRIORITY[cause]
+	if _complaint and int(HAND_PRIORITY.get(_complaint.cause, 0)) >= priority:
+		return
+	var key := "%d/%s" % [actor.get_instance_id(), cause]
+	if _now - _recent_hand_lines.get(key, -INF) < 3.6:
+		return
+	_complaint = Complaint.new(actor, id, Tier.OBJECT, cause, "camera", _now)
 
 
 func advance(delta: float, now: float) -> bool:
@@ -177,6 +227,10 @@ func advance(delta: float, now: float) -> bool:
 		Mode.COMPLAINT, Mode.WARNING:
 			dialogue.advance(delta)
 			if dialogue.scene.is_empty():
+				_resume_story()
+		Mode.HARASSMENT:
+			dialogue.advance(delta)
+			if not harassment.advance(delta, now):
 				_resume_story()
 		Mode.INTERVIEW:
 			dialogue.advance(delta)
@@ -219,14 +273,16 @@ func _record_activity(delta: float) -> void:
 
 func debug_status() -> String:
 	var status := PackedStringArray([Mode.keys()[mode] + "  " + dialogue.scene])
+	if mode == Mode.HARASSMENT:
+		status.append(" / ".join(harassment.joined))
 	for arrival: Dispatch in cases.values():
 		var name := "Police" if arrival.kind == Tier.CALL_POLICE else "Security"
 		var phase: String = Response.keys()[arrival.state]
 		if arrival.state == Response.DISPATCHED:
 			phase += " %.1fs" % maxf(0.0, arrival.due - _now)
 		status.append("%s %s (%d reports)" % [name, phase, arrival.calls])
-	if not _complaint.is_empty():
-		status.append("Complaint from " + _complaint)
+	if _complaint and is_instance_valid(_complaint.actor):
+		status.append("Complaint from " + String(_complaint.actor.name))
 	return "  |  ".join(status)
 
 
@@ -329,8 +385,7 @@ func _monitor(arrival: Dispatch, delta: float) -> void:
 		and can_request(Tier.CALL_POLICE)
 	):
 		var actor := arrival.actor
-		if request(Tier.CALL_POLICE, actor, arrival.reported_at, "continued disturbance"):
-			_take._escalation.make_call(actor, true)
+		request(Tier.CALL_POLICE, actor, arrival.reported_at, "continued disturbance")
 	elif (
 		more >= _rules.disruption_after_guard_warning
 		and _now - arrival.warning_at >= _rules.guard_followup_delay
@@ -357,14 +412,42 @@ func _select_interruption() -> void:
 			return
 		_begin_response(arrival, removing)
 		return
-	if _complaint.is_empty():
-		return
-	var actor := _take._shoppers.actor(_complaint)
-	if _now - _complaint_at > 7.0 or actor.position.distance_to(_take._player.position) > 5.5:
-		_complaint = ""
-	elif _take._story_can_pause() and not actor.speaking() and not actor.using_device():
-		if not _take._dialogue.talking() or _now - _complaint_at >= _rules.story_yield_seconds:
-			_begin_complaint(actor)
+	if _complaint and HAND_PRIORITY.has(_complaint.cause):
+		if _complaint_ready():
+			_begin_complaint()
+			return
+		if _complaint:
+			return
+	if _take._can_pause_for_contact():
+		var reporter := harassment.next_reporter(_now)
+		if not reporter.is_empty():
+			_complaint = null
+			_pause_story()
+			mode = Mode.HARASSMENT
+			harassment.begin(reporter, _now)
+			return
+	if _complaint_ready():
+		_begin_complaint()
+
+
+func _complaint_ready() -> bool:
+	if not _complaint:
+		return false
+	var actor := _complaint.actor
+	var wait := _now - _complaint.queued_at
+	if not is_instance_valid(actor) or wait > 7.0 or actor.position.distance_to(_take._player.position) > 5.5:
+		_complaint = null
+		return false
+	if actor.using_device() or actor == _take._conflict._striker:
+		return false
+	if HAND_PRIORITY.has(_complaint.cause):
+		return _take._can_pause_for_contact() and (
+			(not actor.speaking() and not _take._dialogue.talking())
+			or (wait >= 0.55 and _take._dialogue.talking())
+		)
+	return _take._story_can_pause() and not actor.speaking() and (
+		not _take._dialogue.talking() or wait >= _rules.story_yield_seconds
+	)
 
 
 func _should_escort(arrival: Dispatch) -> bool:
@@ -387,39 +470,65 @@ func _police_pending() -> bool:
 	return police != null and police.state != Response.RESOLVED
 
 
-func _begin_complaint(actor: BaysideCastActor) -> void:
-	_pause_story()
-	_held.append(actor)
-	actor.stand()
-	var person := _take._escalation.people[_complaint]
-	_speakers["customer"] = actor
-	dialogue.name_speaker("customer", _take._story_names.get(_complaint, "Shopper"))
-	dialogue.voice_speaker("customer", _take._shoppers.people[_complaint].voice)
+func _begin_complaint(hold_story := true) -> void:
+	var complaint := _complaint
+	_complaint = null
+	var actor := complaint.actor
+	if hold_story:
+		_pause_story()
+		if not actor in _held:
+			_held.append(actor)
+		actor.stand()
+		mode = Mode.COMPLAINT
+	_bind_complainant(complaint)
 	_speakers["subject"] = _take._dex
 	dialogue.flags["dex_near"] = actor.position.distance_to(_take._dex.position) < 5.0
 	var scene := "question"
-	if _complaint_tier >= Tier.WARN:
+	if HAND_PRIORITY.has(complaint.cause):
+		scene = complaint.cause
+		_recent_hand_lines["%d/%s" % [actor.get_instance_id(), scene]] = _now
+	elif complaint.tier >= Tier.WARN:
 		scene = "warn"
-		_take._escalation.warning_to(_complaint)
-	elif _complaint_tier >= Tier.OBJECT:
+		_take._escalation.warning_to(complaint.id)
+	elif complaint.tier >= Tier.OBJECT:
 		scene = "object"
-	if _complaint_cause in REACTION_CAUSES:
-		if scene == "warn" and _complaint_cause != "filming":
+	if complaint.cause in REACTION_CAUSES:
+		if scene == "warn" and complaint.cause not in ["filming", "bump"]:
 			scene = "object"
-		scene += "_" + _complaint_cause
-	if _complaint_subject == "camera":
+		scene += "_" + complaint.cause
+	if complaint.subject == "camera":
 		_speakers["subject"] = _take._player.camera
-	person.expressed = _complaint_tier
-	person.expressed_cause = _complaint_cause
-	person.last_reaction = _now
-	_complaint = ""
-	mode = Mode.COMPLAINT
+	var person := _take._escalation.people.get(complaint.id) as FilmingAnger
+	if person:
+		if complaint.tier >= Tier.WARN and HAND_PRIORITY.has(complaint.cause):
+			_take._escalation.warning_to(complaint.id)
+		person.expressed = complaint.tier
+		person.expressed_cause = complaint.cause
+		person.last_reaction = _now
+	_complaint_cause = complaint.cause
 	dialogue.play(scene)
+
+
+func _bind_complainant(complaint: Complaint) -> void:
+	var actor := complaint.actor
+	if actor in _take._crew():
+		var voice := "dex" if actor == _take._dex else "ricky"
+		_speakers["customer"] = actor
+		dialogue.voice_speaker("customer", voice)
+		dialogue.name_speaker("customer", voice.capitalize())
+	elif _take._shoppers.people.has(complaint.id):
+		_bind_shopper("customer", complaint.id)
+	else:
+		var guard := guard_at(actor) != null
+		_speakers["customer"] = actor
+		dialogue.voice_speaker("customer", "guard" if guard else "shopper_male")
+		dialogue.name_speaker("customer", "Security" if guard else String(actor.name).capitalize())
 
 
 func _begin_response(arrival: Dispatch, removing: bool) -> void:
 	_active = arrival
-	_complaint = ""
+	if _complaint and not HAND_PRIORITY.has(_complaint.cause):
+		_complaint = null
 	_speakers["authority"] = arrival.actor
 	_speakers["dex"] = _take._dex
 	var crew := _take._crew()
@@ -464,6 +573,10 @@ func _pause_story() -> void:
 	if not _take.free_play:
 		_take._dialogue.suspend()
 		_held = _take._story_cast.duplicate()
+		if _take._cart_pranks:
+			for actor in _take._cart_pranks.held():
+				if not actor in _held:
+					_held.append(actor)
 		for actor in _held:
 			actor.stand()
 	_take.direction_changed.emit("", "", -1.0)
@@ -493,10 +606,21 @@ func _begin_escort() -> void:
 
 func _set_escort_routes() -> void:
 	var crew := _take._crew()
-	_plan(crew[0], BaysideShoppers.at(183.85, 116.60), 2.0)
+	var carts := _take.carts_in_play()
+	_plan_around_carts(crew[0], BaysideShoppers.at(183.85, 116.60), 2.0, carts)
 	if crew.size() > 1:
-		_plan(crew[1], BaysideShoppers.at(182.40, 116.91), 1.92)
-	_plan(_active.actor, BaysideShoppers.at(176.6, 117.0), 1.72)
+		_plan_around_carts(crew[1], BaysideShoppers.at(182.40, 116.91), 1.92, carts)
+	_plan_around_carts(_active.actor, BaysideShoppers.at(176.6, 117.0), 1.72, carts)
+
+
+func _plan_around_carts(
+	actor: BaysideCastActor, to: Vector3, pace: float, carts: Array[BaysideShoppingCart]
+) -> void:
+	var path := _find_route(actor, to, carts)
+	if path.is_empty():
+		_plan(actor, to, pace)
+	else:
+		actor.route(path, pace)
 
 
 func _escort(delta: float) -> void:
@@ -512,6 +636,9 @@ func _escort(delta: float) -> void:
 		_escort_elapsed = 0.0
 		_set_escort_routes()
 	dialogue.advance(delta)
+	if dialogue.scene.is_empty() and _complaint and HAND_PRIORITY.has(_complaint.cause):
+		if _complaint_ready():
+			_begin_complaint(false)
 	if dex.position.z > -119.65 and not dex.walking() and dialogue.scene.is_empty():
 		_take.direction_changed.emit("", "", -1.0)
 		_active.state = Response.RESOLVED
@@ -549,9 +676,11 @@ func _plan(actor: BaysideCastActor, to: Vector3, pace: float) -> void:
 		actor.route(path, pace)
 
 
-func _find_route(actor: BaysideCastActor, to: Vector3) -> PackedVector3Array:
+func _find_route(
+	actor: BaysideCastActor, to: Vector3, carts: Array[BaysideShoppingCart] = []
+) -> PackedVector3Array:
 	return _routes.route(
-		actor.get_world_3d().direct_space_state, _take._site.store.doors, actor.position, to
+		actor.get_world_3d().direct_space_state, _take._site.store.doors, actor.position, to, carts
 	)
 
 
@@ -588,6 +717,22 @@ func _cut(id: String) -> void:
 	var actor := _resolve_actor(id) as BaysideCastActor
 	if actor:
 		actor.cut_speech()
+
+
+func _foreground_ready(line: Dictionary) -> bool:
+	return _take._police_call.allows_line(_resolve_actor(line["speaker"]))
+
+
+func _cue(id: String) -> void:
+	if id == "heard_bump_report" and mode == Mode.HARASSMENT:
+		harassment.accept_report()
+
+
+func _bind_shopper(slot: String, id: String) -> void:
+	var person := _take._shoppers.people[id]
+	_speakers[slot] = person.actor
+	dialogue.name_speaker(slot, _take._story_names.get(id, id.capitalize()))
+	dialogue.voice_speaker(slot, person.voice)
 
 
 func _resolve_actor(id: String) -> Node3D:

@@ -5,6 +5,7 @@ const Role := FilmingAngerRules.Role
 const Tier := FilmingAngerRules.Tier
 const Temperament := FilmingAngerRules.Temperament
 const Weapon := FilmingAngerRules.Weapon
+const Hand := CameramanHands.Action
 const SAMPLE_INTERVAL := 0.20
 const SEEN := 1
 const HEARD := 2
@@ -88,12 +89,13 @@ func advance(delta: float) -> void:
 
 
 func on_contact(body: Object, pressure: float, impact_speed: float) -> void:
-	if not _take._roll or pressure < 0.75:
+	if not _take._roll or pressure < 0.75 or body == _take._player.hands.held():
 		return
 	var id := ""
 	var at: Vector3
 	var cause := "bump"
 	var amount := 0.0
+	var force := 0.0
 	var source := _take._player.get_rid()
 	var guard: BaysideIntervention.Dispatch
 	if body is BaysideCastActor:
@@ -103,7 +105,7 @@ func on_contact(body: Object, pressure: float, impact_speed: float) -> void:
 			guard = _authority.guard_at(body)
 			if not police and not guard:
 				return
-		var force := _take._conflict.accept_bump(body, pressure, impact_speed)
+		force = _take._conflict.accept_bump(body, pressure, impact_speed)
 		if force <= 0.0:
 			return
 		amount = rules.run_bump if force >= BaysidePlayerConflict.FAST_BUMP else rules.walk_bump
@@ -111,15 +113,10 @@ func on_contact(body: Object, pressure: float, impact_speed: float) -> void:
 		at = body.chest()
 		if police:
 			_take._conflict.react_to_officer(body, force)
-		elif not id.is_empty():
-			_take._conflict.react_to_shopper(body, people[id], force)
 	elif body is BaysideShoppingCart:
 		if pressure < 1.15:
 			return
-		for shopper_id: String in people:
-			if _take._shoppers.people[shopper_id].cart == body:
-				id = shopper_id
-				break
+		id = _cart_owner(body)
 		cause = "cart"
 		at = body.center()
 		source = body.get_rid()
@@ -127,6 +124,89 @@ func on_contact(body: Object, pressure: float, impact_speed: float) -> void:
 	else:
 		return
 	_record_impact(body, at, cause, amount, id, source, guard)
+	if cause == "bump" and not id.is_empty():
+		_take._conflict.react_to_shopper(body, people[id], force)
+		_authority.harassment.note_bump(id, _take._conflict.shoves_on(body), now)
+
+
+func on_hand_contact(body: PhysicsBody3D, action: CameramanHands.Action) -> void:
+	if not _take._roll or _take._conflict.stage >= BaysidePlayerConflict.Stage.ARREST:
+		return
+	if body is BaysideCastActor:
+		_hand_on_person(body, action)
+	elif body is BaysideShoppingCart:
+		var thrown := action == Hand.THROW
+		var cause := "hands_cart_shove" if thrown else "hands_cart_grab"
+		var strength := rules.cart_bump * (1.45 if thrown else 0.60)
+		var owner := _cart_owner(body)
+		var at := body.center()
+		if not owner.is_empty() and not _perception(_take._shoppers.actor(owner), at, 5.0, body.get_rid()):
+			owner = ""
+		_hand_on_object(body, at, cause, strength, owner)
+	elif body is RigidBody3D:
+		var thrown := action == Hand.THROW
+		var cause := "hands_item_throw" if thrown else "hands_item_grab"
+		var strength := rules.item_throw if thrown else rules.item_grab
+		var at := body.global_position if thrown else _take._player.camera.global_position.lerp(body.global_position, 0.44)
+		_hand_on_object(body, at, cause, strength)
+
+
+func _hand_on_person(actor: BaysideCastActor, action: CameramanHands.Action) -> void:
+	var cause: String = ["hands_grab", "hands_pull", "hands_shove"][action]
+	var strength: float = [rules.person_grab, rules.person_pull, rules.person_shove][action]
+	var id: String = _actor_ids.get(actor, "")
+	var guard := _authority.guard_at(actor)
+	_record_impact(actor, actor.chest(), cause, strength, id, actor.get_rid(), guard)
+	if action == Hand.THROW:
+		_take._audio.play_impact("thud", actor.chest())
+	if _authority.is_police(actor):
+		if action == Hand.GRAB:
+			_take._conflict.officer_grabbed(actor)
+		return
+	if actor == _take._police_call.caller:
+		_take._police_call.stop()
+	_authority.offer_hand_complaint(actor, id if not id.is_empty() else String(actor.name), cause)
+	if id.is_empty():
+		return
+	var effort := 3.0 if action == Hand.GRAB else 5.0
+	var force := _take._conflict.accept_bump(actor, effort, effort, true)
+	if force > 0.0:
+		_take._conflict.react_to_shopper(actor, people[id], force)
+		_authority.harassment.note_bump(id, _take._conflict.shoves_on(actor), now)
+
+
+func _hand_on_object(
+	body: PhysicsBody3D, at: Vector3, cause: String, strength: float, owner := ""
+) -> void:
+	var id := owner
+	if id.is_empty():
+		id = _object_observer(at, body.get_rid())
+	_record_impact(body, at, cause, strength, id, body.get_rid())
+	if not id.is_empty():
+		_authority.offer_hand_complaint(_take._shoppers.actor(id), id, cause)
+
+
+func _object_observer(at: Vector3, source: RID) -> String:
+	var selected := ""
+	var best := INF
+	for id: String in people:
+		var actor := _take._shoppers.actor(id)
+		if actor.position.distance_squared_to(_take._player.position) > 5.0 * 5.0:
+			continue
+		var distance := actor.head().distance_squared_to(at)
+		var bias := 0.73 if people[id].role != Role.CIVILIAN else 1.0
+		var score := distance * bias
+		if score < best and (_perception(actor, at, 0.0, source) & SEEN) != 0:
+			selected = id
+			best = score
+	return selected
+
+
+func _cart_owner(cart: BaysideShoppingCart) -> String:
+	for id: String in people:
+		if _take._shoppers.people[id].cart == cart:
+			return id
+	return ""
 
 
 func on_spill(at: Vector3, instigator: PhysicsBody3D, shelf: BaysideShelf) -> void:
@@ -155,7 +235,7 @@ func _record_impact(
 	guard: BaysideIntervention.Dispatch = null
 ) -> void:
 	var key := body.get_instance_id()
-	if cause != "bump":
+	if cause not in ["bump", "hands_grab", "hands_pull", "hands_shove", "hands_cart_shove", "hands_item_throw"]:
 		if now - _contact_at.get(key, -INF) < rules.impact_cooldown:
 			return
 		if (
@@ -400,6 +480,8 @@ func _reaction_tier(person: FilmingAnger, tier: FilmingAngerRules.Tier) -> Filmi
 				return maxi(tier, Tier.QUESTION) as FilmingAngerRules.Tier
 		"cart", "spill":
 			return maxi(tier, Tier.QUESTION) as FilmingAngerRules.Tier
+		"hands_grab", "hands_pull", "hands_shove", "hands_cart_grab", "hands_cart_shove", "hands_item_throw":
+			return maxi(tier, Tier.OBJECT) as FilmingAngerRules.Tier
 		"bump":
 			if person.provocation >= rules.run_bump:
 				return maxi(tier, Tier.QUESTION) as FilmingAngerRules.Tier
@@ -409,6 +491,8 @@ func _reaction_tier(person: FilmingAnger, tier: FilmingAngerRules.Tier) -> Filmi
 func _consider_call(
 	id: String, actor: BaysideCastActor, person: FilmingAnger, tier: FilmingAngerRules.Tier
 ) -> void:
+	if person.last_cause == "bump_report" or _authority.harassment.seeking_help(id):
+		return
 	var wanted := Tier.CALM
 	if tier >= Tier.CALL_POLICE and rules.allow_police:
 		wanted = Tier.CALL_POLICE
@@ -428,9 +512,12 @@ func _consider_call(
 	if _rng.randf() >= chance:
 		return
 	person.reported = wanted
-	var announced := _authority.request(wanted, actor, person.position, person.last_cause)
+	var announced := _authority.request(
+		wanted, actor, person.position, person.last_cause, _caller_knowledge(person)
+	)
 	if announced:
-		make_call(actor, person.role != Role.CIVILIAN)
+		if wanted == Tier.CALL_SECURITY:
+			make_call(actor, person.role != Role.CIVILIAN)
 		var closest_staff: BaysideCastActor
 		var closest := INF
 		for listener_id: String in people:
@@ -456,6 +543,16 @@ func _consider_call(
 					closest_staff = observer
 		if person.role == Role.CIVILIAN and closest_staff:
 			actor.attend_to(closest_staff, 0.55, 0.13)
+
+
+static func _caller_knowledge(person: FilmingAnger) -> BaysidePoliceCall.Knowledge:
+	if person.direct:
+		return BaysidePoliceCall.Knowledge.DIRECT
+	if person.witnessed:
+		return BaysidePoliceCall.Knowledge.SEEN
+	if person.heard:
+		return BaysidePoliceCall.Knowledge.HEARD
+	return BaysidePoliceCall.Knowledge.UNKNOWN
 
 
 func _watch(id: String, actor: BaysideCastActor, person: FilmingAnger, local: float) -> void:

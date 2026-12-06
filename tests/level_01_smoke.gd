@@ -17,6 +17,7 @@ var _capture_dir := ""
 
 func _ready() -> void:
 	await get_tree().process_frame
+	get_tree().node_added.connect(_select_authored_blocking)
 	if not OS.get_cmdline_user_args().is_empty():
 		_capture_dir = OS.get_cmdline_user_args()[0]
 	_press("Play")
@@ -460,3 +461,8 @@ func _press(button_name: String) -> void:
 	var button := _button(button_name)
 	assert(button != null and not button.disabled, button_name)
 	button.pressed.emit()
+
+
+func _select_authored_blocking(node: Node) -> void:
+	if node is BaysideTake:
+		node.randomized_cart_pranks = false

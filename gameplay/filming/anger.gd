@@ -80,6 +80,17 @@ func advance(rules: FilmingAngerRules, delta: float, now: float) -> void:
 		provocation = move_toward(provocation, 0.0, delta * rules.decay_per_second)
 
 
+func hear_shove_report(reporter: FilmingAnger, now: float) -> void:
+	anger = maxf(anger, reporter.anger)
+	last_event = now
+	last_cause = "bump_report"
+	subject = "camera"
+	position = reporter.position
+	heard = true
+	witnessed = false
+	direct = false
+
+
 func tier(rules: FilmingAngerRules, local_tension: float) -> FilmingAngerRules.Tier:
 	var points := (anger + minf(anger * 0.15, local_tension)) / patience
 	var thresholds := rules.thresholds(role)

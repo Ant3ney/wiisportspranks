@@ -1,16 +1,26 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://gameplay/cameraman.gd" id="1"]
 [ext_resource type="Shader" path="res://gameplay/zoom_defocus.gdshader" id="2"]
+[ext_resource type="Script" path="res://gameplay/cameraman_effects.gd" id="3"]
+[ext_resource type="Shader" path="res://gameplay/camera_damage.gdshader" id="4"]
+[ext_resource type="Texture2D" path="res://assets/camera-crack.png" id="5"]
+[ext_resource type="Script" path="res://gameplay/cameraman_audio.gd" id="6"]
+[ext_resource type="AudioStream" path="res://assets/audio/cameraman-jump.ogg" id="7"]
+[ext_resource type="AudioStream" path="res://assets/audio/cameraman-sprint-breath.ogg" id="8"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule"]
 resource_local_to_scene = true
 radius = 0.32
 height = 1.65
 
-[sub_resource type="ShaderMaterial" id="ZoomDefocus"]
+[sub_resource type="ShaderMaterial" id="SceneBlur"]
 resource_local_to_scene = true
 shader = ExtResource("2")
+
+[sub_resource type="ShaderMaterial" id="Damage"]
+resource_local_to_scene = true
+shader = ExtResource("4")
 
 [node name="Cameraman" type="CharacterBody3D"]
 collision_layer = 2
@@ -23,21 +33,44 @@ script = ExtResource("1")
 position = Vector3(0, 0.825, 0)
 shape = SubResource("Capsule")
 
-[node name="Camera" type="Camera3D" parent="."]
+[node name="CameraRig" type="Node3D" parent="."]
+
+[node name="Camera" type="Camera3D" parent="CameraRig"]
 position = Vector3(0, 1.57, 0)
 current = true
 fov = 70.0
 near = 0.06
 far = 100.0
 
-[node name="RecordingListener" type="AudioListener3D" parent="Camera"]
+[node name="RecordingListener" type="AudioListener3D" parent="CameraRig/Camera"]
 
-[node name="ZoomEffect" type="CanvasLayer" parent="."]
+[node name="MovementAudio" type="Node3D" parent="."]
+script = ExtResource("6")
+
+[node name="LeftStep" type="AudioStreamPlayer3D" parent="MovementAudio"]
+top_level = true
+unit_size = 1.8
+max_distance = 4.0
+
+[node name="RightStep" type="AudioStreamPlayer3D" parent="MovementAudio"]
+top_level = true
+unit_size = 1.8
+max_distance = 4.0
+
+[node name="Takeoff" type="AudioStreamPlayer" parent="MovementAudio"]
+stream = ExtResource("7")
+volume_db = -11.0
+
+[node name="Breath" type="AudioStreamPlayer" parent="MovementAudio"]
+stream = ExtResource("8")
+
+[node name="CameraEffects" type="CanvasLayer" parent="."]
 layer = 0
+script = ExtResource("3")
 
-[node name="Defocus" type="ColorRect" parent="ZoomEffect"]
+[node name="SceneBlur" type="ColorRect" parent="CameraEffects"]
 visible = false
-material = SubResource("ZoomDefocus")
+material = SubResource("SceneBlur")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -45,7 +78,29 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="EndingShade" type="ColorRect" parent="ZoomEffect"]
+[node name="Damage" type="ColorRect" parent="CameraEffects"]
+visible = false
+material = SubResource("Damage")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CrackedGlass" type="TextureRect" parent="CameraEffects"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="EndingShade" type="ColorRect" parent="CameraEffects"]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -54,3 +109,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.02, 0.025, 0.04, 0)
+
+[node name="ZoomMotor" type="AudioStreamPlayer" parent="CameraEffects"]
+volume_db = -15.0

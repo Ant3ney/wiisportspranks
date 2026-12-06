@@ -124,10 +124,7 @@ func _process(delta: float) -> void:
 	if is_instance_valid(_device):
 		_device_left -= delta
 		if _device_left <= 0.0:
-			_device.queue_free()
-			_device = null
-			if _prop:
-				_prop.show()
+			put_away_device()
 	if _voice_fading:
 		_voice.volume_db = move_toward(_voice.volume_db, -52.0, delta * 720.0)
 		if _voice.volume_db <= -52.0:
@@ -323,6 +320,8 @@ func set_prop(kind: String, tint: Color) -> void:
 
 
 func use_device(radio: bool, seconds: float) -> void:
+	if is_inf(_device_left):
+		return
 	if is_instance_valid(_device):
 		_device.queue_free()
 	var kind := "radio" if radio else "phone"
@@ -335,6 +334,17 @@ func use_device(radio: bool, seconds: float) -> void:
 
 func using_device() -> bool:
 	return _device_left > 0.0
+
+
+func put_away_device() -> void:
+	if is_instance_valid(_device):
+		_device.queue_free()
+	_device = null
+	_device_left = 0.0
+	if _gesture in ["radio", "call"]:
+		_gesture_length = _gesture_timer
+	if _prop:
+		_prop.show()
 
 
 func _make_prop(kind: String, tint: Color) -> MeshInstance3D:
@@ -409,6 +419,9 @@ func halt() -> void:
 
 func advance_walk(delta: float, cart: BaysideShoppingCart = null) -> void:
 	_walking_cart = cart
+	if cart and cart.under_hand():
+		stand()
+		return
 	if not walking():
 		return
 	var mark := _path[_mark]

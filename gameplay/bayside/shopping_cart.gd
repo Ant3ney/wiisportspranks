@@ -6,6 +6,7 @@ const ROLL := preload("res://assets/audio/bayside/cart_roll.ogg")
 const PAVER_ROLL := preload("res://assets/audio/bayside/cart_roll_plaza.ogg")
 const CLANK := preload("res://assets/audio/bayside/cart_bump.ogg")
 const WHEEL_RADIUS := 0.061
+const BODY_SIZE := Vector3(0.55, 0.77, 1.035)
 const DRAG := 2.65
 const SPIN_DRAG := 5.0
 
@@ -21,6 +22,7 @@ var _paver_roll: AudioStreamOggVorbis
 var _clank: AudioStreamPlayer3D
 var _collision_cooldown := 0.0
 var _driver: PhysicsBody3D
+var _holder: PhysicsBody3D
 var _impact_source: PhysicsBody3D
 
 
@@ -42,7 +44,7 @@ func _ready() -> void:
 	for index in 4:
 		_wheels.append(model.find_child("Wheel%d" % index) as Node3D)
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(0.55, 0.77, 1.035)
+	shape.size = BODY_SIZE
 	var collider := CollisionShape3D.new()
 	collider.shape = shape
 	collider.position.y = 0.48
@@ -81,6 +83,7 @@ func roll_toward(at: Vector3, actor: PhysicsBody3D, delta: float) -> Vector3:
 
 
 func shove(instigator: PhysicsBody3D = null) -> void:
+	_holder = null
 	_impact_source = instigator
 	_coast = -global_basis.z * 2.77
 	_spin = 0.0
@@ -93,6 +96,33 @@ func rolling() -> bool:
 	return _coast.length_squared() > 0.001 or absf(_spin) > 0.02
 
 
+func held_by(actor: PhysicsBody3D) -> bool:
+	return _holder == actor
+
+
+func under_hand() -> bool:
+	return is_instance_valid(_holder)
+
+
+func begin_hold(actor: PhysicsBody3D) -> bool:
+	if under_hand():
+		return false
+	set_driver(null)
+	_holder = actor
+	_coast = Vector3.ZERO
+	_spin = 0.0
+	return true
+
+
+func release_hold(actor: PhysicsBody3D) -> void:
+	if held_by(actor):
+		_holder = null
+
+
+func pull_by_hand(speed: Vector3, delta: float, actor: PhysicsBody3D) -> void:
+	_move(speed * delta, delta, actor)
+
+
 func receive_impact(push: Vector3, contact: Vector3, instigator: PhysicsBody3D = null) -> void:
 	var speed := push.length()
 	if speed < 0.43:
@@ -101,7 +131,7 @@ func receive_impact(push: Vector3, contact: Vector3, instigator: PhysicsBody3D =
 		_clank.pitch_scale = clampf(0.92 + speed * 0.045, 0.95, 1.12)
 		_clank.play()
 		_collision_cooldown = 0.29
-	if is_instance_valid(_driver):
+	if is_instance_valid(_driver) or under_hand():
 		return
 	var direction := push / speed
 	var wanted := minf(speed * 0.56, 2.45)
@@ -114,7 +144,7 @@ func receive_impact(push: Vector3, contact: Vector3, instigator: PhysicsBody3D =
 
 
 func _physics_process(delta: float) -> void:
-	if _last_move == Engine.get_physics_frames():
+	if under_hand() or _last_move == Engine.get_physics_frames():
 		return
 	if not (rolling() or _roll.playing or _collision_cooldown > 0.0):
 		return
@@ -129,7 +159,7 @@ func _physics_process(delta: float) -> void:
 
 
 func set_driver(actor: PhysicsBody3D) -> void:
-	if _driver == actor:
+	if _driver == actor or (actor and under_hand()):
 		return
 	if is_instance_valid(_driver):
 		remove_collision_exception_with(_driver)
@@ -166,6 +196,8 @@ func steer_around(owner: Vector3, motion: Vector3, delta: float) -> void:
 func move_with(
 	actor: PhysicsBody3D, travel: Vector3, delta: float, drive := Vector3.ZERO
 ) -> Vector3:
+	if under_hand():
+		return Vector3.ZERO
 	var start := global_position
 	var actor_hit := actor.move_and_collide(travel, true)
 	if actor_hit:

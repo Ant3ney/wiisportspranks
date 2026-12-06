@@ -13,10 +13,6 @@ const TILE_STEPS: Array[AudioStream] = [
 	preload("res://assets/audio/bayside/step_tile.ogg"),
 	preload("res://assets/audio/bayside/step_tile_alt.ogg")
 ]
-const PLAZA_STEPS: Array[AudioStream] = [
-	preload("res://assets/audio/bayside/step_plaza.ogg"),
-	preload("res://assets/audio/bayside/step_plaza_alt.ogg")
-]
 const ROAD_STEP := preload("res://assets/audio/bayside/step_asphalt.ogg")
 const BIRDS: Array[AudioStream] = [
 	preload("res://assets/audio/bayside/plaza_birds.ogg"),
@@ -73,12 +69,8 @@ var _edit_duck := 0.0
 var _announcement_at := 30.0
 var _announcement := 0
 var _step_index := 0
-var _foot := 0
 var _last_player := Vector3.ZERO
-var _player_travel := 0.0
-var _air_time := 0.0
 var _listening := false
-var _player_on_floor := false
 var _cashier: BaysideCastActor
 var _outdoors: AudioStreamPlayer
 var _indoors: AudioStreamPlayer
@@ -88,7 +80,6 @@ var _impact: AudioStreamPlayer3D
 var _pa: AudioStreamPlayer3D
 var _scanner: AudioStreamPlayer3D
 var _steps: Array[AudioStreamPlayer3D] = []
-var _player_steps: Array[AudioStreamPlayer3D] = []
 var _cues: Array[AmbienceCue] = []
 var _pickups: Array[PrankPickup] = []
 var _rng := RandomNumberGenerator.new()
@@ -109,8 +100,6 @@ func _ready() -> void:
 	_scanner = _local_sound("CheckoutScanner", 21.0, -80.0, 4.4)
 	_scanner.position = BaysideSupermarket.checkout_at(0) + Vector3.UP * 0.95
 	_scanner.stream = SCAN
-	for index in 2:
-		_player_steps.append(_local_sound("CameramanStep%d" % index, 4.0, -9.5, 1.8))
 	for index in 12:
 		_steps.append(_local_sound("ShopperStep%d" % index, STEP_RANGE, -16.0, 3.8))
 
@@ -170,6 +159,7 @@ func connect_shoppers(shoppers: BaysideShoppers) -> void:
 
 func advance(delta: float, player: Cameraman, dialogue_active: bool) -> void:
 	var at := player.global_position
+	_last_player = at
 	_advance_pickups(player.listener.global_position, dialogue_active)
 	var room := BaysideSupermarket.interior_amount(at)
 	if not _listening:
@@ -189,7 +179,6 @@ func advance(delta: float, player: Cameraman, dialogue_active: bool) -> void:
 	_indoors.volume_db = _level(ROOM_LEVEL - _speech * 2.0 - _edit_duck * 6.0, _inside)
 	_music.volume_db = _level(MUSIC_LEVEL - _speech * 5.5 - _edit_duck * 9.0, _inside)
 
-	_advance_player_steps(delta, player)
 	_advance_cues(delta)
 	_scanner.volume_db = _level(-12.5 - _speech * 2.0, _inside)
 	if _inside > 0.78:
@@ -252,51 +241,19 @@ func step(at: Vector3) -> void:
 	var audio := _steps[_step_index % _steps.size()]
 	_step_index += 1
 	var separation := absf(_inside - BaysideSupermarket.interior_amount(at))
-	_play_step(audio, at, -15.0 - separation * 12.0)
-
-
-func _advance_player_steps(delta: float, player: Cameraman) -> void:
-	var at := player.global_position
-	var offset := at - _last_player
-	var distance := Vector2(offset.x, offset.z).length()
-	_last_player = at
-	var grounded := player.is_on_floor()
-	if not grounded:
-		_air_time += delta
-	elif not _player_on_floor:
-		if _air_time > 0.18 and distance < 0.50:
-			_play_player_step(player, -7.5, 0.89)
-		_air_time = 0.0
-		_player_travel = 0.0
-	elif distance < 0.5:
-		var speed := distance / maxf(delta, 0.001)
-		var stride := clampf(0.54 + speed * 0.058, 0.62, 1.18)
-		_player_travel += distance
-		if _player_travel >= stride:
-			_player_travel -= stride
-			var level := lerpf(-13.0, -8.0, clampf(speed / Cameraman.SPRINT_SPEED, 0.0, 1.0))
-			_play_player_step(player, level)
-	_player_on_floor = grounded
-
-
-func _play_player_step(player: Cameraman, level: float, pitch := 1.0) -> void:
-	var side := -1.0 if _foot == 0 else 1.0
-	var at := player.global_position + player.global_basis.x * (side * 0.14)
-	_play_step(_player_steps[_foot], at, level, pitch)
-	_foot = 1 - _foot
-
-
-func _play_step(audio: AudioStreamPlayer3D, at: Vector3, level: float, pitch := 1.0) -> void:
 	audio.global_position = at + Vector3.UP * 0.09
-	if BaysideSupermarket.on_store_tile(at):
-		audio.stream = _pick(TILE_STEPS)
-	elif at.z < -113.50 and at.z > -120.0:
-		audio.stream = _pick(PLAZA_STEPS)
-	else:
-		audio.stream = ROAD_STEP
-	audio.volume_db = level + _rng.randf_range(-1.8, 1.0)
-	audio.pitch_scale = pitch * _rng.randf_range(0.91, 1.10)
+	audio.stream = footstep_at(at)
+	audio.volume_db = -15.0 - separation * 12.0 + _rng.randf_range(-1.8, 1.0)
+	audio.pitch_scale = _rng.randf_range(0.91, 1.10)
 	audio.play()
+
+
+func footstep_at(at: Vector3) -> AudioStream:
+	if BaysideSupermarket.on_store_tile(at):
+		return _pick(TILE_STEPS)
+	if at.z < -113.50 and at.z > -120.0:
+		return _pick(CameramanAudio.PAVING_STEPS)
+	return ROAD_STEP
 
 
 func _scan_item() -> void:

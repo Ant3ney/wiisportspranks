@@ -65,6 +65,14 @@ jump={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":32)]
 }
+grab={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"button_index":1)]
+}
+throw_held={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"button_index":2)]
+}
 crouch={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":67)]

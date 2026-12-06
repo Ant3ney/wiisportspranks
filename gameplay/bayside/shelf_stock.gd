@@ -5,6 +5,7 @@ signal stock_spilled(at: Vector3, instigator: PhysicsBody3D)
 
 const STOCK_LAYER := 16
 const MIN_IMPACT := 2.05
+const HAND_DEPTH := 0.68
 const LIBRARY := preload("res://assets/bayside/shelf_stock.glb")
 
 
@@ -73,6 +74,29 @@ func receive_impact(push: Vector3, contact: Vector3, instigator: PhysicsBody3D =
 	stock_spilled.emit(contact, instigator)
 
 
+func take_item(entry: Vector3, reach: Vector3) -> RigidBody3D:
+	var direction := (reach - entry).normalized()
+	var start := to_local(entry - direction * 0.05)
+	var end := to_local(entry + (reach - entry).limit_length(HAND_DEPTH))
+	var selected: Item
+	var nearest := INF
+	for item in _stock:
+		var bounds := item.mesh.get_aabb().grow(0.035)
+		var hit: Variant = bounds.intersects_segment(start - item.at, end - item.at)
+		if hit is Vector3:
+			var distance := start.distance_squared_to(item.at + hit)
+			if distance < nearest:
+				nearest = distance
+				selected = item
+	if not selected:
+		return null
+	if not _opened:
+		_reveal_stock()
+	_stock.erase(selected)
+	_rebuild_display()
+	return _spawn_item(selected)
+
+
 func _reveal_stock() -> void:
 	# The original batched stock gives way to the same pieces at their original positions.
 	_intact.instances.set_instance_transform(
@@ -108,6 +132,13 @@ func _rebuild_display() -> void:
 
 
 func _drop(item: Item, launch: Vector3) -> void:
+	var loose := _spawn_item(item)
+	launch.y = 1.7 if _produce else 0.52
+	loose.linear_velocity = launch
+	loose.angular_velocity = Vector3.UP.cross(launch) * 1.2
+
+
+func _spawn_item(item: Item) -> RigidBody3D:
 	var loose := RigidBody3D.new()
 	loose.name = "LooseGrocery"
 	loose.position = item.at
@@ -134,9 +165,7 @@ func _drop(item: Item, launch: Vector3) -> void:
 		_add_box(loose, bounds.get_center(), bounds.size)
 	add_child(loose, true)
 	loose.add_collision_exception_with(self)
-	launch.y = 1.7 if _produce else 0.52
-	loose.linear_velocity = launch
-	loose.angular_velocity = Vector3.UP.cross(launch) * 1.2
+	return loose
 
 
 static func _add_box(body: PhysicsBody3D, at: Vector3, size: Vector3) -> void:

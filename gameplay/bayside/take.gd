@@ -7,6 +7,8 @@ const LEAVE_TIME := 7.0
 const Highlight := FilmingHighlights.Kind
 
 @export var escalation_rules := FilmingAngerRules.new()
+@export var randomized_cart_pranks := false
+@export var cart_encounter_seed := 0
 
 var _player: Cameraman
 var _dex: BaysideCastActor
@@ -16,6 +18,7 @@ var _highlights := FilmingHighlights.new()
 var _dialogue: FilmingConversation
 var _cart: BaysideShoppingCart
 var _shove := BaysideCartShove.new()
+var _cart_pranks: BaysideCartEncounters
 var _viewport: Viewport
 var _previous_msaa := Viewport.MSAA_DISABLED
 var _roll := false
@@ -24,6 +27,8 @@ var _called := false
 var _capturing := false
 
 var _intervention: BaysideIntervention
+var _police_call: BaysidePoliceCall
+var _phone_captions: Array[String] = []
 var _escalation: BaysideEscalation
 var _conflict: BaysidePlayerConflict
 var _conflict_detail := ""
@@ -37,6 +42,8 @@ var _escalation_debug: BaysideEscalationDebug
 
 
 func _prepare_take(data_name: String, names: Dictionary, audio_folder: String) -> void:
+	if randomized_cart_pranks:
+		_cart_pranks = BaysideCartEncounters.new(self, _crew().size() > 1, cart_encounter_seed)
 	_story_names = names
 	for id: String in names:
 		var performer := _actor(id)
@@ -61,9 +68,13 @@ func _prepare_take(data_name: String, names: Dictionary, audio_folder: String) -
 		_audio.connect_door(door)
 	_audio.connect_shoppers(_shoppers)
 	_dex.footstep.connect(_audio.step)
+	_police_call = BaysidePoliceCall.new(self)
+	_dialogue.line_ready = _story_line_ready
 	_intervention = BaysideIntervention.new(self, escalation_rules)
 	_conflict = BaysidePlayerConflict.new(self, escalation_rules)
 	_escalation = BaysideEscalation.new(self, escalation_rules, _intervention)
+	if _cart_pranks:
+		_cart_pranks.bind()
 	_shoppers.disturbance.connect(_escalation.authored_noise)
 	for shelf in _site.store.shelves:
 		shelf.stock_spilled.connect(_escalation.on_spill.bind(shelf))
@@ -82,8 +93,10 @@ func prepare_player(player: Cameraman) -> void:
 	_player = player
 	_player.camera.fov = 55.0
 	_player.camera.far = 4200.0
+	_player.movement_audio.footstep_at = _audio.footstep_at
 	_framing = FilmingFrame.new(_player.camera, _player.get_rid())
 	_player.contact_driven.connect(_escalation.on_contact)
+	_player.hand_contact.connect(_escalation.on_hand_contact)
 	_viewport = player.get_viewport()
 	_previous_msaa = _viewport.msaa_3d
 	if _previous_msaa == Viewport.MSAA_DISABLED:
@@ -98,7 +111,9 @@ func _exit_tree() -> void:
 func start_recording() -> void:
 	_player.camera.make_current()
 	if not _roll and not free_play:
-		direction_changed.emit("Film the action.", "WASD to move. Scroll to zoom.", -1.0)
+		direction_changed.emit(
+			"Film the action.", "WASD to move. Scroll to zoom. Hold LMB to grab, RMB to throw.", -1.0
+		)
 	_roll = true
 
 
@@ -118,6 +133,7 @@ func _physics_process(delta: float) -> void:
 	_capturing = false
 	if _advance_store(delta) and not free_play:
 		_advance_story(delta)
+	_show_phone_captions()
 	framing_changed.emit(_capturing)
 
 
@@ -130,18 +146,19 @@ func _advance_store(delta: float) -> bool:
 	var door_travelers: Array[Vector3] = [_player.global_position, _dex.global_position]
 	for person: BaysideShoppers.Shopper in _shoppers.people.values():
 		door_travelers.append(person.actor.global_position)
-		if person.cart:
-			door_travelers.append(person.cart.global_position)
-	for cart in _site.parcel.carts:
+	for cart in carts_in_play():
 		door_travelers.append(cart.global_position)
 	door_travelers.append_array(_intervention.travelers())
 	_site.store.update_doors(delta, door_travelers)
 	var dialogue_active := not (
 		_dialogue.scene.is_empty() and _intervention.dialogue.scene.is_empty()
 	)
-	_audio.advance(delta, _player, dialogue_active)
+	_audio.advance(delta, _player, dialogue_active or _police_call.audible())
 	_traffic.drive(delta, _player.global_position, _audio.exterior_amount())
-	_shoppers.advance(delta, _intervention.held())
+	var held := _intervention.held()
+	if _cart_pranks and not free_play:
+		held = held + _cart_pranks.held()
+	_shoppers.advance(delta, held)
 	_conflict.advance(delta)
 	if (
 		not _roll
@@ -150,7 +167,31 @@ func _advance_store(delta: float) -> bool:
 	):
 		return false
 	_escalation.advance(delta)
+	_police_call.advance(delta)
 	return not _intervention.advance(delta, _escalation.now)
+
+
+func _show_phone_captions() -> void:
+	if _dialogue.talking() or _intervention.dialogue.talking():
+		_phone_captions.clear()
+		return
+	var lines := _police_call.captions()
+	if lines != _phone_captions:
+		_phone_captions.assign(lines)
+		captions_changed.emit(lines)
+
+
+func _story_line_ready(line: Dictionary) -> bool:
+	return _police_call.allows_line(_actor(line["speaker"]))
+
+
+func carts_in_play() -> Array[BaysideShoppingCart]:
+	var carts: Array[BaysideShoppingCart] = []
+	for person: BaysideShoppers.Shopper in _shoppers.people.values():
+		if person.cart:
+			carts.append(person.cart)
+	carts.append_array(_site.parcel.carts)
+	return carts
 
 
 func _intro_ready(delta: float, age: float, call_scene: String) -> bool:
@@ -240,7 +281,11 @@ func _crew() -> Array[BaysideCastActor]:
 
 
 func _story_can_pause() -> bool:
-	return not _shove.active() and (free_play or not _story_ending())
+	return _can_pause_for_contact() and (free_play or not _story_ending())
+
+
+func _can_pause_for_contact() -> bool:
+	return not _shove.active() and (not _cart_pranks or _cart_pranks.can_pause())
 
 
 func _story_ending() -> bool:
@@ -248,7 +293,7 @@ func _story_ending() -> bool:
 
 
 func _story_security_present() -> bool:
-	return false
+	return _cart_pranks != null and _cart_pranks.security_here()
 
 
 func _story_phase() -> String:
@@ -261,6 +306,8 @@ func _cancel_story() -> void:
 	for actor in _story_cast:
 		actor.halt()
 		actor.release()
+	if _cart_pranks:
+		_cart_pranks.cancel()
 
 
 func _escorted_outro_guest() -> BaysideCastActor:
@@ -302,6 +349,8 @@ func _cue(_id: String) -> void:
 
 
 func _actor(id: String) -> BaysideCastActor:
+	if _cart_pranks and id in ["owner", "witness"]:
+		return _cart_pranks.performer(id)
 	return _dex if id == "dex" else _shoppers.actor(id)
 
 
@@ -331,6 +380,7 @@ func _inside_site(delta: float) -> bool:
 		if _player.position.y <= -2.0:
 			_player.global_position = player_spawn.global_position
 			_player.velocity = Vector3.ZERO
+			_player.movement_audio.reset_travel()
 		return true
 	if (
 		SITE_LIMIT.has_point(Vector2(_player.position.x, -_player.position.z))

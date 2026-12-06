@@ -14,7 +14,8 @@ enum Phase {
 	MANAGER,
 	EXIT,
 	OUTRO,
-	FINISHED
+	FINISHED,
+	CARTS
 }
 enum ReturnCart { NONE, APPROACH, GRIP, PULL }
 
@@ -87,6 +88,11 @@ func prepare_player(player: Cameraman) -> void:
 func _advance_story(delta: float) -> void:
 	_age += delta
 	_update_arrivals()
+	if phase == Phase.CARTS:
+		_cart_pranks.advance(delta)
+		if _cart_pranks.stage == BaysideCartEncounters.Stage.DONE:
+			_switch(Phase.OUTRO)
+		return
 	_restore_cart(delta)
 	if _shove.advance(delta):
 		_on_cart_contact()
@@ -99,7 +105,7 @@ func _advance_story(delta: float) -> void:
 				_dialogue.play("intro")
 		Phase.INTRO:
 			if _dialogue.scene.is_empty():
-				_begin_walk(Phase.ENTRY, $Routes/ToCereal, 2.04, 0)
+				_begin_walk(Phase.ENTRY, $Routes/ToCereal, 2.04, -1 if _cart_pranks else 0)
 		Phase.ENTRY, Phase.TO_PANTRY, Phase.TO_PRODUCE, Phase.EXIT:
 			_follow_dex(delta)
 		Phase.CEREAL, Phase.FRIENDSHIP, Phase.PRODUCE:
@@ -137,7 +143,11 @@ func _follow_dex(delta: float) -> void:
 		return
 	match phase:
 		Phase.ENTRY:
-			_stage_prank(0, Phase.CEREAL)
+			if _cart_pranks:
+				_switch(Phase.CARTS)
+				_cart_pranks.start(_marks($Routes/ToPlaza).slice(1))
+			else:
+				_stage_prank(0, Phase.CEREAL)
 		Phase.TO_PANTRY:
 			_stage_prank(1, Phase.FRIENDSHIP)
 		Phase.TO_PRODUCE:
@@ -207,6 +217,9 @@ func _outro() -> void:
 
 
 func _cue(id: String) -> void:
+	if phase == Phase.CARTS and id != "guard_back_inside":
+		_cart_pranks.on_cue(id)
+		return
 	match id:
 		"introduce_ricky":
 			_audio.connect_prankster(_ricky)
@@ -455,19 +468,25 @@ func _crew() -> Array[BaysideCastActor]:
 	return [_dex, _ricky]
 
 
-func _story_can_pause() -> bool:
-	return _return == ReturnCart.NONE and super._story_can_pause()
+func _can_pause_for_contact() -> bool:
+	return _return == ReturnCart.NONE and super._can_pause_for_contact()
 
 
 func _story_ending() -> bool:
-	return phase >= Phase.OUTRO
+	return phase in [Phase.OUTRO, Phase.FINISHED]
 
 
 func _story_security_present() -> bool:
-	return phase >= Phase.SECURITY or _dialogue.flags.has("guard_arrived")
+	return (
+		phase in [Phase.SECURITY, Phase.MANAGER, Phase.EXIT, Phase.OUTRO, Phase.FINISHED]
+		or _dialogue.flags.has("guard_arrived")
+		or super._story_security_present()
+	)
 
 
 func _story_phase() -> String:
+	if phase == Phase.CARTS:
+		return _cart_pranks.debug_status()
 	return Phase.keys()[phase]
 
 

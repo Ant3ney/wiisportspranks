@@ -56,6 +56,7 @@ class Shopper:
 	var driving := false
 	var recover_at := PackedVector3Array()
 	var collecting := false
+	var collect_time := 0.0
 
 	func _init(performer: BaysideCastActor) -> void:
 		actor = performer
@@ -133,7 +134,9 @@ func _populate() -> void:
 
 func advance(delta: float, held: Array[BaysideCastActor] = []) -> void:
 	for person: Shopper in people.values():
-		if person.actor in held or person.actor.using_device():
+		if person.actor in held:
+			continue
+		if person.actor.using_device():
 			person.actor.stand()
 			continue
 		var cart := (
@@ -143,7 +146,7 @@ func advance(delta: float, held: Array[BaysideCastActor] = []) -> void:
 			person.cart.set_driver(person.actor if cart else null)
 		person.actor.advance_walk(delta, cart)
 		if person.collecting:
-			_collect(person)
+			_collect(person, delta)
 		if person.automatic and person.awareness.advance(delta):
 			if person.awareness.state == ATTENTION.OBSERVING:
 				person.actor.look_at_point(person.noticed_at)
@@ -225,6 +228,7 @@ func retrieve(id: String, exit_route: PackedVector3Array) -> void:
 	story_state(id, ATTENTION.RETRIEVING)
 	person.recover_at = exit_route
 	person.collecting = true
+	person.collect_time = 0.0
 
 
 func resume(id: String) -> void:
@@ -252,12 +256,19 @@ func attach_cart(person: Shopper, at_point: Vector3, heading: float) -> void:
 
 
 func _place(
-	id: String, at_point: Vector3, outfit: String, routine: String, yaw: float, scene := NPC
+	id: String,
+	at_point: Vector3,
+	outfit: String,
+	routine: String,
+	yaw: float,
+	scene := NPC,
+	parts: Dictionary = {}
 ) -> Shopper:
 	var look: NpcLook
 	if scene == NPC:
 		var kit := NpcKit.starter()
 		var choices := {&"outfit": StringName(outfit)}
+		choices.merge(parts)
 		if id in ["clerk", "manager", "guard", "Cashier", "PantryStocker"]:
 			choices[&"top"] = &"polo"
 			choices[&"bottom"] = &"chinos"
@@ -343,10 +354,13 @@ func _resume(person: Shopper) -> void:
 		person.timer = _rng.randf_range(0.8, 2.9)
 
 
-func _collect(person: Shopper) -> void:
-	if person.cart.rolling() or person.actor.walking():
+func _collect(person: Shopper, delta: float) -> void:
+	person.collect_time += delta
+	if person.collect_time < 14.0 and (person.cart.rolling() or person.actor.walking()):
 		return
-	if person.driving:
+	if person.driving or person.collect_time >= 14.0:
+		if person.collect_time >= 14.0:
+			person.actor.halt()
 		person.collecting = false
 		person.driving = false
 		person.actor.release()

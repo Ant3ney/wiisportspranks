@@ -38,7 +38,7 @@ Edit [campaign.tres](data/campaign.tres) to assign a scene to a scenario. Use a 
 
 Turn off **Show Development Controls** on the root of [game.tscn](game.tscn) when the scenarios handle their own outcomes.
 
-See the [Level 1 gameplay notes](ai_context/first-day-on-the-job.md) and [Level 2 gameplay notes](ai_context/im-on-your-side-bro.md) for dialogue, audio, and encounter setup. The [Bayside site plan](ai_context/level-01-site-plan.md#the-supermarket-in-godot) links to the geometry and Blender sources.
+See the [Level 1 gameplay notes](ai_context/first-day-on-the-job.md), [Level 2 gameplay notes](ai_context/im-on-your-side-bro.md), and [randomized cart encounters](ai_context/bayside-cart-pranks.md) for dialogue, audio, and encounter setup. The [Bayside site plan](ai_context/level-01-site-plan.md#the-supermarket-in-godot) links to the geometry and Blender sources.
 
 ## NPC Creator
 
@@ -54,14 +54,22 @@ XDG_DATA_HOME="$pranks_test_data" godot --headless res://tests/campaign_smoke.ts
 XDG_DATA_HOME="$pranks_test_data" godot --headless res://tests/campaign_smoke.tscn -- relaunch
 ```
 
-The [Level 1 smoke test](tests/level_01_smoke.tscn) walks the entire take and checks missed and obstructed footage, cart physics, dialogue overlap, pause, restart, and the Level 2 unlock. Give it a fresh profile.
+The [randomized cart smoke test](tests/cart_pranks_smoke.tscn) takes a level number and seed. Run both levels with seeds `1`, `2`, and `5` to exercise two, three, and four carts. The `library` option validates the encounter catalog and bundled recordings.
+
+```sh
+cart_test_data="$(mktemp -d)"
+XDG_DATA_HOME="$cart_test_data" godot --headless --fixed-fps 60 res://tests/cart_pranks_smoke.tscn -- 1 5
+XDG_DATA_HOME="$cart_test_data" godot --headless --fixed-fps 60 res://tests/cart_pranks_smoke.tscn -- 2 1 library
+```
+
+The [Level 1 smoke test](tests/level_01_smoke.tscn) exercises the original blocking with missed and obstructed footage, cart physics, dialogue overlap, pause, restart, and the Level 2 unlock. Give it a fresh profile.
 
 ```sh
 pranks_level_data="$(mktemp -d)"
 XDG_DATA_HOME="$pranks_level_data" godot --headless --fixed-fps 60 res://tests/level_01_smoke.tscn
 ```
 
-The [Level 2 smoke test](tests/level_02_smoke.tscn) verifies the full supermarket return, including witness memory, Ricky-only footage, the cart return, and the Level 3 unlock.
+The [Level 2 smoke test](tests/level_02_smoke.tscn) exercises the original blocking for witness memory, Ricky-only footage, the cart return, and the Level 3 unlock.
 
 ```sh
 pranks_second_data="$(mktemp -d)"

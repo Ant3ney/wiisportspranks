@@ -41,6 +41,7 @@ SHOPPER_VOICES = (
     "marcos", "renee", "owen", "lena", "nina", "clerk", "manager",
     "cal", "tariq", "mara", "leila", "guard", "shopper_male", "shopper_female",
 )
+CART_VOICES = {"roger": "marcos", "sarah": "renee", "will": "cal", "bella": "mara", "adam": "owen"}
 DIRECTION = {
     "call": "[calling out]",
     "casual": "[casually]",
@@ -50,6 +51,7 @@ DIRECTION = {
     "plain": "",
     "polite": "[politely]",
     "confused": "[puzzled]",
+    "alert": "[startled]",
     "blunt": "[matter-of-fact]",
     "irritated": "[annoyed]",
     "raised": "[raises voice]",
@@ -316,11 +318,32 @@ def dialogue_recordings(scenes):
             name = row["id"]
             voice = row.get("voice", row["speaker"])
             if voice == "shopper":
-                for profile in SHOPPER_VOICES:
+                profiles = dict.fromkeys((*SHOPPER_VOICES, *row.get("voice_text", {})))
+                for profile in profiles:
                     variant = f"{name}_{profile}"
-                    lines[variant] = {**row, "id": variant, "speaker": profile}
+                    text = row.get("voice_text", {}).get(profile, row["text"])
+                    lines[variant] = {**row, "id": variant, "speaker": profile, "text": text}
             else:
                 lines[name] = {**row, "speaker": voice}
+    return lines
+
+
+def cart_recordings(library):
+    lines = {}
+    profiles = library["profile_voices"]
+    for scene in library["scenes"].values():
+        for row in scene["lines"]:
+            role = row["speaker"]
+            if role == "owner":
+                variants = dict.fromkeys(profiles[profile] for profile in scene["temperaments"] or profiles)
+            elif role == "witness":
+                variants = ("roger", "sarah")
+            else:
+                lines[row["id"]] = row
+                continue
+            for voice in variants:
+                name = f'{row["id"]}_{voice}'
+                lines[name] = {**row, "id": name, "speaker": CART_VOICES[voice]}
     return lines
 
 
@@ -329,7 +352,8 @@ def main():
     parser.add_argument("--cli", default="elevenlabs", help="Path to an authenticated ElevenLabs CLI")
     parser.add_argument("--only", nargs="+", help="Render selected clip IDs")
     parser.add_argument("--jobs", type=int, default=2)
-    parser.add_argument("--take", choices=("first_day", "on_your_side", "authority"), default="first_day")
+    parser.add_argument("--take", choices=("first_day", "on_your_side", "authority", "cart_encounters", "police_call"),
+                        default="first_day")
     parser.add_argument("--edit-source", type=Path, help="Cut both takes' edit cues from the meme MP3")
     args = parser.parse_args()
     if args.edit_source:
@@ -347,8 +371,11 @@ def main():
         return
     folder = OUT if args.take == "first_day" else OUT / args.take
     folder.mkdir(parents=True, exist_ok=True)
-    script = json.loads((DATA / f"{args.take}_dialogue.json").read_text())
-    lines = dialogue_recordings(script)
+    if args.take == "cart_encounters":
+        lines = cart_recordings(json.loads((DATA / "cart_encounters.json").read_text()))
+    else:
+        script = json.loads((DATA / f"{args.take}_dialogue.json").read_text())
+        lines = dialogue_recordings(script)
     track_file = DATA / f"{args.take}_mouth.json"
     tracks = json.loads(track_file.read_text()) if track_file.exists() else {}
     ambience = []

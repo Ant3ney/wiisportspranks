@@ -2,7 +2,18 @@ class_name BaysideLevel
 extends BaysideTake
 
 enum Phase {
-	OPENING, INTRO, ENTRY, CEREAL, TO_DRINKS, DRINKS, TO_PRODUCE, PRODUCE, EXIT, OUTRO, FINISHED
+	OPENING,
+	INTRO,
+	ENTRY,
+	CEREAL,
+	TO_DRINKS,
+	DRINKS,
+	TO_PRODUCE,
+	PRODUCE,
+	EXIT,
+	OUTRO,
+	FINISHED,
+	CARTS
 }
 
 const JAMES := preload("res://assets/bayside/james_park.glb")
@@ -56,6 +67,11 @@ func _ready() -> void:
 func _advance_story(delta: float) -> void:
 	_age += delta
 	_james.advance_walk(delta)
+	if phase == Phase.CARTS:
+		_cart_pranks.advance(delta)
+		if _cart_pranks.stage == BaysideCartEncounters.Stage.DONE:
+			_phase(Phase.OUTRO)
+		return
 	_update_report()
 	if _shove.advance(delta):
 		_on_cart_contact()
@@ -69,7 +85,7 @@ func _advance_story(delta: float) -> void:
 				_dialogue.play("intro")
 		Phase.INTRO:
 			if _dialogue.scene.is_empty():
-				_start_travel(Phase.ENTRY, $Routes/ToCereal, 2.0, 0)
+				_start_travel(Phase.ENTRY, $Routes/ToCereal, 2.0, -1 if _cart_pranks else 0)
 		Phase.ENTRY, Phase.TO_DRINKS, Phase.TO_PRODUCE, Phase.EXIT:
 			_follow(delta)
 		Phase.CEREAL, Phase.DRINKS, Phase.PRODUCE:
@@ -98,7 +114,11 @@ func _follow(delta: float) -> void:
 	if not _dex.walking() and _dialogue.scene.is_empty():
 		match phase:
 			Phase.ENTRY:
-				_stage_encounter(0, Phase.CEREAL)
+				if _cart_pranks:
+					_phase(Phase.CARTS)
+					_cart_pranks.start(_marks($Routes/ToExit).slice(2))
+				else:
+					_stage_encounter(0, Phase.CEREAL)
 			Phase.TO_DRINKS:
 				_stage_encounter(1, Phase.DRINKS)
 			Phase.TO_PRODUCE:
@@ -178,6 +198,9 @@ func _outro() -> void:
 
 
 func _cue(cue: String) -> void:
+	if phase == Phase.CARTS:
+		_cart_pranks.on_cue(cue)
+		return
 	match cue:
 		"straighten_shirt":
 			_dex.gesture("shirt", 1.15)
@@ -248,8 +271,8 @@ func _start_reaction(id: String, state: int, sidestep: Vector2) -> void:
 
 
 func _after_line(line: Dictionary, performer: BaysideCastActor) -> void:
-	if phase == Phase.PRODUCE and line["tone"] == "raised":
-		_shoppers.disturb("voices_in_produce", performer.head(), 8.0, performer.get_rid())
+	if phase in [Phase.PRODUCE, Phase.CARTS] and line["tone"] == "raised":
+		_shoppers.disturb(String(line["id"]), performer.head(), 8.0, performer.get_rid())
 
 
 func _direct_look(performer: BaysideCastActor, target: String) -> void:
@@ -276,14 +299,16 @@ func _actor(id: String) -> BaysideCastActor:
 
 
 func _story_ending() -> bool:
-	return phase >= Phase.OUTRO
+	return phase in [Phase.OUTRO, Phase.FINISHED]
 
 
 func _story_security_present() -> bool:
-	return phase >= Phase.EXIT
+	return phase in [Phase.EXIT, Phase.OUTRO, Phase.FINISHED] or super._story_security_present()
 
 
 func _story_phase() -> String:
+	if phase == Phase.CARTS:
+		return _cart_pranks.debug_status()
 	return Phase.keys()[phase]
 
 

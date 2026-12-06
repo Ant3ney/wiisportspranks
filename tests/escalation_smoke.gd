@@ -18,12 +18,18 @@ var _silent: Array[String] = []
 
 func _ready() -> void:
 	await get_tree().process_frame
+	get_tree().node_added.connect(_seed_bayside)
 	var passed: bool = await _run()
 	_game._close_world()
 	var mix_until := Time.get_ticks_msec() + 150
 	while Time.get_ticks_msec() < mix_until:
 		await get_tree().process_frame
 	get_tree().quit(0 if passed else 1)
+
+
+func _seed_bayside(node: Node) -> void:
+	if node is BaysideTake:
+		node.cart_encounter_seed = 1
 
 
 func _run() -> bool:
@@ -33,6 +39,10 @@ func _run() -> bool:
 		return await _unfilmed_takes()
 	if OS.get_cmdline_user_args().has("conflict"):
 		return await _conflict_paths()
+	if OS.get_cmdline_user_args().has("harassment"):
+		return await _harassment_paths()
+	if OS.get_cmdline_user_args().has("phone"):
+		return await _police_phone()
 	if OS.get_cmdline_user_args().has("complaints"):
 		_start(0)
 		return await _complaints()
@@ -203,6 +213,261 @@ func _armed_shoppers() -> bool:
 		assert(("Stabbed" if index == 0 else "Shot") in _world_summary)
 	print("PASS armed civilian branches")
 	return not _timed_out
+
+
+func _harassment_paths() -> bool:
+	if not await _manager_interruption():
+		return false
+	if not await _follow_reports(false) or not await _follow_reports(true):
+		return false
+	for force in [3.2, 6.2]:
+		if not await _shover_punches(force):
+			return false
+	return true
+
+
+func _manager_interruption() -> bool:
+	_start(0)
+	_isolate_contact_reactions()
+	_place_camera(BaysideShoppers.at(212.0, 115.5))
+	_aim(_camera.camera.global_position + Vector3.DOWN)
+	var manager := _take._shoppers.actor("manager")
+	await _wait(
+		func() -> bool:
+			return (
+				_take._cart_pranks.stage == BaysideCartEncounters.Stage.FINALE
+				and manager.speaking()
+			),
+		"manager speaking in actual finale",
+		190.0
+	)
+	if _timed_out:
+		return false
+	var finale := _take._dialogue.scene
+	var author_mark := manager.position
+	for hit in 3:
+		_bump_shopper(manager, 6.2)
+		await _seconds(0.65)
+	await _wait(
+		func() -> bool:
+			return _spoken.has("dynamic_bump_warn") or _spoken.has("dynamic_bump_enough"),
+		"manager voiced warning",
+		9.0
+	)
+	if _timed_out or not _take._dialogue.suspended:
+		return false
+	_place_camera(BaysideShoppers.at(212.0, 115.5))
+	_aim(_camera.camera.global_position + Vector3.DOWN)
+	await _wait(
+		func() -> bool: return _take._intervention.mode == Mode.AUTHORED,
+		"manager returns to the original scene",
+		39.0
+	)
+	if _timed_out or not _silent.is_empty():
+		return false
+	assert(not _take._dialogue.suspended and _take._dialogue.scene == finale)
+	assert(manager.position.distance_to(author_mark) < 0.44)
+	print("PASS repeated contact interrupts the scripted manager and returns her to the finale")
+	return true
+
+
+func _follow_reports(follow: bool) -> bool:
+	_start(0)
+	_isolate_contact_reactions()
+	var ids := ["manager", "Robyn", "PhoneShopper", "Malik"]
+	for id: String in _take._shoppers.people:
+		var shopper := _take._shoppers.people[id]
+		if id in ids:
+			shopper.actor.position = BaysideShoppers.at(195.0 + ids.find(id) * 5.0, 114.5)
+			shopper.actor.halt()
+			shopper.automatic = false
+		else:
+			shopper.actor.hide()
+	_take._escalation.people["Malik"].temperament = FilmingAngerRules.Temperament.VOLATILE
+	var authority := _take._intervention
+	var chain := authority.harassment
+	var manager := _take._shoppers.actor("manager")
+	for hit in 3:
+		_bump_shopper(manager, 6.2)
+		await _seconds(0.65)
+	await _wait(func() -> bool: return authority.mode == Mode.HARASSMENT, "harassment warning")
+	if _timed_out:
+		return false
+	if not follow:
+		await _wait(
+			func() -> bool: return chain.phase == BaysideHarassment.Phase.WALKING,
+			"reporter walks away"
+		)
+		if _timed_out:
+			return false
+		_place_camera(BaysideShoppers.at(193.7, 115.4))
+		_aim(_camera.camera.global_position + Vector3.DOWN)
+	var reached: Array[String] = ["manager"]
+	for frame in 3600:
+		if authority.mode != Mode.HARASSMENT:
+			break
+		if (
+			follow
+			and (
+				chain.phase
+				not in [BaysideHarassment.Phase.WARNING, BaysideHarassment.Phase.RETURNING]
+			)
+		):
+			var lead := _take._shoppers.actor(chain._lead)
+			_place_camera(lead.position + Vector3.BACK * 1.12)
+			_aim(lead.chest())
+		if chain.joined.size() > reached.size():
+			reached.assign(chain.joined)
+			var reporter := _take._escalation.people[chain._lead]
+			var listener := _take._escalation.people[reached[-1]]
+			assert(is_equal_approx(listener.anger, reporter.anger))
+			assert(listener.heard and not listener.direct and listener.provocation == 0.0)
+		await get_tree().physics_frame
+	if authority.mode != Mode.AUTHORED or not _silent.is_empty():
+		push_error("Unfinished or silent shove report: %s %s" % [chain.phase, _silent])
+		return false
+	var expected := ids if follow else ids.slice(0, 2)
+	if reached != expected:
+		push_error("Expected reports to %s, got %s" % [expected, reached])
+		return false
+	assert(_take._conflict._hits_taken == (1 if follow else 0))
+	print(
+		"PASS shove report ",
+		"chain reached the fighter" if follow else "stopped when the player left"
+	)
+	return true
+
+
+func _shover_punches(force: float) -> bool:
+	_start(0)
+	_isolate_contact_reactions()
+	var actor := _take._shoppers.actor("Malik")
+	var hard := force >= BaysidePlayerConflict.FAST_BUMP
+	var target_count := 4 if hard else 5
+	for hit in target_count:
+		_bump_shopper(actor, force)
+		await _seconds(1.2 if hit == target_count - 3 else 0.68)
+		if _take._conflict._hits_taken != int(hit + 1 == target_count):
+			push_error("Shove response was out of order on hit %d at force %.1f" % [hit + 1, force])
+			return false
+	assert(_take._conflict.shoves_on(actor) == target_count)
+	print("PASS irritable shopper punched after ", target_count, " shoves")
+	return _silent.is_empty()
+
+
+func _isolate_contact_reactions() -> void:
+	_take.escalation_rules.allow_security = false
+	_take.escalation_rules.allow_police = false
+
+
+func _bump_shopper(actor: BaysideCastActor, force: float) -> void:
+	_place_camera(actor.position + Vector3.BACK * 0.92)
+	_aim(actor.chest())
+	_camera.contact_driven.emit(actor, force, force)
+
+
+func _police_phone() -> bool:
+	Profile.record_completion(Progression.CAMPAIGN.scenarios[0].id)
+	for level in [0, 1]:
+		_start(level)
+		_take.continue_simulation()
+		var rules := _take.escalation_rules
+		rules.allow_security = false
+		rules.police_call_chance = 1.0
+		rules.police_delay = 60.0
+		var id := "PhoneShopper" if level == 0 else "cal"
+		var npc := _take._shoppers.actor(id)
+		var mark := (
+			BaysideShoppers.at(182.6, 116.10) if level == 0 else BaysideShoppers.at(167.1, 134.2)
+		)
+		npc.position = mark
+		npc.halt()
+		var near := mark + Vector3.BACK * 1.8
+		_place_camera(near)
+		_aim(_camera.camera.global_position + Vector3.BACK * 5.0)
+		var call := _take._police_call
+		var delivered: Array[String] = []
+		var invalid: Array[String] = []
+		call.dialogue.line_started.connect(
+			func(
+				row: Dictionary, clip: AudioStream, mouth: Array, _offset: float, length: float
+			) -> void:
+				delivered.append(row["id"])
+				if (
+					not clip
+					or mouth.is_empty()
+					or length <= 0.15
+					or not npc.using_device()
+					or not npc._voice.playing
+				):
+					invalid.append(row["id"])
+		)
+		var person := _take._escalation.people[id]
+		var incident := "cart"
+		person.incident(
+			rules, _take._escalation.now, 120.0, incident, "camera", npc.chest(), level == 0, false
+		)
+		person.heard = true
+		var authority := _take._intervention
+		await _wait(
+			func() -> bool: return authority.cases.has(Tier.CALL_POLICE), "police call starts", 6.0
+		)
+		if _timed_out:
+			return false
+		var response: BaysideIntervention.Dispatch = authority.cases[Tier.CALL_POLICE]
+		var due := response.due
+		assert(call.caller == npc and npc.using_device())
+		assert(authority.request(Tier.CALL_POLICE, _take._shoppers.actor("clerk"), mark, "bump"))
+		assert(
+			(
+				authority.cases[Tier.CALL_POLICE] == response
+				and response.due == due
+				and response.calls == 2
+			)
+		)
+		assert(call.caller == npc and not _take._shoppers.actor("clerk").using_device())
+		await _wait(
+			func() -> bool: return not call.captions().is_empty(), "nearby caller subtitles", 5.0
+		)
+		if _timed_out:
+			return false
+		assert(not _take._phone_captions.is_empty())
+		var elapsed := call.dialogue.elapsed
+		get_tree().paused = true
+		await _seconds(0.22)
+		assert(call.dialogue.elapsed == elapsed and npc.using_device())
+		get_tree().paused = false
+		_place_camera(BaysideShoppers.at(210.0, 112.8))
+		await _seconds(0.10)
+		assert(call.captions().is_empty() and _take._phone_captions.is_empty())
+		_place_camera(near)
+		_aim(_camera.camera.global_position + Vector3.BACK * 5.0)
+		await _wait(
+			func() -> bool: return not is_instance_valid(call.caller), "caller hangs up", 22.0
+		)
+		if _timed_out:
+			return false
+		assert(not npc.using_device() and call.captions().is_empty())
+		var ending := "police_phone_outside" if level == 0 else "police_phone_inside"
+		assert(
+			(
+				delivered.size() == 3
+				and delivered.front() == "police_phone_store"
+				and delivered.back() == ending
+			)
+		)
+		assert(
+			(
+				delivered[1].begins_with("police_phone_cart")
+				if level == 0
+				else delivered[1] == "police_phone_heard"
+			)
+		)
+		if not invalid.is_empty():
+			push_error("Unvoiced or mistimed phone dialogue: " + str(invalid))
+			return false
+		print("PASS voiced police call level ", level + 1, " ", delivered)
+	return true
 
 
 func _officer_for_conflict() -> BaysideCastActor:
@@ -494,18 +759,19 @@ func _police() -> bool:
 	rules.security_call_chance = 1.0
 	rules.security_delay = 18.0
 	rules.police_delay = 5.0
-	var crowd := world._shoppers
-	world._stage_prank(0, BaysideSecondTake.Phase.CEREAL)
-	world._dialogue.flags["ricky_browsing"] = true
-	world._dex.position = world._cart.behind(0.58)
-	world._actor("ricky").position = BaysideShoppers.at(174.45, 140.33)
-	world._actor("ricky").halt()
-	_place_camera(BaysideShoppers.at(173.26, 138.10))
-	_aim(world._dex.chest())
-	await _wait(func() -> bool: return world._cart.shove_count == 1, "authored cart shove")
+	_place_camera(BaysideShoppers.at(208.0, 114.3))
+	_aim(_camera.camera.global_position + Vector3.DOWN)
+	await _wait(
+		func() -> bool: return world._cart_pranks.incidents.size() == 1,
+		"selected cart shove",
+		100.0
+	)
+	if _timed_out:
+		return false
 	var cart := world._cart
-	var target := crowd.actor("cal")
-	assert(world._escalation.people["cal"].anger < 16.0)
+	var owner := world._cart_pranks._owner
+	var target := owner.person.actor
+	assert(world._escalation.people[owner.id].anger < 16.0)
 	assert(world._intervention.cases.is_empty())
 	for i in 7:
 		if world._intervention.cases.has(Tier.CALL_POLICE):
@@ -521,7 +787,7 @@ func _police() -> bool:
 	assert(world._intervention.cases.has(Tier.CALL_POLICE))
 	var police := world._intervention.cases[Tier.CALL_POLICE]
 	assert(world._intervention.cases.has(Tier.CALL_SECURITY))
-	assert(world._dialogue.scene != "" or world._dex.walking(), "Pranks continue during dispatch.")
+	assert(world._cart_pranks.stage != BaysideCartEncounters.Stage.DONE)
 	await _wait(func() -> bool: return is_instance_valid(police.actor), "officer dispatched")
 	var spawn := police.actor.position
 	assert(spawn.z > -120.0, "Officer starts outside the store.")
