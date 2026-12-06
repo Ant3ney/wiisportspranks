@@ -1,4 +1,4 @@
-"""Render the authored take with the ElevenLabs CLI and FFmpeg."""
+"""Render Bayside dialogue, ambience, and recording effects."""
 
 import argparse
 import base64
@@ -33,7 +33,14 @@ VOICES = {
     "mara": ("hpp4J3VqNfWAUOO0d1Us", 1.02),  # Bella
     "leila": ("FGY2WhTYpPnrIDTdsKH5", 1.04),  # Laura
     "guard": ("nPczCjzI2devNBz1zQrb", 0.94),  # Brian
+    "officer": ("onwK4e9ZLuTAKqWW03F9", 0.98),  # Daniel
+    "shopper_male": ("CwhRBWXzGAHq8TQ4Fs17", 1.00),
+    "shopper_female": ("XB0fDUnXU5powFXDhCwa", 1.00),  # Charlotte
 }
+SHOPPER_VOICES = (
+    "marcos", "renee", "owen", "lena", "nina", "clerk", "manager",
+    "cal", "tariq", "mara", "leila", "guard", "shopper_male", "shopper_female",
+)
 DIRECTION = {
     "call": "[calling out]",
     "casual": "[casually]",
@@ -95,6 +102,27 @@ EFFECTS = {
     "cart_roll_plaza": (6.0, True, "Seamless close shopping trolley rolling at walking pace on "
                         "outdoor concrete square paving. Small caster ticks at tile joints and a "
                         "light wire basket tremble. Steady motion, no footsteps, voices or impacts."),
+    "conflict_thud": (0.50, False, "Short stylized cartoon game body impact, low dull thump "
+                      "with a little jacket rustle. A single dry effect, no voice or music."),
+    "conflict_whack": (0.50, False, "A single stylized arcade whack, quick air swish into "
+                       "a hollow wooden clack and short bass thump. Isolated game sound."),
+    "conflict_cut": (0.55, False, "Stylized cartoon game-camera cut cue, a quick metallic "
+                     "swish and clipped digital breakup. Clean, isolated, no voice or music."),
+    "conflict_report": (0.65, False, "Single exaggerated cartoon action-game bang with a "
+                        "short hollow echo, stylized and game-like. No voices or music."),
+    "conflict_cuffs": (0.64, False, "Two close dry metal ratchet clicks and a brief jingle. "
+                       "Isolated game prop sound, no footsteps, voice or music."),
+}
+EDIT_CUTS = {
+    # Start, end, and tail fade in seconds in the supplied 100+ Meme Sound Effects MP3.
+    "edit_bass": (221.211, 222.013, 0.370),  # Vine Boom
+    "edit_bonk": (190.928, 191.421, 0.090),  # Pan Hit
+    "edit_block": (130.140, 130.452, 0.065),  # Kick
+    "edit_ping": (58.009, 58.277, 0.050),  # Discord Ping
+    "edit_static": (167.797, 168.103, 0.100),  # Lost Connection
+    "edit_scare": (213.724, 214.281, 0.210),  # BONG
+    "edit_brake": (0.503, 0.892, 0.050),  # Boo-womp
+    "edit_pop": (195.886, 196.131, 0.035),  # Pop
 }
 BACKGROUND_EXCHANGES = {
     "chatter_aisles": [
@@ -123,6 +151,14 @@ EFFECT_LEVELS = {
     "plaza_birds_alt": -25.0,
     "plaza_car": -24.0,
     "cart_roll_plaza": -26.0,
+    "edit_bass": -14.0,
+    "edit_bonk": -17.0,
+    "edit_block": -17.0,
+    "edit_ping": -20.0,
+    "edit_static": -20.0,
+    "edit_scare": -17.0,
+    "edit_brake": -18.0,
+    "edit_pop": -20.0,
 }
 MUSIC = (
     "An original bright, relaxed radio pop song playing in a sunny suburban supermarket. "
@@ -217,6 +253,26 @@ def level_effect(samples, target_db):
     return array("h", (round(sample * gain) for sample in samples))
 
 
+def render_edit(source, name, folder):
+    start, end, fade = EDIT_CUTS[name]
+    duration = end - start
+    # Decode the preceding MP3 frames so the first transient survives the cut.
+    filters = (
+        f"atrim=start={start}:end={end},asetpts=PTS-STARTPTS,"
+        "pan=mono|c0=0.5*c0+0.5*c1,volume=0.65,highpass=f=25,afade=t=in:d=0.004,"
+        f"afade=t=out:st={duration - fade:.3f}:d={fade:.3f}"
+    )
+    raw = run(
+        "ffmpeg", "-v", "error", "-i", str(source),
+        "-t", f"{duration:.3f}", "-vn", "-af", filters, "-ar", str(RATE),
+        "-f", "s16le", "pipe:1",
+    )
+    samples = array("h", raw)
+    if len(samples) < round(RATE * duration) - 1 or not any(samples):
+        raise ValueError(f"Incomplete sound effect {name} at {start:.3f}s")
+    encode(folder, name, level_effect(samples, EFFECT_LEVELS[name]))
+
+
 def render_bed(cli, name, folder):
     with tempfile.TemporaryDirectory(prefix="bayside-audio-") as temporary:
         path = Path(temporary) / "take.mp3"
@@ -251,22 +307,56 @@ def render_bed(cli, name, folder):
             encode(folder, name, samples)
 
 
+def dialogue_recordings(scenes):
+    lines = {}
+    for scene in scenes.values():
+        for row in scene:
+            if "id" not in row:
+                continue
+            name = row["id"]
+            voice = row.get("voice", row["speaker"])
+            if voice == "shopper":
+                for profile in SHOPPER_VOICES:
+                    variant = f"{name}_{profile}"
+                    lines[variant] = {**row, "id": variant, "speaker": profile}
+            else:
+                lines[name] = {**row, "speaker": voice}
+    return lines
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cli", default="elevenlabs", help="Path to an authenticated ElevenLabs CLI")
     parser.add_argument("--only", nargs="+", help="Render selected clip IDs")
     parser.add_argument("--jobs", type=int, default=2)
-    parser.add_argument("--take", choices=("first_day", "on_your_side"), default="first_day")
+    parser.add_argument("--take", choices=("first_day", "on_your_side", "authority"), default="first_day")
+    parser.add_argument("--edit-source", type=Path, help="Cut both takes' edit cues from the meme MP3")
     args = parser.parse_args()
+    if args.edit_source:
+        names = dict.fromkeys(args.only or EDIT_CUTS)
+        for name in names:
+            if name not in EDIT_CUTS:
+                parser.error(f"Unknown edit cue {name}")
+        with tempfile.TemporaryDirectory(prefix="bayside-edits-", dir=OUT) as temporary:
+            folder = Path(temporary)
+            for name in names:
+                render_edit(args.edit_source, name, folder)
+            for name in names:
+                (folder / f"{name}.ogg").replace(OUT / f"{name}.ogg")
+                print(name, flush=True)
+        return
     folder = OUT if args.take == "first_day" else OUT / args.take
     folder.mkdir(parents=True, exist_ok=True)
     script = json.loads((DATA / f"{args.take}_dialogue.json").read_text())
-    lines = {line["id"]: line for scene in script.values() for line in scene if "id" in line}
+    lines = dialogue_recordings(script)
     track_file = DATA / f"{args.take}_mouth.json"
     tracks = json.loads(track_file.read_text()) if track_file.exists() else {}
-    ambience = ([name for name in EFFECTS if name != "radio_cue"]
-                + list(BACKGROUND_EXCHANGES) + ["store_music"]
-                if args.take == "first_day" else ["radio_cue"])
+    ambience = []
+    if args.take == "first_day":
+        ambience = [name for name in EFFECTS if name != "radio_cue"]
+        ambience += list(BACKGROUND_EXCHANGES) + ["store_music"]
+    elif args.take == "on_your_side":
+        ambience = ["radio_cue"]
     names = args.only or ambience + list(lines)
     failures = []
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:

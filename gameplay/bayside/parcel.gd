@@ -23,11 +23,14 @@ const ACCESS_BLUE := Color("#2883c9")
 var ordinary: Array[Rect2] = []
 var accessible: Array[Rect2] = []
 var parked := 0
+var carts: Array[BaysideShoppingCart] = []
+var _parent: Node3D
 var _geo: BaysideMeshes
 var _ground: BaysideGround
 
 
 func build(parent: Node3D, ground: BaysideGround) -> void:
+	_parent = parent
 	_geo = BaysideMeshes.new(parent)
 	_ground = ground
 	_pave_drives()
@@ -240,7 +243,7 @@ func _islands(bank: int, south: float, corral := true) -> void:
 		BaysideProps.corral(_geo, Rect2(bank + 46.5, south + 0.5, 3, 5), 0.0)
 		for side in [-0.40, 0.40]:
 			var at := BaysideMeshes.point(bank + 48 + side, south + 1.45)
-			_geo.model(BaysideProps.mesh(&"ShoppingCart"), at)
+			_park_cart(at, 0.0)
 	else:
 		var center := Rect2(bank + 45, south, 6, 5.5)
 		_curbed(center)
@@ -320,17 +323,20 @@ func _build_plaza() -> void:
 		BaysideProps.planter(_geo, BaysideMeshes.point(planter.x, planter.y, BaysideMeshes.FLOOR))
 	for start in [154.0, 198.0]:
 		for index in range(5):
-			_geo.model(
-				BaysideProps.mesh(&"ShoppingCart"),
-				BaysideMeshes.point(start + 0.96 + index * 0.99, 118.72, BaysideMeshes.FLOOR),
-				PI
+			_park_cart(
+				BaysideMeshes.point(start + 0.96 + index * 0.99, 118.72, BaysideMeshes.FLOOR), PI
 			)
-		_geo.collider(BaysideMeshes.point(start + 2.95, 118.72, 0.62), Vector3(4.57, 1.0, 1.06))
 		BaysideProps.corral(
 			_geo, Rect2(start + 0.35, 117.30, 5.80, 1.96), BaysideMeshes.FLOOR, 0.80
 		)
 	for x in [28, 66, 123, 145, 218]:
 		BaysideProps.lamp(_geo, BaysideMeshes.point(x, 116.8, BaysideMeshes.FLOOR), 4.6, x != 218)
+
+
+func _park_cart(at: Vector3, heading: float) -> void:
+	var cart := BaysideShoppingCart.place(_parent, at, heading)
+	cart.name = "CorralCart%d" % carts.size()
+	carts.append(cart)
 
 
 func _pavers(area: Rect2) -> void:

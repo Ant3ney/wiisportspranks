@@ -4,17 +4,21 @@ Open [project.godot](project.godot) in Godot 4.7.2 and press **F5**. The project
 
 ## Play
 
-- **Play > First Day on the Job** opens Bayside Supermarket. Turn the camera toward Dex to start his intro, then follow him through cereal, beverages, and produce. Leave through the exit and film the outro with James.
-- **Play > I'm on Your Side, Bro** returns to Bayside after Level 1. Keep Dex in frame while Ricky picks arguments and security walks them out.
+- **Play > First Day on the Job** opens Bayside Supermarket. Dex takes his cart prank through cereal, beverages, and produce before James joins him on the plaza.
+- **Play > I'm on Your Side, Bro** returns to Bayside after Level 1. Ricky poses as a customer and turns a cart prank into an argument with security.
+- Film whatever catches your eye. Clear footage of pranks, reactions, and authority responses earns video views. Both supermarket takes can finish with zero views.
 - **WASD** moves the cameraman, **mouse** aims, and **Shift** sprints.
 - **Space** jumps. Press it while moving into a low ledge to clamber up.
 - Hold **C** to crouch. Scroll **up** to zoom in and **down** to zoom out.
 - **Escape** or **P** pauses. Use **Fail Level** and **Succeed Level** to exercise progression.
+- Choose **Continue** on the results screen to stay in the scenario. Open **Pause > Scenario Results** when you want to replay or move on.
 - The two supermarket levels start in the viewfinder. In scenarios with an opening slate, use **Skip Cutscene** or wait and click **Start Recording**.
 - **Unlock All** opens the full campaign for replay. Completed scenarios are tracked independently.
 - Progress and settings save to `user://profile.cfg`. Browser saves are local to the site and browser profile. The browser restores a saved fullscreen preference on a click.
 
 The supermarket dialogue, music, and effects are bundled with the game. In the browser, audio starts after the first menu interaction. [Store and plaza audio](ai_context/bayside-audio.md)
+
+With development controls enabled in a debug build, press **F7** during either Bayside take to inspect NPC anger, local tension, and authority dispatch. [Escalation settings and tests](ai_context/bayside-escalation.md)
 
 ## Browser build
 
@@ -50,14 +54,14 @@ XDG_DATA_HOME="$pranks_test_data" godot --headless res://tests/campaign_smoke.ts
 XDG_DATA_HOME="$pranks_test_data" godot --headless res://tests/campaign_smoke.tscn -- relaunch
 ```
 
-The [Level 1 smoke test](tests/level_01_smoke.tscn) walks the entire take and checks framing through shelves, cart physics, dialogue overlap, pause, restart, and the Level 2 unlock. Give it a fresh profile.
+The [Level 1 smoke test](tests/level_01_smoke.tscn) walks the entire take and checks missed and obstructed footage, cart physics, dialogue overlap, pause, restart, and the Level 2 unlock. Give it a fresh profile.
 
 ```sh
 pranks_level_data="$(mktemp -d)"
 XDG_DATA_HOME="$pranks_level_data" godot --headless --fixed-fps 60 res://tests/level_01_smoke.tscn
 ```
 
-The [Level 2 smoke test](tests/level_02_smoke.tscn) verifies the full supermarket return, including witness memory, Dex-only scoring, the cart return, and the Level 3 unlock.
+The [Level 2 smoke test](tests/level_02_smoke.tscn) verifies the full supermarket return, including witness memory, Ricky-only footage, the cart return, and the Level 3 unlock.
 
 ```sh
 pranks_second_data="$(mktemp -d)"

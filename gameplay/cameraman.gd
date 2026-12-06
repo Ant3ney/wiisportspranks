@@ -1,5 +1,5 @@
 class_name Cameraman
-extends CharacterBody3D
+extends WalkingBody
 
 const WALK_SPEED := 4.0
 const SPRINT_SPEED := 9.0
@@ -20,9 +20,12 @@ const CLAMBER_SPEED := 4.8
 const LOOK_RADIANS_PER_PIXEL := 0.0024
 const MAX_PITCH := deg_to_rad(85.0)
 const ZOOM_FOV_STEP := 0.10
-const ZOOM_IN_STEPS := 5
+const STANDARD_ZOOM_STEPS := 5
+const TELEPHOTO_ZOOM_STEPS := 10
+const TELEPHOTO_MAGNIFICATION := 10.0
 const ZOOM_OUT_STEPS := 2
-const ZOOM_RATE := 100.0
+const ZOOM_RATE := 8.0
+const ZOOM_BLUR_LOD := 3.2
 const BOB_OFFSET := Vector3(0.012, 0.035, 0.0)
 const BOB_FADE_RATE := 5.0
 const MIN_STRIDE_LENGTH := 4.0
@@ -33,35 +36,59 @@ var _clambering := false
 var _clamber_target := Vector3.ZERO
 var _zoom_base_fov := 0.0
 var _zoom_steps := 0
+var _zoom_position := 0.0
 var _bob_phase := 0.0
 var _bob_strength := 0.0
+var _impact_roll := 0.0
+var _movement_locked := false
+var _ending := false
+var _drop_camera := false
+var _fade := 0.0
 
 @onready var camera: Camera3D = $Camera
+@onready var listener: AudioListener3D = $Camera/RecordingListener
 @onready var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var _collider: CollisionShape3D = $CollisionShape3D
 @onready var _capsule: CapsuleShape3D = _collider.shape
 @onready var _standing_height := _capsule.height
 @onready var _camera_rest_position := camera.position
+@onready var _zoom_blur: ColorRect = $ZoomEffect/Defocus
+@onready var _zoom_blur_material: ShaderMaterial = _zoom_blur.material
+@onready var _ending_shade: ColorRect = $ZoomEffect/EndingShade
+
+
+func _ready() -> void:
+	listener.make_current()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED and is_node_ready():
+		_zoom_blur.hide()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+	if _ending or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		return
 	if event is InputEventMouseMotion:
-		var look: Vector2 = event.screen_relative * (LOOK_RADIANS_PER_PIXEL * Profile.sensitivity)
+		var sensitivity := Profile.sensitivity
+		if camera.fov < _zoom_base_fov:
+			sensitivity *= _half_fov_tangent(camera.fov) / _half_fov_tangent(_zoom_base_fov)
+		var look: Vector2 = event.screen_relative * (LOOK_RADIANS_PER_PIXEL * sensitivity)
 		rotate_y(-look.x)
 		camera.rotation.x = clampf(camera.rotation.x - look.y, -MAX_PITCH, MAX_PITCH)
 	elif event.is_action_pressed("jump"):
 		_jump_requested = true
 	elif event.is_action_pressed("zoom_in"):
-		_adjust_zoom(-1)
-	elif event.is_action_pressed("zoom_out"):
 		_adjust_zoom(1)
+	elif event.is_action_pressed("zoom_out"):
+		_adjust_zoom(-1)
 
 
 func _physics_process(delta: float) -> void:
 	var travel := Vector3.ZERO
-	if _clambering:
+	if _movement_locked:
+		velocity = Vector3.ZERO
+	elif _clambering:
 		_advance_clamber(delta)
 	else:
 		travel = _move_player(delta)
@@ -69,7 +96,34 @@ func _physics_process(delta: float) -> void:
 	_update_camera(delta, travel)
 
 
+func react_to_impact(source: Vector3, force: float) -> void:
+	var away := global_position - source
+	away.y = 0.0
+	var direction := away.normalized()
+	_push_along(direction, force)
+	var side := direction.dot(global_basis.x)
+	_impact_roll = (side if absf(side) > 0.25 else 0.33) * force * 0.085
+
+
+func end_recording(drop_camera: bool) -> void:
+	lock_movement()
+	_ending = true
+	_drop_camera = drop_camera
+	_zoom_blur.hide()
+	_ending_shade.show()
+
+
+func lock_movement() -> void:
+	_movement_locked = true
+	_clambering = false
+	velocity = Vector3.ZERO
+
+
 func _move_player(delta: float) -> Vector3:
+	var start := global_position
+	var shove := take_push(delta)
+	if not shove.is_zero_approx():
+		step(shove)
 	_update_crouch(delta)
 	var grounded := is_on_floor()
 	var crouched := not is_equal_approx(_capsule.height, _standing_height)
@@ -91,7 +145,9 @@ func _move_player(delta: float) -> Vector3:
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
 	move_and_slide()
-	return get_position_delta() if is_on_floor() else Vector3.ZERO
+	for index in get_slide_collision_count():
+		transfer_contact(get_slide_collision(index), direction * speed, horizontal)
+	return global_position - start if is_on_floor() else Vector3.ZERO
 
 
 func _steer(target: Vector3, delta: float) -> Vector3:
@@ -185,7 +241,35 @@ func _advance_clamber(delta: float) -> void:
 func _adjust_zoom(step: int) -> void:
 	if _zoom_base_fov == 0.0:
 		_zoom_base_fov = camera.fov
-	_zoom_steps = clampi(_zoom_steps + step, -ZOOM_IN_STEPS, ZOOM_OUT_STEPS)
+	_zoom_steps = clampi(
+		_zoom_steps + step, -ZOOM_OUT_STEPS, STANDARD_ZOOM_STEPS + TELEPHOTO_ZOOM_STEPS
+	)
+
+
+func _update_zoom(delta: float) -> void:
+	var remaining := absf(_zoom_steps - _zoom_position)
+	if remaining == 0.0:
+		_zoom_blur.hide()
+		return
+	_zoom_position = move_toward(
+		_zoom_position, _zoom_steps, maxf(1.0, remaining) * ZOOM_RATE * delta
+	)
+
+	var standard := minf(_zoom_position, STANDARD_ZOOM_STEPS)
+	var fov := _zoom_base_fov * (1.0 - standard * ZOOM_FOV_STEP)
+	var telephoto := (_zoom_position - standard) / TELEPHOTO_ZOOM_STEPS
+	var magnification := pow(TELEPHOTO_MAGNIFICATION, telephoto)
+	camera.fov = rad_to_deg(2.0 * atan(_half_fov_tangent(fov) / magnification))
+
+	remaining = absf(_zoom_steps - _zoom_position)
+	_zoom_blur.visible = remaining > 0.0
+	if _zoom_blur.visible:
+		var blur_lod := ZOOM_BLUR_LOD * smoothstep(0.0, 0.65, remaining)
+		_zoom_blur_material.set_shader_parameter("blur_lod", blur_lod)
+
+
+func _half_fov_tangent(fov: float) -> float:
+	return tan(deg_to_rad(fov * 0.5))
 
 
 func _update_camera(delta: float, travel: Vector3) -> void:
@@ -198,6 +282,13 @@ func _update_camera(delta: float, travel: Vector3) -> void:
 	var offset := Vector3(sin(_bob_phase), sin(2.0 * _bob_phase), 0.0) * BOB_OFFSET
 	var crouch_offset := Vector3.UP * (_capsule.height - _standing_height)
 	camera.position = _camera_rest_position + crouch_offset + offset * _bob_strength
-	if _zoom_base_fov > 0.0:
-		var target_fov := _zoom_base_fov * (1.0 + _zoom_steps * ZOOM_FOV_STEP)
-		camera.fov = move_toward(camera.fov, target_fov, ZOOM_RATE * delta)
+	_impact_roll = move_toward(_impact_roll, 0.0, delta * 1.65)
+	camera.rotation.z = _impact_roll
+	if _ending:
+		_fade = move_toward(_fade, 1.0, delta * 1.5)
+		_ending_shade.color.a = smoothstep(0.22, 1.0, _fade)
+		if _drop_camera:
+			camera.position.y -= _fade * 0.60
+			camera.rotation.z += _fade * 0.75
+		return
+	_update_zoom(delta)

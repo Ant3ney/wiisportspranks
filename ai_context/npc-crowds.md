@@ -37,16 +37,24 @@ Duplicate the [Friendship Cup crowd layout](../data/npc/friendship_cup_crowd.tre
 
 ## Move an NPC
 
-Use the [walking body](../gameplay/npc/npc_walker.gd) for performers who travel between marks. Its capsule sweeps against the scenery, cameraman, other characters, and carts. Blocked performers check nearby routes against those same bodies. Keep authored marks on walkable ground. The walk animation and footsteps follow actual movement. Stationary crowd actors share the character collision layer. The camera can be blocked by another character and excludes the person it is evaluating. [Performer routes](../gameplay/bayside/cast_actor.gd) · [Framing](../gameplay/filming/framing.gd)
+Use the [walking body](../gameplay/npc/npc_walker.gd) for performers who travel between marks. Its capsule sweeps against scenery, the cameraman, other characters, and carts. Contact transfers a short horizontal push between the cameraman, cast, and collidable crowd actors. Pushes decay and use the same collision checks. A performer looks for a route around sustained contact. Keep authored marks on walkable ground. The walk animation and footsteps follow actual movement. [Contact response](../gameplay/character_body.gd) · [Performer routes](../gameplay/bayside/cast_actor.gd) · [Framing](../gameplay/filming/framing.gd)
+
+After a shove, cast members in both supermarket takes wait a beat and walk back to where they were standing. Cast members already walking continue toward their destination and can finish settling into place after a cue. They wait for room if someone occupies the spot. Dialogue continues during the return, and a new route takes precedence. [Cast setup](../gameplay/bayside/take.gd)
 
 The supermarket's speaking shoppers pin selected kit parts to their recorded roles. The manager loads a saved look and recurring leads load their individual rigs. Cart drivers and carts move the same distance and check both bodies for clearance. The cart turns about the driver and stays at the handle when it backs up. [Speaking cast parts](../gameplay/bayside/shoppers.gd) · [Cart movement](../gameplay/bayside/shopping_cart.gd)
 
+Free carts, including corral carts, roll and turn when bumped. Their wheels and rolling sounds follow actual travel. Carts transmit impacts to other carts and stocked fixtures. The automatic doors track carts in the vestibule. [Cart movement](../gameplay/bayside/shopping_cart.gd) · [Cart corrals](../gameplay/bayside/parcel.gd) · [Door updates](../gameplay/bayside/take.gd)
+
+Background shoppers with grocery lists follow floor routes through the entrance, visit their shelves, and join the staffed checkout lane. The shopper at the front pays for the items they picked up, collects a bag, and walks home through the exit. Some start their visit inside the store. Register scans follow those transactions. The two takes assign different lists and departure times, and stockers work between shelf locations. [Visits](../gameplay/bayside/store_visits.gd) · [Level 1 shoppers](../gameplay/bayside/shoppers.gd) · [Level 2 shoppers](../gameplay/bayside/returning_shoppers.gd)
+
 ## Verification
 
-Run the [NPC smoke test](../tests/npc_smoke.tscn) with a temporary profile. The default mode checks 4,096 distinct mesh combinations, skin weights, saved looks, and a shopper guiding a cart around a solid fixture in both directions. The `crowd` mode checks both campaign scenarios and compares the Friendship Cup crowd before and after restart.
+Run the [NPC smoke test](../tests/npc_smoke.tscn) with a temporary profile. The default mode checks 4,096 distinct mesh combinations, skin weights, saved looks, and a shopper guiding a cart around a solid fixture in both directions. The `crowd` mode checks both campaign scenarios and compares the Friendship Cup crowd before and after restart. The `simulation` mode checks pushes between characters and performers walking back to occupied marks once they clear. It also follows complete grocery trips in both Bayside takes. The `props` mode checks cart collisions and falling shelf stock.
 
 ~~~sh
 npc_test_data="$(mktemp -d)"
 XDG_DATA_HOME="$npc_test_data" godot --headless res://tests/npc_smoke.tscn
 XDG_DATA_HOME="$npc_test_data" godot --headless res://tests/npc_smoke.tscn -- crowd
+XDG_DATA_HOME="$npc_test_data" godot --headless --fixed-fps 60 res://tests/npc_smoke.tscn -- simulation
+XDG_DATA_HOME="$npc_test_data" godot --headless --fixed-fps 60 res://tests/npc_smoke.tscn -- props
 ~~~

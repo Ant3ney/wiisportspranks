@@ -39,30 +39,34 @@ func _populate() -> void:
 
 	_place("PlazaPhone", at(178.95, 118.55), "plum", "phone", -0.66)
 	_place("LunchBreak", at(176.56, 118.33), "seafoam", "chat", 1.43)
-	_patrol(
-		_place("PlazaWalker", at(187.2, 115.70), "lavender", "", 1.57),
-		route([Vector2(187.2, 115.70), Vector2(197.8, 115.70)])
-	)
+	_place("PlazaWalker", at(187.2, 115.70), "lavender", "", -1.57)
+	_visit("PlazaWalker", Vector2(197.0, 115.35), [&"bread", &"milk"], VISIT.PLAZA, 3.6)
 	_place("CoffeeCustomer", at(160.95, 118.18), "lemon", "phone", 0.62)
+	_visit("CoffeeCustomer", Vector2(154.65, 116.2), [&"greens"], VISIT.PLAZA, 9.5)
 	_place("FrontWindow", at(154.4, 127.48), "plum", "browse", PI)
 	_place("ProduceShopper", at(162.98, 144.26), "lemon", "compare", -1.56)
+	_visit("ProduceShopper", Vector2(159.20, 115.15), [&"fruit", &"cereal"], VISIT.SHOP, 6.8)
 	var fruit_cart := _place("ProduceCart", at(163.0, 136.10), "pool", "", -PI * 0.5)
 	attach_cart(fruit_cart, at(162.03, 136.10), PI * 0.5)
 	_patrol(fruit_cart, route([Vector2(163.0, 136.10), Vector2(154.0, 136.10)]), true)
 	_place("PantryBrowser", at(186.00, 143.83), "linen", "browse", -1.57)
+	_visit("PantryBrowser", Vector2(190.7, 116.3), [&"cereal", &"milk"], VISIT.SHOP, 15.5)
 	_place("BackShelfShopper", at(172.08, 151.09), "lavender", "compare", -1.57)
-	_patrol(
-		_place("CrossAisleShopper", at(181.54, 134.87), "plum", "", -PI * 0.5),
-		route([Vector2(181.54, 134.87), Vector2(170.50, 134.87)])
-	)
+	_place("CrossAisleShopper", at(181.54, 134.87), "plum", "", -PI * 0.5)
+	_visit("CrossAisleShopper", Vector2(181.7, 115.5), [&"bread"], VISIT.SHOP, 7.1)
+	var stocker := _place("PantryStocker", at(195.10, 139.85), "pine", "stock", -PI * 0.5)
+	stocker.actor.set_prop("box", Color("#ddaa72"))
+	_patrol(stocker, route([Vector2(195.10, 139.85), Vector2(195.10, 145.30)]))
 	_place("Cashier", at(179.73, 129.48), "pine", "stock", -PI * 0.5)
-	_place("CheckoutCustomer", at(177.04, 130.21), "lemon", "chat", 1.54)
-	var checkout := _place("CheckoutQueue", at(177.62, 132.75), "seafoam", "phone", PI)
-	attach_cart(checkout, at(177.30, 131.76), PI)
-	_place("LineCustomer", at(175.42, 132.41), "plum", "compare", 0.35)
-	var exit_walker := _place("BaggedGroceries", at(174.45, 127.72), "lavender", "", 1.42)
-	_patrol(exit_walker, route([Vector2(174.45, 127.72), Vector2(178.0, 126.38)]))
-	exit_walker.actor.set_prop("box", Color("#bb955c"))
+	_place("CheckoutCustomer", at(177.05, 133.80), "lemon", "chat", 1.54)
+	_visit(
+		"CheckoutCustomer", Vector2(185.85, 116.2), [&"greens", &"bread"], VISIT.TO_CHECKOUT, 2.4
+	)
+	var checkout := _place("CheckoutQueue", at(184.74, 132.75), "seafoam", "phone", PI)
+	attach_cart(checkout, at(184.74, 131.76), PI)
+	_place("LineCustomer", at(180.76, 132.41), "plum", "compare", 0.35)
+	_place("BaggedGroceries", at(176.15, 128.28), "lavender", "", -1.42)
+	_visit("BaggedGroceries", Vector2(176.8, 114.95), [&"milk"], VISIT.LEAVING, 0.0)
 
 
 func basket_to_cart() -> void:
@@ -87,7 +91,7 @@ func remember_exchange(
 	id: String, event: String, speaker: BaysideCastActor, opinion_of: String, change: int
 ) -> void:
 	var person := people[id]
-	var audible := person.actor.head().distance_to(speaker.head()) < 8.0
+	var audible := person.actor.hears(speaker.head(), 8.0)
 	person.awareness.register(event, false, audible)
 	person.awareness.remember(event, opinion_of, change)
 

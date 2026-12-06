@@ -1,0 +1,986 @@
+{
+  "blocks": {
+    "F1": {
+      "label": "Boardwalk shops & hotels",
+      "bounds": [
+        20,
+        24,
+        370,
+        186
+      ]
+    },
+    "F2": {
+      "label": "Harbor square & market",
+      "bounds": [
+        418,
+        24,
+        372,
+        186
+      ]
+    },
+    "F3": {
+      "label": "Waterfront park & boat services",
+      "bounds": [
+        818,
+        24,
+        362,
+        186
+      ]
+    },
+    "F4": {
+      "label": "Ferry terminal",
+      "bounds": [
+        1208,
+        24,
+        372,
+        186
+      ]
+    },
+    "D1": {
+      "label": "West commercial quarter",
+      "bounds": [
+        20,
+        238,
+        370,
+        252
+      ]
+    },
+    "D2": {
+      "label": "Civic center",
+      "bounds": [
+        418,
+        238,
+        372,
+        252
+      ]
+    },
+    "D3": {
+      "label": "East commercial quarter",
+      "bounds": [
+        818,
+        238,
+        362,
+        252
+      ]
+    },
+    "D4": {
+      "label": "Service & logistics district",
+      "bounds": [
+        1208,
+        238,
+        372,
+        252
+      ]
+    },
+    "M1": {
+      "label": "Southwest housing",
+      "bounds": [
+        20,
+        518,
+        370,
+        292
+      ]
+    },
+    "M2": {
+      "label": "South-central housing",
+      "bounds": [
+        418,
+        518,
+        372,
+        292
+      ]
+    },
+    "M3": {
+      "label": "Public recreation center",
+      "bounds": [
+        818,
+        518,
+        362,
+        292
+      ]
+    },
+    "M4": {
+      "label": "Festival practice fields",
+      "bounds": [
+        1208,
+        518,
+        372,
+        292
+      ]
+    },
+    "N1": {
+      "label": "Northwest housing",
+      "bounds": [
+        20,
+        834,
+        370,
+        346
+      ]
+    },
+    "N2": {
+      "label": "North-central housing",
+      "bounds": [
+        418,
+        834,
+        372,
+        346
+      ]
+    },
+    "N3": {
+      "label": "Athletics & training grounds",
+      "bounds": [
+        818,
+        834,
+        362,
+        346
+      ]
+    },
+    "N4": {
+      "label": "Friendship Cup stadium",
+      "bounds": [
+        1208,
+        834,
+        372,
+        346
+      ]
+    }
+  },
+  "features": {
+    "B01": {
+      "label": "Bev’s café",
+      "block": "F1",
+      "bounds": [
+        40,
+        40,
+        36,
+        34
+      ],
+      "height": 8
+    },
+    "B02": {
+      "label": "Boardwalk retail / restaurant",
+      "block": "F1",
+      "bounds": [
+        90,
+        40,
+        34,
+        40
+      ],
+      "height": 9
+    },
+    "B03": {
+      "label": "Boardwalk retail / restaurant",
+      "block": "F1",
+      "bounds": [
+        138,
+        40,
+        34,
+        40
+      ],
+      "height": 9
+    },
+    "B04": {
+      "label": "Boardwalk retail / restaurant",
+      "block": "F1",
+      "bounds": [
+        186,
+        40,
+        34,
+        40
+      ],
+      "height": 9
+    },
+    "B05": {
+      "label": "Boardwalk retail / restaurant",
+      "block": "F1",
+      "bounds": [
+        234,
+        40,
+        34,
+        40
+      ],
+      "height": 9
+    },
+    "B06": {
+      "label": "Boardwalk retail / restaurant",
+      "block": "F1",
+      "bounds": [
+        282,
+        40,
+        34,
+        40
+      ],
+      "height": 9
+    },
+    "B07": {
+      "label": "Boardwalk retail / restaurant",
+      "block": "F1",
+      "bounds": [
+        330,
+        40,
+        34,
+        40
+      ],
+      "height": 9
+    },
+    "B08": {
+      "label": "Café outdoor terrace",
+      "block": "F1",
+      "bounds": [
+        40,
+        26,
+        36,
+        13
+      ],
+      "height": 0
+    },
+    "B09": {
+      "label": "Waterfront hotel",
+      "block": "F1",
+      "bounds": [
+        255,
+        110,
+        110,
+        84
+      ],
+      "height": 16
+    },
+    "B10": {
+      "label": "Shop loading court",
+      "block": "F1",
+      "bounds": [
+        40,
+        86,
+        200,
+        18
+      ],
+      "height": 0
+    },
+    "B11": {
+      "label": "Boardwalk visitor parking",
+      "block": "F1",
+      "bounds": [
+        40,
+        112,
+        200,
+        78
+      ],
+      "height": 0
+    },
+    "B12": {
+      "label": "West parking access",
+      "block": "F1",
+      "bounds": [
+        20,
+        144,
+        20,
+        8
+      ],
+      "height": 0
+    },
+    "B13": {
+      "label": "Hotel forecourt",
+      "block": "F1",
+      "bounds": [
+        255,
+        86,
+        110,
+        24
+      ],
+      "height": 0
+    },
+    "B14": {
+      "label": "Loading access",
+      "block": "F1",
+      "bounds": [
+        20,
+        90,
+        20,
+        8
+      ],
+      "height": 0
+    },
+    "B15": {
+      "label": "Hotel forecourt access",
+      "block": "F1",
+      "bounds": [
+        365,
+        94,
+        25,
+        8
+      ],
+      "height": 0
+    },
+    "P01": {
+      "label": "Harbor square / fountain plaza",
+      "block": "F2",
+      "bounds": [
+        438,
+        40,
+        180,
+        112
+      ],
+      "height": 0
+    },
+    "P02": {
+      "label": "Waterfront market hall",
+      "block": "F2",
+      "bounds": [
+        640,
+        46,
+        130,
+        70
+      ],
+      "height": 12
+    },
+    "P03": {
+      "label": "Visitor center",
+      "block": "F2",
+      "bounds": [
+        640,
+        136,
+        70,
+        56
+      ],
+      "height": 9
+    },
+    "P04": {
+      "label": "Market garden",
+      "block": "F2",
+      "bounds": [
+        722,
+        136,
+        48,
+        56
+      ],
+      "height": 0
+    },
+    "P05": {
+      "label": "Harbor square north lawn",
+      "block": "F2",
+      "bounds": [
+        438,
+        164,
+        180,
+        34
+      ],
+      "height": 0
+    },
+    "W01": {
+      "label": "Waterfront park",
+      "block": "F3",
+      "bounds": [
+        838,
+        38,
+        200,
+        158
+      ],
+      "height": 0
+    },
+    "W02": {
+      "label": "Boat service building",
+      "block": "F3",
+      "bounds": [
+        1058,
+        48,
+        102,
+        60
+      ],
+      "height": 9
+    },
+    "W03": {
+      "label": "Boat service yard",
+      "block": "F3",
+      "bounds": [
+        1058,
+        120,
+        102,
+        70
+      ],
+      "height": 0
+    },
+    "W04": {
+      "label": "Boat yard access",
+      "block": "F3",
+      "bounds": [
+        1160,
+        150,
+        20,
+        8
+      ],
+      "height": 0
+    },
+    "T01": {
+      "label": "Passenger ferry terminal",
+      "block": "F4",
+      "bounds": [
+        1260,
+        45,
+        150,
+        60
+      ],
+      "height": 12
+    },
+    "T02": {
+      "label": "Terminal arrivals plaza",
+      "block": "F4",
+      "bounds": [
+        1260,
+        24,
+        150,
+        21
+      ],
+      "height": 0
+    },
+    "T03": {
+      "label": "Terminal parking",
+      "block": "F4",
+      "bounds": [
+        1228,
+        120,
+        222,
+        80
+      ],
+      "height": 0
+    },
+    "T04": {
+      "label": "Terminal parking access",
+      "block": "F4",
+      "bounds": [
+        1208,
+        154,
+        20,
+        8
+      ],
+      "height": 0
+    },
+    "T05": {
+      "label": "Bus forecourt / circulation",
+      "block": "F4",
+      "bounds": [
+        1460,
+        40,
+        100,
+        160
+      ],
+      "height": 0
+    },
+    "T06": {
+      "label": "Bus access",
+      "block": "F4",
+      "bounds": [
+        1560,
+        154,
+        20,
+        8
+      ],
+      "height": 0
+    },
+    "T07": {
+      "label": "Terminal east pedestrian court",
+      "block": "F4",
+      "bounds": [
+        1410,
+        45,
+        40,
+        60
+      ],
+      "height": 0
+    },
+    "C01": {
+      "label": "Bayside town hall",
+      "block": "D2",
+      "bounds": [
+        455,
+        390,
+        80,
+        66
+      ],
+      "height": 15
+    },
+    "C02": {
+      "label": "Civic square",
+      "block": "D2",
+      "bounds": [
+        438,
+        260,
+        180,
+        112
+      ],
+      "height": 0
+    },
+    "C03": {
+      "label": "Public library",
+      "block": "D2",
+      "bounds": [
+        650,
+        388,
+        120,
+        78
+      ],
+      "height": 14
+    },
+    "C04": {
+      "label": "Press / event annex",
+      "block": "D2",
+      "bounds": [
+        645,
+        260,
+        120,
+        72
+      ],
+      "height": 12
+    },
+    "C05": {
+      "label": "Civic visitor parking",
+      "block": "D2",
+      "bounds": [
+        640,
+        338,
+        130,
+        42
+      ],
+      "height": 0
+    },
+    "C06": {
+      "label": "Civic parking access",
+      "block": "D2",
+      "bounds": [
+        770,
+        349,
+        20,
+        8
+      ],
+      "height": 0
+    },
+    "C07": {
+      "label": "Town hall approach",
+      "block": "D2",
+      "bounds": [
+        455,
+        372,
+        80,
+        18
+      ],
+      "height": 0
+    },
+    "C08": {
+      "label": "Library public garden",
+      "block": "D2",
+      "bounds": [
+        550,
+        390,
+        82,
+        76
+      ],
+      "height": 0
+    },
+    "L01": {
+      "label": "Service / logistics warehouse",
+      "block": "D4",
+      "bounds": [
+        1228,
+        260,
+        130,
+        70
+      ],
+      "height": 11
+    },
+    "L02": {
+      "label": "Service / logistics warehouse",
+      "block": "D4",
+      "bounds": [
+        1420,
+        260,
+        140,
+        70
+      ],
+      "height": 11
+    },
+    "L03": {
+      "label": "Service / logistics warehouse",
+      "block": "D4",
+      "bounds": [
+        1228,
+        390,
+        130,
+        70
+      ],
+      "height": 11
+    },
+    "L04": {
+      "label": "Service / logistics warehouse",
+      "block": "D4",
+      "bounds": [
+        1420,
+        390,
+        140,
+        70
+      ],
+      "height": 11
+    },
+    "L05": {
+      "label": "Service cross street",
+      "block": "D4",
+      "bounds": [
+        1208,
+        348,
+        372,
+        24
+      ],
+      "height": 0
+    },
+    "L06": {
+      "label": "Service north connector",
+      "block": "D4",
+      "bounds": [
+        1372,
+        372,
+        28,
+        118
+      ],
+      "height": 0
+    },
+    "L07": {
+      "label": "Service south connector",
+      "block": "D4",
+      "bounds": [
+        1372,
+        238,
+        28,
+        110
+      ],
+      "height": 0
+    },
+    "L08": {
+      "label": "South loading apron",
+      "block": "D4",
+      "bounds": [
+        1228,
+        330,
+        130,
+        18
+      ],
+      "height": 0
+    },
+    "L09": {
+      "label": "North loading apron",
+      "block": "D4",
+      "bounds": [
+        1228,
+        372,
+        130,
+        18
+      ],
+      "height": 0
+    },
+    "L10": {
+      "label": "South loading apron",
+      "block": "D4",
+      "bounds": [
+        1420,
+        330,
+        140,
+        18
+      ],
+      "height": 0
+    },
+    "L11": {
+      "label": "North loading apron",
+      "block": "D4",
+      "bounds": [
+        1420,
+        372,
+        140,
+        18
+      ],
+      "height": 0
+    },
+    "R01": {
+      "label": "Indoor recreation center",
+      "block": "M3",
+      "bounds": [
+        842,
+        542,
+        96,
+        68
+      ],
+      "height": 14
+    },
+    "R02": {
+      "label": "Aquatics center",
+      "block": "M3",
+      "bounds": [
+        960,
+        542,
+        110,
+        80
+      ],
+      "height": 13
+    },
+    "R03": {
+      "label": "Recreation parking",
+      "block": "M3",
+      "bounds": [
+        1082,
+        542,
+        80,
+        80
+      ],
+      "height": 0
+    },
+    "R04": {
+      "label": "Recreation parking access",
+      "block": "M3",
+      "bounds": [
+        1162,
+        576,
+        18,
+        8
+      ],
+      "height": 0
+    },
+    "R05": {
+      "label": "Eight tennis courts",
+      "block": "M3",
+      "bounds": [
+        842,
+        640,
+        80,
+        76
+      ],
+      "height": 0
+    },
+    "R06": {
+      "label": "Four outdoor basketball courts",
+      "block": "M3",
+      "bounds": [
+        944,
+        650,
+        72,
+        44
+      ],
+      "height": 0
+    },
+    "R07": {
+      "label": "Festival / picnic lawn",
+      "block": "M3",
+      "bounds": [
+        1030,
+        640,
+        130,
+        138
+      ],
+      "height": 0
+    },
+    "R08": {
+      "label": "Recreation approach plaza",
+      "block": "M3",
+      "bounds": [
+        842,
+        624,
+        228,
+        12
+      ],
+      "height": 0
+    },
+    "R09": {
+      "label": "Clubhouse / changing rooms",
+      "block": "M3",
+      "bounds": [
+        842,
+        740,
+        80,
+        42
+      ],
+      "height": 8
+    },
+    "R10": {
+      "label": "Skate / multipurpose park",
+      "block": "M3",
+      "bounds": [
+        944,
+        720,
+        72,
+        62
+      ],
+      "height": 0
+    },
+    "E01": {
+      "label": "Festival practice pitch",
+      "block": "M4",
+      "bounds": [
+        1230,
+        550,
+        120,
+        82
+      ],
+      "height": 0
+    },
+    "E02": {
+      "label": "Festival practice pitch",
+      "block": "M4",
+      "bounds": [
+        1380,
+        550,
+        120,
+        82
+      ],
+      "height": 0
+    },
+    "E03": {
+      "label": "Event parking",
+      "block": "M4",
+      "bounds": [
+        1230,
+        676,
+        240,
+        104
+      ],
+      "height": 0
+    },
+    "E04": {
+      "label": "Event parking access",
+      "block": "M4",
+      "bounds": [
+        1208,
+        724,
+        22,
+        8
+      ],
+      "height": 0
+    },
+    "E05": {
+      "label": "Festival operations building",
+      "block": "M4",
+      "bounds": [
+        1490,
+        665,
+        70,
+        120
+      ],
+      "height": 10
+    },
+    "E06": {
+      "label": "Festival assembly plaza",
+      "block": "M4",
+      "bounds": [
+        1230,
+        642,
+        250,
+        24
+      ],
+      "height": 0
+    },
+    "E07": {
+      "label": "Training / medical pavilion",
+      "block": "M4",
+      "bounds": [
+        1520,
+        550,
+        40,
+        82
+      ],
+      "height": 7
+    },
+    "E08": {
+      "label": "Festival operations access",
+      "block": "M4",
+      "bounds": [
+        1560,
+        740,
+        20,
+        8
+      ],
+      "height": 0
+    },
+    "A01": {
+      "label": "Community athletics track grounds",
+      "block": "N3",
+      "bounds": [
+        846,
+        868,
+        306,
+        182
+      ],
+      "height": 0
+    },
+    "A02": {
+      "label": "Training pitch west",
+      "block": "N3",
+      "bounds": [
+        842,
+        1070,
+        120,
+        82
+      ],
+      "height": 0
+    },
+    "A03": {
+      "label": "Training pitch east",
+      "block": "N3",
+      "bounds": [
+        1032,
+        1070,
+        120,
+        82
+      ],
+      "height": 0
+    },
+    "A04": {
+      "label": "Athletics changing rooms",
+      "block": "N3",
+      "bounds": [
+        966,
+        1070,
+        62,
+        82
+      ],
+      "height": 8
+    },
+    "S01": {
+      "label": "Friendship Cup stadium",
+      "block": "N4",
+      "bounds": [
+        1264,
+        890,
+        260,
+        200
+      ],
+      "height": 34
+    },
+    "S02": {
+      "label": "Stadium entry plaza",
+      "block": "N4",
+      "bounds": [
+        1240,
+        850,
+        310,
+        34
+      ],
+      "height": 0
+    },
+    "S03": {
+      "label": "Stadium north service court",
+      "block": "N4",
+      "bounds": [
+        1240,
+        1100,
+        310,
+        60
+      ],
+      "height": 0
+    },
+    "S04": {
+      "label": "Service court east access",
+      "block": "N4",
+      "bounds": [
+        1550,
+        1120,
+        30,
+        8
+      ],
+      "height": 0
+    }
+  }
+}

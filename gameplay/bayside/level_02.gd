@@ -2,7 +2,7 @@ class_name BaysideSecondTake
 extends BaysideTake
 
 enum Phase {
-	FIND_DEX,
+	OPENING,
 	INTRO,
 	ENTRY,
 	CEREAL,
@@ -36,12 +36,14 @@ const OWNERS := ["cal", "ricky", "mara"]
 const SUPPORT := [
 	["cal", "ricky"], ["ricky", "tariq"], ["ricky", "mara", "leila", "guard", "manager", "tariq"]
 ]
-const USEFUL_CLIP := 2.0
-const PAN_GRACE := 0.82
+const LOCATIONS := {
+	Phase.ENTRY: "Cereal aisle",
+	Phase.TO_PANTRY: "Pantry aisle",
+	Phase.TO_PRODUCE: "Produce department",
+	Phase.EXIT: "Store exit",
+}
 
-var phase := Phase.FIND_DEX
-var footage := PackedFloat32Array([0.0, 0.0, 0.0])
-var exit_footage := 0.0
+var phase := Phase.OPENING
 
 var _ricky: BaysideCastActor
 var _guard: BaysideCastActor
@@ -50,16 +52,12 @@ var _radio: AudioStreamPlayer3D
 var _store: BaysideReturningShoppers
 var _arrivals: Dictionary[String, BaysideCastActor] = {}
 var _age := 0.0
-var _called := false
-var _staging := 0.0
 var _chapter := 0
 var _scene_started := false
 var _cart_home := Vector3.ZERO
 var _return := ReturnCart.NONE
 var _grip_age := 0.0
 var _cart_stalled := 0.0
-var _pan_grace := 0.0
-var _hint_until := 0.0
 var _escort := false
 
 
@@ -86,25 +84,8 @@ func prepare_player(player: Cameraman) -> void:
 	_player.camera.fov = 58.0
 
 
-func take_summary() -> String:
-	var captured := 0
-	for seconds in footage:
-		if seconds >= USEFUL_CLIP:
-			captured += 1
-	var walkout_seconds := floori(exit_footage)
-	var unit := "second" if walkout_seconds == 1 else "seconds"
-	return (
-		"%d of 3 encounters captured\n%d %s on Dex during the walkout"
-		% [captured, walkout_seconds, unit]
-	)
-
-
-func _physics_process(delta: float) -> void:
-	if not _roll or phase == Phase.FINISHED:
-		return
+func _advance_story(delta: float) -> void:
 	_age += delta
-	if not _advance_store(delta):
-		return
 	_update_arrivals()
 	_restore_cart(delta)
 	if _shove.advance(delta):
@@ -112,10 +93,11 @@ func _physics_process(delta: float) -> void:
 	_dialogue.advance(delta)
 
 	match phase:
-		Phase.FIND_DEX:
-			_find_dex(delta)
+		Phase.OPENING:
+			if _intro_ready(delta, _age, "find"):
+				_switch(Phase.INTRO)
+				_dialogue.play("intro")
 		Phase.INTRO:
-			framing_changed.emit(_dex_visible() and _framing.steady())
 			if _dialogue.scene.is_empty():
 				_begin_walk(Phase.ENTRY, $Routes/ToCereal, 2.04, 0)
 		Phase.ENTRY, Phase.TO_PANTRY, Phase.TO_PRODUCE, Phase.EXIT:
@@ -125,17 +107,7 @@ func _physics_process(delta: float) -> void:
 		Phase.SECURITY, Phase.MANAGER:
 			_investigation(delta)
 		Phase.OUTRO:
-			_outro(delta)
-
-
-func _find_dex(delta: float) -> void:
-	if _hold_opening_shot(delta, 0.62) and _dialogue.scene.is_empty() and _called:
-		_switch(Phase.INTRO)
-		_dialogue.play("intro")
-		_hide_guidance()
-	elif not _called and _age >= 0.20:
-		_called = true
-		_dialogue.play("find")
+			_outro()
 
 
 func _begin_walk(next: Phase, marks: Node3D, pace: float, encounter := -1) -> void:
@@ -147,29 +119,13 @@ func _begin_walk(next: Phase, marks: Node3D, pace: float, encounter := -1) -> vo
 
 
 func _follow_dex(delta: float) -> void:
-	var waiting := _waiting_for_camera(10.4 if phase == Phase.EXIT else FOLLOW_RANGE)
-	var dex_usable := _update_focus(delta)
-	var objective := ""
-	match phase:
-		Phase.ENTRY:
-			objective = "Follow Dex inside."
-			waiting = waiting or _age < 2.35
-		Phase.TO_PANTRY:
-			objective = "Follow Dex to pantry."
-		Phase.TO_PRODUCE:
-			objective = "Follow Dex to produce."
-		Phase.EXIT:
-			objective = "Keep Dex in frame through the checkout lanes."
-			_walkout_blocking()
-			if dex_usable and _dex.walking() and not waiting:
-				exit_footage += delta
-	var detail := _look_hint(_dex) if waiting and _age > 2.4 else ""
-	direction_changed.emit(objective, detail, -1.0)
-	if waiting:
+	if phase == Phase.ENTRY and _age < 2.35:
 		_dex.stand()
-		if _age > 2.4 and _dialogue.scene.is_empty():
-			_dex.look_at_node(_player.camera)
 		return
+	if phase == Phase.EXIT:
+		_walkout_blocking()
+		if _escort and not _dialogue.scene.is_empty():
+			_record_highlight("produce", Highlight.PRANK, [_dex, _ricky, _guard], delta)
 	if _dex.walking():
 		if _dialogue.scene.is_empty() and fposmod(_age, 6.2) < 0.90:
 			_dex.look_at_node(_player.camera)
@@ -194,7 +150,6 @@ func _stage_prank(index: int, next: Phase) -> void:
 	_switch(next)
 	_chapter = index
 	_cart = _shoppers.encounters[index].cart
-	_cart_home = _cart.position
 	_dex.face(_cart.center())
 	_dex.look_at_node(_cart.grip)
 	_dex.mood("plain")
@@ -204,29 +159,18 @@ func _stage_prank(index: int, next: Phase) -> void:
 func _play_prank(delta: float) -> void:
 	_dex.advance_walk(delta)
 	if not _scene_started:
-		var distance := _player.position.distance_to(_dex.position)
-		var ready := distance >= 0.95 and distance < 8.2 and _dex_visible()
-		_staging = move_toward(_staging, 0.41 if ready else 0.0, delta)
 		var supporting_ready := true
 		match phase:
 			Phase.CEREAL:
 				supporting_ready = _dialogue.flags.get("ricky_browsing", false)
 			Phase.FRIENDSHIP:
 				supporting_ready = _dialogue.flags.get("ricky_at_cart", false)
-		framing_changed.emit(ready)
-		var detail := _look_hint(_dex)
-		if distance < 0.95:
-			detail = "Take a step back."
-		elif distance < 8.2 and not _framing.unobstructed(_dex.head(), _dex.get_rid()):
-			detail = "Step sideways for a clear view."
-		direction_changed.emit("Get Dex in the shot.", "" if ready else detail, -1.0)
-		if supporting_ready and _staging >= 0.32:
+		if supporting_ready and _age >= 0.32:
 			_scene_started = true
 			_dialogue.play(CHAPTERS[_chapter])
-			_hide_guidance()
 		return
-	_score_encounter(delta)
 	if not _dialogue.scene.is_empty():
+		_record_prank(CHAPTERS[_chapter], SUPPORT[_chapter], delta)
 		return
 	match phase:
 		Phase.CEREAL:
@@ -240,8 +184,8 @@ func _play_prank(delta: float) -> void:
 
 func _investigation(delta: float) -> void:
 	_dex.advance_walk(delta)
-	_score_encounter(delta)
 	if not _dialogue.scene.is_empty():
+		_record_prank("produce", SUPPORT[2], delta)
 		return
 	if phase == Phase.SECURITY:
 		_switch(Phase.MANAGER)
@@ -251,48 +195,13 @@ func _investigation(delta: float) -> void:
 		_dialogue.play("exit")
 
 
-func _update_focus(delta: float) -> bool:
-	var good := _dex_visible() and _framing.steady()
-	_pan_grace = PAN_GRACE if good else maxf(0.0, _pan_grace - delta)
-	framing_changed.emit(good or _pan_grace > 0.0)
-	return good
-
-
-func _score_encounter(delta: float) -> void:
-	if _update_focus(delta):
-		footage[_chapter] += delta * (1.0 if _support_in_frame() else 0.62)
-	if _hint_until > 0.0 and _age >= _hint_until:
-		_hint_until = 0.0
-		_hide_guidance()
-
-
-func _support_in_frame() -> bool:
-	for id: String in SUPPORT[_chapter]:
-		var person := _actor(id)
-		if person.position.distance_squared_to(_dex.position) < 25.0 and _actor_visible(person):
-			return true
-	return _framing.object(_cart.center(), _cart.get_rid())
-
-
-func _outro(delta: float) -> void:
-	_update_focus(delta)
+func _outro() -> void:
 	if not _scene_started:
+		_scene_started = true
 		_dex.look_at_node(_player.camera)
-		_dex.face(_player.position, minf(1.0, delta * 4.2))
-		var nearby := (
-			_player.position.z > -119.7 and _player.position.distance_to(_dex.position) < 8.0
-		)
-		if nearby:
-			direction_changed.emit(
-				"Film Dex's outro.", _look_hint(_dex) if not _dex_visible() else "", -1.0
-			)
-		else:
-			direction_changed.emit("Stay with Dex on the plaza.", "", -1.0)
-		if nearby and (_dex_visible() or _age > 4.5):
-			_scene_started = true
-			_dialogue.play("outro")
-			_hide_guidance()
+		_dialogue.play("outro")
 	elif _dialogue.scene.is_empty():
+		_roll = false
 		_switch(Phase.FINISHED)
 		succeeded.emit()
 
@@ -300,6 +209,7 @@ func _outro(delta: float) -> void:
 func _cue(id: String) -> void:
 	match id:
 		"introduce_ricky":
+			_audio.connect_prankster(_ricky)
 			_arrive("ricky_introduced", _ricky, [Vector2(179.95, 118.00)], 1.75)
 		"ricky_enters":
 			_ricky.character_face(&"")
@@ -318,8 +228,6 @@ func _cue(id: String) -> void:
 			)
 		"push":
 			_shove.begin(_dex, _cart)
-		"shove_cereal":
-			_react_to_cart("cal", Vector2(173.90, 143.64))
 		"ricky_cereal_turn":
 			_ricky.route(_path([Vector2(173.91, 141.69)]), 1.48)
 			_ricky.look_at_node(_actor("cal"))
@@ -327,8 +235,10 @@ func _cue(id: String) -> void:
 			_opinion("cal", "helped_cal", _ricky, "ricky", 2)
 		"cal_uncomfortable":
 			_opinion("cal", "lectured_cal", _ricky, "ricky", -3)
-			_shoppers.story_state("cal", ATTENTION.CONFUSED)
-			_actor("cal").route(_path([Vector2(172.3, 143.46)]), 1.05)
+			_shoppers.story_state("cal", ATTENTION.RETRIEVING)
+			var cal := _actor("cal")
+			cal.look_at_node(_cart.grip)
+			cal.route(_path([Vector2(172.3, 143.46)]), 1.05)
 		"start_pantry_walk":
 			_begin_walk(Phase.TO_PANTRY, $Routes/ToPantry, 2.08, 1)
 		"cal_collects":
@@ -338,15 +248,13 @@ func _cue(id: String) -> void:
 				"ricky_at_cart",
 				_ricky,
 				[
-					Vector2(173.28, 148.5),
+					Vector2(174.06, 148.68),
 					Vector2(173.57, 149.76),
 					Vector2(182.87, 149.76),
 					Vector2(182.85, 145.10)
 				],
 				2.40
 			)
-		"shove_pantry":
-			_react_to_cart("ricky", Vector2(181.57, 143.89))
 		"tariq_agrees":
 			_opinion("tariq", "first_agreement", _ricky, "ricky", 2)
 		"ricky_claims_friend":
@@ -366,18 +274,24 @@ func _cue(id: String) -> void:
 		"tariq_leaves":
 			_shoppers.retrieve(
 				"tariq",
-				_path([Vector2(183.12, 136.8), Vector2(182.97, 135.62), Vector2(173.45, 135.30)])
+				_path(
+					[
+						Vector2(183.12, 136.8),
+						Vector2(182.97, 134.72),
+						Vector2(174.25, 134.45),
+						Vector2(172.42, 133.22)
+					]
+				)
 			)
 		"ricky_corner":
 			var customer := _actor("aisle_customer")
+			customer.return_to_mark_on_push = true
 			customer.look_at_node(_ricky)
 			customer.gesture("shake", 1.6)
 		"call_security":
 			_call_security()
 		"ricky_heads_to_produce":
 			_ricky.route(_path([Vector2(168.66, 135.20), Vector2(168.65, 143.21)]), 1.97)
-		"shove_produce":
-			_react_to_cart("mara", Vector2(166.66, 141.71))
 		"ricky_produce_enters":
 			_arrive("ricky_at_produce", _ricky, [Vector2(167.82, 142.52)], 1.61)
 		"return_cart":
@@ -413,14 +327,15 @@ func _cue(id: String) -> void:
 		"hold_ricky_back":
 			_ricky.route(_path([Vector2(168.12, 142.22)]), 1.10)
 		"camera_question":
-			_hint_until = _age + 4.7
-			direction_changed.emit("Keep Dex in the shot as others speak.", "", -1.0)
 			_dex.look_at_node(_player.camera)
 			_dex.gesture("smirk", 2.7)
+			_guard.attend_to(_player.camera, 0.39, 0.16)
 		"tariq_hears":
 			_recall_tariq()
 		"tariq_confirms":
 			_opinion("guard", "heard_tariq_statement", _actor("tariq"), "ricky", -1)
+			_dex.look_at_node(_player.camera)
+			_dex.gesture("smirk", 1.6)
 		"guard_orders_out":
 			_guard.mood("firm")
 			_guard.face(_ricky.position, 0.85)
@@ -438,23 +353,32 @@ func _cue(id: String) -> void:
 
 
 func _on_cart_contact() -> void:
+	_cart_home = _cart.position
 	var owner_id: String = OWNERS[_chapter]
+	_escalation.authored_prank(owner_id, _cart.center())
 	var notice: String = CHAPTERS[_chapter] + "_cart"
 	_shoppers.disturb(notice, _cart.center(), 8.8, _cart.get_rid())
 	var memory := _store.people[owner_id].awareness
 	memory.register(notice, true, true)
 	memory.remember(notice, "dex", -2)
-	_dialogue.flags["cart_contact"] = true
+	_dialogue.mark("cart_contact")
 	if _chapter == 1:
 		_dialogue.flags["tariq_saw_cart"] = _store.witnessed("tariq", notice)
+	match _chapter:
+		0:
+			_react_to_cart(owner_id, Vector2(173.90, 143.64), "alert")
+		1:
+			_react_to_cart(owner_id, Vector2(181.57, 143.89), "offended")
+		2:
+			_react_to_cart(owner_id, Vector2(166.66, 141.71), "irritated")
+			_actor("leila").attend_to(_cart.grip, 0.25, 0.13)
 
 
-func _react_to_cart(id: String, side_step: Vector2) -> void:
+func _react_to_cart(id: String, side_step: Vector2, tone: String) -> void:
 	_shoppers.story_state(id, ATTENTION.CONFRONTING)
 	var owner := _actor(id)
-	owner.look_at_node(_cart.grip)
-	owner.face(_cart.center(), 0.69)
-	owner.mood("irritated")
+	owner.attend_to(_cart.grip, 0.50, 0.035)
+	owner.mood(tone)
 	_dex.route(_path([side_step]), 1.72)
 
 
@@ -525,6 +449,32 @@ func _finish_return() -> void:
 	_dialogue.flags["cart_restored"] = _cart.position.distance_to(_cart_home) < 0.15
 	_dialogue.flags["cart_return_done"] = true
 	_dex.route(_path([Vector2(166.67, 140.78)]), 1.05)
+
+
+func _crew() -> Array[BaysideCastActor]:
+	return [_dex, _ricky]
+
+
+func _story_can_pause() -> bool:
+	return _return == ReturnCart.NONE and super._story_can_pause()
+
+
+func _story_ending() -> bool:
+	return phase >= Phase.OUTRO
+
+
+func _story_security_present() -> bool:
+	return phase >= Phase.SECURITY or _dialogue.flags.has("guard_arrived")
+
+
+func _story_phase() -> String:
+	return Phase.keys()[phase]
+
+
+func _cancel_story() -> void:
+	_return = ReturnCart.NONE
+	_arrivals.clear()
+	super._cancel_story()
 
 
 func _arrive(flag: String, cast: BaysideCastActor, points: Array[Vector2], pace: float) -> void:
@@ -611,7 +561,9 @@ func _after_line(line: Dictionary, performer: BaysideCastActor) -> void:
 	if performer == _ricky:
 		_ricky.character_face(StringName(line.get("face", "")))
 	if line["tone"] == "raised":
-		_shoppers.disturb("raised_" + String(line["id"]), performer.head(), 8.0)
+		_shoppers.disturb(
+			"raised_" + String(line["id"]), performer.head(), 8.0, performer.get_rid()
+		)
 	if performer == _guard and _store.people["guard"].awareness.attitude("ricky") <= -3:
 		if performer.aim_node == _ricky and line["tone"] != "deadpan":
 			performer.mood("firm")
@@ -627,13 +579,8 @@ func _direct_look(performer: BaysideCastActor, target: String) -> void:
 			super._direct_look(performer, target)
 
 
-func _hide_guidance() -> void:
-	direction_changed.emit("", "", -1.0)
-
-
 func _switch(next: Phase) -> void:
 	phase = next
 	_age = 0.0
-	_staging = 0.0
 	_scene_started = false
-	_hint_until = 0.0
+	direction_changed.emit(LOCATIONS.get(next, ""), "", -1.0)

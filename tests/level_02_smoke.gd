@@ -6,6 +6,9 @@ const Phase := BaysideSecondTake.Phase
 var _world: BaysideSecondTake
 var _player: Cameraman
 var _lines: Array[String] = []
+var _line_times: Dictionary[String, float] = {}
+var _cuts: Array[String] = []
+var _edits: Array[String] = []
 var _overlap := 0
 var _look_down := false
 var _capture_dir := ""
@@ -31,20 +34,27 @@ func _ready() -> void:
 	_press("Scenario02")
 	_connect_take()
 	assert(_world.scenario.title == "I'm on Your Side, Bro")
-	assert(_player.camera.is_current() and _world.phase == Phase.FIND_DEX)
+	assert(_player.camera.is_current() and _world.phase == Phase.OPENING)
+	assert(_world._audio._pickups.size() == 1)
+	for actor: BaysideCastActor in [_world._dex, _world._ricky, _world._guard, _world._manager]:
+		assert(actor.listener.get_parent() == actor and not actor.listener.is_current())
 	assert(_world._actor("manager")._npc.look == BaysideShoppers.MANAGER_LOOK)
 	assert(_world._actor("cal")._npc.look.parts[&"hair"] == &"quiff")
 	assert(_world._actor("leila")._npc.look.parts[&"accessory"] == &"round_glasses")
-	_aim(_world._ricky.position + Vector3.UP)
+	_aim(_player.camera.global_position + Vector3.DOWN)
 	await _line("l2_rolling")
-	await _seconds(1.9)
-	assert(_world.phase == Phase.FIND_DEX)
-	_aim(_world._dex.chest())
 	await _line("l2_same_store", 18.0)
+	assert(_world.phase == Phase.INTRO and _world._actor_quality(_world._dex) == 0.0)
+	_aim(_world._dex.chest())
 	await _seconds(0.42)
 	_assert_store_gesture()
 	await _capture("00-store-gesture")
 	await _line("l2_community", 31.0)
+	assert(_world._audio._pickups.size() == 2)
+	var ricky_pickup := _world._audio._pickups[1]
+	assert(ricky_pickup.source == _world._ricky.listener)
+	assert(ricky_pickup.viewport.audio_listener_enable_3d and ricky_pickup.listener.is_current())
+	assert(_player.listener.is_current())
 	await _seconds(0.53)
 	assert(_world._ricky._face_weights.get(&"deadpan", 0.0) > 0.4)
 	assert(_world._ricky.basket != null)
@@ -69,6 +79,8 @@ func _ready() -> void:
 	_aim(_world._dex.chest())
 	await _line("l2_cereal_thanks", 34.0)
 	assert(cal_cart.position.distance_to(home) > 1.0)
+	var reaction := _line_times["l2_cereal_hey"] - float(_world._dialogue._beats["cart_contact"])
+	assert(reaction > 0.13 and reaction < 0.29, "Cal reacts as the cart moves.")
 	assert(_attitude("cal", "dex") == -2 and _attitude("cal", "ricky") == 2)
 	await _capture("02-cereal")
 	await _line("l2_cereal_breakfast")
@@ -91,11 +103,11 @@ func _ready() -> void:
 	_aim(_world._dex.chest())
 	await _line("l2_friend_hey", 19.0)
 	await _seconds(0.48)
-	assert(_world._pan_grace > 0.0)
 	_aim_only_at_ricky()
-	var recorded := _world.footage[1]
+	var recorded := _world._highlights.seconds_for("friendship")
 	await _seconds(1.10)
-	assert(is_equal_approx(_world.footage[1], recorded))
+	var ricky_clip := _world._highlights.seconds_for("friendship")
+	assert(ricky_clip > recorded + 0.4, "Ricky earns views while Dex is out of frame.")
 	await _capture("03-ricky-only")
 	_aim(_player.camera.global_position + Vector3.DOWN * 3.0)
 	await _line("l2_friend_finally", 24.0)
@@ -112,7 +124,7 @@ func _ready() -> void:
 			BaysideShoppers.at(183.24, 144.28)
 		)
 	)
-	assert(_world.footage[1] < 2.0, "Footage without Dex must not count as an encounter.")
+	assert(is_equal_approx(_world._highlights.seconds_for("friendship"), ricky_clip))
 	await _wait_phase(Phase.TO_PRODUCE)
 
 	await _walk(
@@ -145,6 +157,7 @@ func _ready() -> void:
 	await _line("l2_guard_mara_start", 110.0)
 	assert(_attitude("guard", "ricky") < _attitude("guard", "dex"))
 	await _line("l2_guard_that_camera", 75.0)
+	assert(_cuts.has("mara") and _cuts.has("guard"))
 	await _capture("05-security")
 	await _line("l2_return_recognizes", 63.0)
 	assert(_world._dialogue.flags.get("tariq_remembers", false))
@@ -153,7 +166,9 @@ func _ready() -> void:
 	assert(_overlap >= 7)
 	await _capture("06-manager")
 	await _wait_phase(Phase.EXIT, 16.0)
-	assert(_world.footage[0] >= 2.0 and _world.footage[2] >= 2.0)
+	assert(_world._highlights.seconds_for("cereal") >= 2.0)
+	assert(_world._highlights.seconds_for("produce") >= 2.0)
+	assert(_world._highlights.views() > 0 and "views" in _world.take_summary())
 
 	await _walk(
 		[
@@ -167,32 +182,26 @@ func _ready() -> void:
 		],
 		false
 	)
-	for frame in 660:
-		if _world.phase != Phase.EXIT or _world.exit_footage > 1.2:
-			break
-		_aim(_world._dex.chest())
-		await get_tree().physics_frame
 	await _walk([Vector2(178.56, 115.74)], false)
 	await _wait_phase(Phase.OUTRO, 32.0)
 	_aim(_world._dex.chest())
 	await _line("l2_out_good", 38.0)
 	assert(_world._dialogue.flags.get("guard_inside", false))
 	assert(_world._ricky.basket != null, "Ricky takes his basket to the plaza.")
-	assert(
-		_world.exit_footage > 1.0, "The walkout saved %.2f seconds on Dex." % _world.exit_footage
-	)
 	_aim((_world._dex.head() + _world._ricky.head()) * 0.5 - Vector3.UP * 0.26)
 	await _capture("07-break-character")
 	await _wait_until(func() -> bool: return Progression.is_completed(1), "Saved level", 33.0)
+	assert(_edits.count("bass") == 3 and _edits.has("static") and _edits.back() == "pop")
 	assert(Progression.is_unlocked(2) and not Progression.is_unlocked(3))
-	assert(_button("ContinueToNextLevel") != null)
-	await _seconds(0.35)
-	await _capture("08-result")
+	assert(get_tree().paused and _button("Continue") and _button("ContinueToNextLevel"))
+	if not _capture_dir.is_empty():
+		await get_tree().create_timer(0.35).timeout
+		await _capture("08-result")
 
 	_press("ReplayLevel")
 	_connect_take()
 	assert(_world._shoppers.encounters[0].cart.position == home)
-	assert(_attitude("tariq", "ricky") == 0 and _world.footage[1] == 0)
+	assert(_attitude("tariq", "ricky") == 0 and _world._highlights.views() == 0)
 	_aim(_world._dex.chest())
 	await _line("l2_same_store", 20.0)
 	var abandoned: WeakRef = weakref(_world)
@@ -206,7 +215,7 @@ func _ready() -> void:
 	_pause()
 	_press("ReturnToMainMenu")
 	print(
-		"PASS Level 2 introduction, cart return, witness memories, Dex-only footage, escort, restart and unlock"
+		"PASS Level 2 introduction, cart return, witness memories, Ricky-only footage, escort, restart and unlock"
 	)
 	# Fixed FPS advances the game clock faster than the audio mixer drains.
 	var release_at := Time.get_ticks_msec() + 120
@@ -219,12 +228,26 @@ func _connect_take() -> void:
 	_world = _game.get_node("Stage").get_child(0) as BaysideSecondTake
 	_player = _game.get_node("Stage/Cameraman")
 	_lines.clear()
+	_line_times.clear()
+	_cuts.clear()
+	_edits.clear()
 	_overlap = 0
+	assert(_player.listener.is_current())
+	_world._dialogue.edit_reached.connect(
+		func(effect: String) -> void:
+			var player := _world._audio._edit
+			assert(player.playing and player.stream == BaysideTakeAudio.EDITS[effect])
+			_edits.append(effect)
+	)
 	_world._dialogue.line_started.connect(
-		func(line: Dictionary, audio: AudioStream, mouth: Array) -> void:
+		func(
+			line: Dictionary, audio: AudioStream, mouth: Array, _offset: float, _duration: float
+		) -> void:
 			assert(audio and not mouth.is_empty(), "Missing recorded line %s" % line["id"])
 			_lines.append(line["id"])
+			_line_times[line["id"]] = _world._dialogue.elapsed
 	)
+	_world._dialogue.speaker_cut.connect(func(speaker: String) -> void: _cuts.append(speaker))
 	_world.captions_changed.connect(
 		func(lines: Array[String]) -> void:
 			if lines.size() == 2:
@@ -292,7 +315,7 @@ func _aim_only_at_ricky() -> void:
 	var ricky := _world._ricky
 	for offset in [0.0, 0.20, -0.20, 0.36, -0.36, 0.50, -0.50, 0.62, -0.62]:
 		_player.rotation.y = initial + offset
-		if not _world._dex_visible() and _world._actor_visible(ricky):
+		if _world._actor_quality(_world._dex) == 0.0 and _world._actor_quality(ricky) > 0.0:
 			return
 	assert(false, "Could not find a shot containing Ricky without Dex")
 

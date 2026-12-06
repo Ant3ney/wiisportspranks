@@ -26,10 +26,35 @@ const PA := [
 	preload("res://assets/audio/bayside/pa_service.ogg"),
 	preload("res://assets/audio/bayside/pa_pickup.ogg")
 ]
+const EDITS: Dictionary[String, AudioStream] = {
+	"bass": preload("res://assets/audio/bayside/edit_bass.ogg"),
+	"bonk": preload("res://assets/audio/bayside/edit_bonk.ogg"),
+	"block": preload("res://assets/audio/bayside/edit_block.ogg"),
+	"ping": preload("res://assets/audio/bayside/edit_ping.ogg"),
+	"static": preload("res://assets/audio/bayside/edit_static.ogg"),
+	"scare": preload("res://assets/audio/bayside/edit_scare.ogg"),
+	"brake": preload("res://assets/audio/bayside/edit_brake.ogg"),
+	"pop": preload("res://assets/audio/bayside/edit_pop.ogg")
+}
+const IMPACTS: Dictionary[String, AudioStream] = {
+	"thud": preload("res://assets/audio/bayside/authority/conflict_thud.ogg"),
+	"whack": preload("res://assets/audio/bayside/authority/conflict_whack.ogg"),
+	"cut": preload("res://assets/audio/bayside/authority/conflict_cut.ogg"),
+	"report": preload("res://assets/audio/bayside/authority/conflict_report.ogg"),
+	"cuffs": preload("res://assets/audio/bayside/authority/conflict_cuffs.ogg"),
+}
 const ROOM_LEVEL := -13.0
 const WIND_LEVEL := -13.0
 const MUSIC_LEVEL := -26.0
 const STEP_RANGE := 19.0
+const PICKUP_RANGE := 14.0
+const SCENE_PICKUP_RANGE := 10.0
+
+
+class PrankPickup:
+	var source: AudioListener3D
+	var viewport: SubViewport
+	var listener: AudioListener3D
 
 
 class AmbienceCue:
@@ -44,10 +69,9 @@ class AmbienceCue:
 
 var _inside := 0.0
 var _speech := 0.0
+var _edit_duck := 0.0
 var _announcement_at := 30.0
 var _announcement := 0
-var _scan_at := 1.4
-var _scans_left := 0
 var _step_index := 0
 var _foot := 0
 var _last_player := Vector3.ZERO
@@ -59,11 +83,14 @@ var _cashier: BaysideCastActor
 var _outdoors: AudioStreamPlayer
 var _indoors: AudioStreamPlayer
 var _music: AudioStreamPlayer
+var _edit: AudioStreamPlayer
+var _impact: AudioStreamPlayer3D
 var _pa: AudioStreamPlayer3D
 var _scanner: AudioStreamPlayer3D
 var _steps: Array[AudioStreamPlayer3D] = []
 var _player_steps: Array[AudioStreamPlayer3D] = []
 var _cues: Array[AmbienceCue] = []
+var _pickups: Array[PrankPickup] = []
 var _rng := RandomNumberGenerator.new()
 
 
@@ -72,6 +99,11 @@ func _ready() -> void:
 	_outdoors = _bed("PlazaWind", WIND)
 	_indoors = _bed("StoreAmbience", STORE)
 	_music = _bed("StoreRadio", MUSIC)
+	_edit = AudioStreamPlayer.new()
+	_edit.name = "RecordingEffects"
+	_edit.volume_db = -4.0
+	add_child(_edit)
+	_impact = _local_sound("ImpactFoley", 17.0, -7.0, 3.5)
 	_pa = _local_sound("StoreAnnouncement", 19.0, -16.0, 5.0)
 	_pa.position = Vector3(172.6, 4.9, -138.2)
 	_scanner = _local_sound("CheckoutScanner", 21.0, -80.0, 4.4)
@@ -97,11 +129,34 @@ func connect_door(door: BaysideDoor) -> void:
 	door.sliding.connect(audio.play)
 
 
+func connect_prankster(actor: BaysideCastActor) -> void:
+	var pickup := PrankPickup.new()
+	pickup.source = actor.listener
+	pickup.viewport = SubViewport.new()
+	pickup.viewport.name = "%sPickup" % actor.name
+	pickup.viewport.size = Vector2i(2, 2)
+	pickup.viewport.disable_3d = true
+	pickup.viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	pickup.viewport.world_3d = get_world_3d()
+	add_child(pickup.viewport)
+	# Godot discovers each shared-world listener through its viewport's current camera.
+	var camera := Camera3D.new()
+	camera.cull_mask = 0
+	pickup.viewport.add_child(camera)
+	camera.make_current()
+	pickup.listener = AudioListener3D.new()
+	pickup.viewport.add_child(pickup.listener)
+	pickup.listener.global_transform = pickup.source.get_listener_transform()
+	pickup.listener.make_current()
+	_pickups.append(pickup)
+
+
 func connect_shoppers(shoppers: BaysideShoppers) -> void:
 	for person: BaysideShoppers.Shopper in shoppers.people.values():
 		person.actor.footstep.connect(step)
 	if shoppers.people.has("Cashier"):
 		_cashier = shoppers.actor("Cashier")
+	shoppers.item_scanned.connect(_scan_item)
 	var aisle: BaysideShoppers.Shopper = shoppers.people.get(
 		"CerealBrowser", shoppers.people.get("PantryBrowser")
 	)
@@ -109,14 +164,13 @@ func connect_shoppers(shoppers: BaysideShoppers) -> void:
 		"Malik", shoppers.people.get("LunchBreak")
 	)
 	_add_chatter(aisle, AISLE_CHAT, 3.6, Vector2(21.0, 34.0), true)
-	_add_chatter(
-		shoppers.people.get("CheckoutCustomer"), CHECKOUT_CHAT, 7.5, Vector2(26.0, 41.0), true
-	)
+	_add_chatter(shoppers.people.get("Cashier"), CHECKOUT_CHAT, 7.5, Vector2(26.0, 41.0), true)
 	_add_chatter(plaza, PLAZA_CHAT, 3.1, Vector2(24.0, 38.0), false)
 
 
 func advance(delta: float, player: Cameraman, dialogue_active: bool) -> void:
 	var at := player.global_position
+	_advance_pickups(player.listener.global_position, dialogue_active)
 	var room := BaysideSupermarket.interior_amount(at)
 	if not _listening:
 		_inside = room
@@ -127,13 +181,17 @@ func advance(delta: float, player: Cameraman, dialogue_active: bool) -> void:
 
 	_inside = move_toward(_inside, room, delta * 1.75)
 	_speech = move_toward(_speech, 1.0 if dialogue_active else 0.0, delta * 2.5)
-	_outdoors.volume_db = _level(WIND_LEVEL - _speech, exterior_amount())
-	_indoors.volume_db = _level(ROOM_LEVEL - _speech * 2.0, _inside)
-	_music.volume_db = _level(MUSIC_LEVEL - _speech * 5.5, _inside)
+	var editing := _edit.playing
+	_edit_duck = move_toward(
+		_edit_duck, 1.0 if editing else 0.0, delta * (18.0 if editing else 3.6)
+	)
+	_outdoors.volume_db = _level(WIND_LEVEL - _speech - _edit_duck * 4.0, exterior_amount())
+	_indoors.volume_db = _level(ROOM_LEVEL - _speech * 2.0 - _edit_duck * 6.0, _inside)
+	_music.volume_db = _level(MUSIC_LEVEL - _speech * 5.5 - _edit_duck * 9.0, _inside)
 
 	_advance_player_steps(delta, player)
 	_advance_cues(delta)
-	_advance_checkout(delta)
+	_scanner.volume_db = _level(-12.5 - _speech * 2.0, _inside)
 	if _inside > 0.78:
 		_announcement_at -= delta * (0.4 if dialogue_active else 1.0)
 		if _announcement_at <= 0.0 and not dialogue_active:
@@ -143,12 +201,53 @@ func advance(delta: float, player: Cameraman, dialogue_active: bool) -> void:
 			_announcement_at = 49.0
 
 
+func play_edit(effect: String) -> void:
+	var stream: AudioStream = EDITS.get(effect)
+	if not stream:
+		push_warning("Unknown recording effect: %s" % effect)
+		return
+	_edit.stream = stream
+	_edit.play()
+
+
+func play_impact(effect: String, at: Vector3) -> void:
+	_impact.global_position = at
+	_impact.stream = IMPACTS[effect]
+	_impact.play()
+
+
 func exterior_amount() -> float:
 	return 1.0 - _inside
 
 
+func _advance_pickups(camera_at: Vector3, dialogue_active: bool) -> void:
+	if _pickups.is_empty():
+		return
+	var lead_at := _pickups[0].source.global_position
+	for pickup in _pickups:
+		var at := pickup.source.global_position
+		var range_limit := PICKUP_RANGE + (2.0 if pickup.viewport.audio_listener_enable_3d else 0.0)
+		var near_camera := at.distance_squared_to(camera_at) <= range_limit * range_limit
+		var in_scene := (
+			dialogue_active
+			and at.distance_squared_to(lead_at) <= SCENE_PICKUP_RANGE * SCENE_PICKUP_RANGE
+		)
+		pickup.listener.global_transform = pickup.source.get_listener_transform()
+		pickup.viewport.audio_listener_enable_3d = (
+			pickup.source.is_visible_in_tree() and (near_camera or in_scene)
+		)
+
+
+func _nearest_listener_distance_squared(at: Vector3) -> float:
+	var nearest := at.distance_squared_to(_last_player)
+	for pickup in _pickups:
+		if pickup.viewport.audio_listener_enable_3d:
+			nearest = minf(nearest, at.distance_squared_to(pickup.listener.global_position))
+	return nearest
+
+
 func step(at: Vector3) -> void:
-	if at.distance_squared_to(_last_player) >= STEP_RANGE * STEP_RANGE:
+	if _nearest_listener_distance_squared(at) >= STEP_RANGE * STEP_RANGE:
 		return
 	var audio := _steps[_step_index % _steps.size()]
 	_step_index += 1
@@ -200,21 +299,12 @@ func _play_step(audio: AudioStreamPlayer3D, at: Vector3, level: float, pitch := 
 	audio.play()
 
 
-func _advance_checkout(delta: float) -> void:
-	_scanner.volume_db = _level(-12.5 - _speech * 2.0, _inside)
-	if not _cashier or _inside < 0.18 or not _in_range(_scanner):
-		return
-	_scan_at -= delta
-	if _scan_at > 0.0:
-		return
-	if _scans_left == 0:
-		_scans_left = _rng.randi_range(3, 6)
+func _scan_item() -> void:
 	_scanner.pitch_scale = _rng.randf_range(0.98, 1.03)
 	_scanner.play()
-	_cashier.look_at_point(_scanner.global_position)
-	_cashier.gesture("stock", 0.58)
-	_scans_left -= 1
-	_scan_at = _rng.randf_range(9.0, 18.0) if _scans_left == 0 else _rng.randf_range(0.44, 1.24)
+	if _cashier:
+		_cashier.look_at_point(_scanner.global_position)
+		_cashier.gesture("stock", 0.58)
 
 
 func _add_chatter(
@@ -270,7 +360,7 @@ func _advance_cues(delta: float) -> void:
 
 func _in_range(source: AudioStreamPlayer3D) -> bool:
 	return (
-		source.global_position.distance_squared_to(_last_player)
+		_nearest_listener_distance_squared(source.global_position)
 		< source.max_distance * source.max_distance
 	)
 

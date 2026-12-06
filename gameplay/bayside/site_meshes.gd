@@ -15,6 +15,7 @@ const SIGN_FONT := preload("res://assets/fonts/BarlowCondensed-ExtraBoldItalic.t
 
 class Batch:
 	var mesh: Mesh
+	var instances: MultiMesh
 	var casts_shadow: bool
 	var tinted := true
 	var transforms: Array[Transform3D] = []
@@ -172,7 +173,7 @@ func add_mesh(mesh: Mesh, shadows := true) -> MeshInstance3D:
 	return instance
 
 
-func model(mesh: Mesh, at: Vector3, yaw := 0.0, size := Vector3.ONE, shadows := true) -> void:
+func model(mesh: Mesh, at: Vector3, yaw := 0.0, size := Vector3.ONE, shadows := true) -> Batch:
 	var id := _batch_id(str(mesh.get_instance_id()), at, shadows)
 	var batch := _batches.get(id) as Batch
 	if batch == null:
@@ -182,6 +183,7 @@ func model(mesh: Mesh, at: Vector3, yaw := 0.0, size := Vector3.ONE, shadows := 
 		batch.tinted = false
 		_batches[id] = batch
 	batch.transforms.append(Transform3D(Basis(Vector3.UP, yaw).scaled_local(size), at))
+	return batch
 
 
 func finish() -> void:
@@ -201,6 +203,7 @@ func finish() -> void:
 				instances.set_instance_color(index, batch.colors[index])
 			aabb = aabb.merge(transform * mesh_bounds)
 		instances.custom_aabb = aabb
+		batch.instances = instances
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = instances
 		if batch.tinted:

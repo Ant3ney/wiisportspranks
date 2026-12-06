@@ -6,6 +6,8 @@ var _world: BaysideLevel
 var _player: Cameraman
 var _look_down := false
 var _lines: Array[String] = []
+var _line_times: Dictionary[String, float] = {}
+var _edit_times: Dictionary[String, float] = {}
 var _overlap := false
 var _capture_dir := ""
 
@@ -24,6 +26,11 @@ func _ready() -> void:
 	assert(_player.position.is_equal_approx(Vector3(182, 0.12, -115.5)))
 	assert(_player.camera.far > 2900.0)
 	assert(get_viewport().get_camera_3d() == _player.camera)
+	assert(_world._audio._pickups.size() == 1)
+	assert(_world._audio._pickups[0].source == _world._dex.listener)
+	var marcos := _world._actor("marcos")
+	assert(marcos.listener.global_position.is_equal_approx(marcos.head()))
+	assert(not marcos.listener.is_current() and marcos.listener != _world._dex.listener)
 	await _seconds(0.08)
 	_measure_site()
 	await _capture("01-opening")
@@ -32,10 +39,9 @@ func _ready() -> void:
 	assert(absf(_player.position.y - 0.12) < TOLERANCE)
 	await _walk_to(Vector2(182, 115.5))
 	_aim(Vector2(186, 113))
-	await _wait_until(func() -> bool: return _lines.has("right_here"), "Dex's third call", 14.0)
-	assert(_world.phase == BaysideLevel.Phase.FIND_DEX)
-	_aim(Vector2(177, 117.5))
 	await _wait_until(func() -> bool: return _lines.has("youtube_plan"), "Dex's introduction", 24.0)
+	assert(_world._actor_quality(_world._dex) == 0.0 and _lines.has("over_here"))
+	_aim(Vector2(177, 117.5))
 	await _capture("02-intro")
 	await _phase(BaysideLevel.Phase.ENTRY)
 
@@ -58,21 +64,26 @@ func _ready() -> void:
 	var cereal := _world._shoppers.encounters[0].cart
 	var cereal_home := cereal.position
 	_aim(Vector2(173.15, 140.20))
-	await _seconds(1.2)
+	await _wait_until(func() -> bool: return _world._scene_started, "Prank behind the shelves")
+	await _seconds(0.42)
 	assert(
-		not _lines.has("cereal_move") and cereal.position == cereal_home,
-		"The cereal shelves should obstruct the take."
+		_world._highlights.seconds_for("cereal") == 0.0,
+		"An obstructed shot earns no views while the prank proceeds."
 	)
-	_look_down = true
-	await _path([Vector2(177.61, 135.5), Vector2(173.15, 135.5), Vector2(173.15, 137.68)])
-	_look_down = false
+	_player.position = BaysideShoppers.at(173.15, 137.68)
+	_player.velocity = Vector3.ZERO
 	_aim(Vector2(172.87, 141.6))
 	await _wait_until(func() -> bool: return cereal.shove_count == 1, "Dex makes cart contact", 8.0)
+	assert(_world._shoppers.actor("marcos").aim_node == cereal.grip)
+	var contact: float = _world._dialogue._beats["cart_contact"]
+	assert(absf(_edit_times["block"] - contact) < 0.035, "The edit hits on cart contact.")
 	await _capture("03-cart-contact")
 	await _seconds(0.62)
 	assert(cereal.position.distance_to(cereal_home) > 0.88)
 	assert(absf(cereal.find_child("Wheel0", true, false).rotation.x) > 0.02)
 	await _wait_until(func() -> bool: return _lines.has("cereal_why"), "Cereal shopper's reaction")
+	var reaction := _line_times["cereal_excuse"] - contact
+	assert(reaction > 0.15 and reaction < 0.30, "Marcos responds to the cart within a beat.")
 	await _capture("03-cereal")
 	await _phase(BaysideLevel.Phase.TO_DRINKS, 32.0)
 
@@ -89,9 +100,8 @@ func _ready() -> void:
 	)
 	_look_down = false
 	await _phase(BaysideLevel.Phase.DRINKS)
-	_aim(Vector2(177.66, 145.72))
+	_player.camera.rotation.x = -PI * 0.5
 	await _wait_until(func() -> bool: return _world._scene_started, "Beverages encounter")
-	_aim(Vector2(176.31, 150.25))
 	await _wait_until(func() -> bool: return _overlap, "Overlapping subtitles")
 	_pause()
 	var conversation_time := _world._dialogue.elapsed
@@ -103,11 +113,12 @@ func _ready() -> void:
 	await _wait_until(
 		func() -> bool: return _lines.has("drinks_still_on"), "Objection to filming", 55.0
 	)
-	assert(_world.footage[1] < 1.4, "The argument should play through missed footage.")
+	assert(_world._highlights.seconds_for("beverages") == 0.0, "The argument plays off-camera.")
 	if not _capture_dir.is_empty():
 		_aim(Vector2(177.7, 144.9))
 		await _capture("04-camera-objection")
 	await _phase(BaysideLevel.Phase.TO_PRODUCE)
+	assert(_edit_times["bass"] > _line_times["drinks_still_on"])
 
 	_look_down = true
 	await _path(
@@ -134,7 +145,9 @@ func _ready() -> void:
 	)
 	await _capture("06-manager")
 	await _phase(BaysideLevel.Phase.EXIT)
-	assert(_world.footage[0] >= 1.4 and _world.footage[2] >= 1.4)
+	assert(_world._highlights.seconds_for("cereal") >= 1.4)
+	assert(_world._highlights.seconds_for("produce") >= 1.4)
+	assert(_world._highlights.views() > 0 and "views" in _world.take_summary())
 	assert(
 		_world._shoppers.encounters.all(
 			func(person: BaysideShoppers.Shopper) -> bool: return person.cart.shove_count == 1
@@ -161,11 +174,13 @@ func _ready() -> void:
 	)
 	assert(Progression.is_unlocked(1) and _button("ContinueToNextLevel") != null)
 	await _capture("08-result")
+	await _continue_after_result(cereal)
 
 	_press("ReplayLevel")
 	_connect_take()
-	assert(_world.phase == BaysideLevel.Phase.FIND_DEX and _world.footage[0] == 0)
+	assert(_world.phase == BaysideLevel.Phase.OPENING and _world._highlights.views() == 0)
 	assert(_world._shoppers.encounters[0].cart.position == cereal_home)
+	assert(_world.find_children("LooseGrocery*", "RigidBody3D", true, false).is_empty())
 	_aim(Vector2(177, 117.5))
 	await _wait_until(func() -> bool: return _lines.has("youtube_hello"), "Intro on replay")
 	var abandoned: WeakRef = weakref(_world)
@@ -190,15 +205,46 @@ func _ready() -> void:
 	_press("Quit")
 
 
+func _continue_after_result(cart: BaysideShoppingCart) -> void:
+	var position := _player.global_position
+	var cart_position := cart.global_position
+	var score := _world.take_summary()
+	var sim_time := _world._escalation.now
+	assert(get_tree().paused)
+	_press("Continue")
+	if DisplayServer.get_name() == "headless":
+		_game.set_process(false)
+	assert(_game._world == _world and _world.free_play)
+	assert(_player.global_position == position and cart.global_position == cart_position)
+	await _seconds(0.22)
+	assert(_world._escalation.now > sim_time and _world.phase == BaysideLevel.Phase.FINISHED)
+	assert(_world.take_summary() == score)
+	_pause()
+	_press("ScenarioResults")
+	assert(get_tree().paused and _game._result_detail == score)
+
+
 func _connect_take() -> void:
 	_world = _game.get_node("Stage").get_child(0) as BaysideLevel
 	_player = _game.get_node("Stage/Cameraman")
 	_lines.clear()
+	_line_times.clear()
+	_edit_times.clear()
 	_overlap = false
+	assert(_player.listener.is_current())
+	_world._dialogue.edit_reached.connect(
+		func(effect: String) -> void:
+			var player := _world._audio._edit
+			assert(player.playing and player.stream == BaysideTakeAudio.EDITS[effect])
+			_edit_times[effect] = _world._dialogue.elapsed
+	)
 	_world._dialogue.line_started.connect(
-		func(line: Dictionary, stream: AudioStream, mouth: Array) -> void:
+		func(
+			line: Dictionary, stream: AudioStream, mouth: Array, _offset: float, _duration: float
+		) -> void:
 			assert(stream and not mouth.is_empty(), "Missing recorded line %s" % line["id"])
 			_lines.append(line["id"])
+			_line_times[line["id"]] = _world._dialogue.elapsed
 	)
 	_world.captions_changed.connect(
 		func(lines: Array[String]) -> void: _overlap = _overlap or lines.size() == 2
@@ -234,10 +280,18 @@ func _stop_cart_at_shelf() -> void:
 	await get_tree().physics_frame
 	cart.shove()
 	for frame in 75:
-		cart.coast(1.0 / Engine.physics_ticks_per_second)
 		await get_tree().physics_frame
 	assert(cart.position.x > 172.10 and cart.position.x < 172.30)
 	assert(not cart.rolling())
+	var loose := _world.find_children("LooseGrocery*", "RigidBody3D", true, false)
+	assert(not loose.is_empty(), "A cart impact releases stocked products.")
+	assert(
+		loose.any(func(item: RigidBody3D) -> bool: return item.global_position.y < 0.43),
+		(
+			"Cart impact should spill at least one product onto the aisle. Final positions %s"
+			% [loose.map(func(item: RigidBody3D) -> Vector3: return item.global_position)]
+		)
+	)
 	cart.queue_free()
 
 

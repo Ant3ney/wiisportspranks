@@ -61,6 +61,7 @@ func _walk_campaign() -> void:
 	_pause()
 	_press("FailLevel")
 	assert(Progression.completed_count() == 0 and not Progression.is_unlocked(1))
+	assert(_button("Continue") == null and _game._world == null)
 	_press("RetryLevel")
 
 	for index in range(14):
@@ -75,6 +76,8 @@ func _walk_campaign() -> void:
 		assert(Progression.is_completed(index) and Progression.completed_count() == index + 1)
 		if index >= 2:
 			_press("SkipCutscene")
+		if index in [0, 2, 13]:
+			await _continue_from_result()
 		if index < 13:
 			_press("ContinueToNextLevel")
 		else:
@@ -89,6 +92,26 @@ func _walk_campaign() -> void:
 	assert(Progression.completed_count() == 14)
 	assert(not Profile.all_unlocked)
 	_press("MainMenu")
+
+
+func _continue_from_result() -> void:
+	var world: ScenarioWorld = _game._world
+	var player: Cameraman = _game.get_node("Stage/Cameraman")
+	var position := player.global_position
+	var elapsed := _hud.elapsed
+	var completions := Progression.completed_count()
+	assert(world.is_inside_tree() and get_tree().paused)
+	await get_tree().process_frame
+	assert(_button("Continue").has_focus())
+	_press("Continue")
+	assert(_game._world == world and player.camera.is_current() and world.free_play)
+	assert(player.global_position == position and _hud.elapsed == elapsed)
+	assert(not get_tree().paused and _hud.visible)
+	_pause()
+	_press("ScenarioResults")
+	assert(
+		get_tree().paused and _game._world == world and Progression.completed_count() == completions
+	)
 
 
 func _check_relaunch() -> void:
@@ -235,17 +258,41 @@ func _check_traversal(player: Cameraman, start: Vector3) -> void:
 
 func _check_zoom(player: Cameraman) -> void:
 	var base_fov := 58.0
+	var blur: ColorRect = player.get_node("ZoomEffect/Defocus")
 	player.camera.fov = base_fov
-	for _notch in range(6):
-		_scroll(MOUSE_BUTTON_WHEEL_UP)
-	await get_tree().create_timer(0.40, false, true).timeout
-	assert(is_equal_approx(player.camera.fov, base_fov * 0.50), "Zoom-in limit uses the level lens")
+	assert(not blur.visible, "The camera starts in focus")
 	for _notch in range(5):
+		_scroll(MOUSE_BUTTON_WHEEL_UP)
+	await get_tree().create_timer(0.06, false, true).timeout
+	assert(blur.visible and player.camera.fov < base_fov, "Zooming in defocuses the shot")
+	await get_tree().create_timer(0.45, false, true).timeout
+	var old_limit := base_fov * 0.50
+	assert(is_equal_approx(player.camera.fov, old_limit), "The first five steps use the level lens")
+	assert(not blur.visible, "The shot refocuses at an intermediate zoom")
+
+	for _notch in range(12):
+		_scroll(MOUSE_BUTTON_WHEEL_UP)
+	await get_tree().create_timer(0.60, false, true).timeout
+	var limit := player.camera.fov
+	var magnification := tan(deg_to_rad(old_limit * 0.5)) / tan(deg_to_rad(limit * 0.5))
+	assert(is_equal_approx(magnification, 10.0), "The new zoom limit magnifies ten times further")
+	assert(not blur.visible, "The shot refocuses at maximum zoom")
+	_scroll(MOUSE_BUTTON_WHEEL_UP)
+	await get_tree().create_timer(0.05, false, true).timeout
+	assert(not blur.visible and is_equal_approx(player.camera.fov, limit))
+
+	for _notch in range(15):
 		_scroll(MOUSE_BUTTON_WHEEL_DOWN)
-	await get_tree().create_timer(0.40, false, true).timeout
+	await get_tree().create_timer(0.06, false, true).timeout
+	assert(blur.visible and player.camera.fov > limit, "Zooming out defocuses the shot")
+	_pause()
+	assert(not blur.visible, "A paused zoom is in focus")
+	_press("Resume")
+	await get_tree().create_timer(0.60, false, true).timeout
 	assert(is_equal_approx(player.camera.fov, base_fov), "Zoom out returns to the level lens")
+	assert(not blur.visible, "The shot refocuses after zooming out")
 	_scroll(MOUSE_BUTTON_WHEEL_DOWN)
-	await get_tree().create_timer(0.15, false, true).timeout
+	await get_tree().create_timer(0.18, false, true).timeout
 	assert(player.camera.fov > base_fov, "Zoom out widens the shot")
 
 

@@ -1,13 +1,15 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://gameplay/bayside/level_02.gd" id="1_level"]
 [ext_resource type="PackedScene" path="res://gameplay/bayside/market_set.tscn" id="2_set"]
 [ext_resource type="Script" path="res://gameplay/bayside/returning_shoppers.gd" id="3_shoppers"]
+[ext_resource type="Resource" path="res://data/bayside/on_your_side_escalation.tres" id="4_escalation"]
 
 [node name="BaysideSecondTake" type="Node3D"]
 script = ExtResource("1_level")
 playable_opening = true
 playable_ending = true
+escalation_rules = ExtResource("4_escalation")
 
 [node name="Set" parent="." instance=ExtResource("2_set")]
 

@@ -1,0 +1,98 @@
+{
+  "question": [
+    {"id":"dynamic_space", "speaker":"customer", "voice":"shopper", "text":"Hey. Could you give me a little room?", "tone":"confused", "look":"subject", "gesture":"open"}
+  ],
+  "question_filming": [
+    {"id":"dynamic_camera_question", "speaker":"customer", "voice":"shopper", "text":"Why are you recording me?", "tone":"confused", "look":"camera", "gesture":"open"}
+  ],
+  "object": [
+    {"id":"dynamic_object", "speaker":"customer", "voice":"shopper", "text":"Come on. I'm trying to get through here too.", "tone":"irritated", "look":"subject", "gesture":"shake"},
+    {"clip":"drinks_understand", "speaker":"dex", "look":"customer", "gesture":"nod", "when":"dex_near", "gap":0.28}
+  ],
+  "object_filming": [
+    {"id":"dynamic_camera_object", "speaker":"customer", "voice":"shopper", "text":"Stop recording me, please.", "tone":"firm", "look":"camera", "gesture":"stop"},
+    {"clip":"drinks_okay", "speaker":"dex", "look":"customer", "when":"dex_near", "gap":0.15}
+  ],
+  "question_bump": [
+    {"id":"dynamic_bump_question", "speaker":"customer", "voice":"shopper", "text":"Hey, watch where you're going.", "tone":"blunt", "look":"camera", "gesture":"open"}
+  ],
+  "object_bump": [
+    {"id":"dynamic_bump_object", "speaker":"customer", "voice":"shopper", "text":"Stop bumping into me. There's room right there.", "tone":"irritated", "look":"camera", "gesture":"stop"}
+  ],
+  "question_cart": [
+    {"id":"dynamic_cart_question", "speaker":"customer", "voice":"shopper", "text":"Hey, that's my cart. I'm still using it.", "tone":"blunt", "look":"camera", "gesture":"open"}
+  ],
+  "object_cart": [
+    {"id":"dynamic_cart_object", "speaker":"customer", "voice":"shopper", "text":"Stop pushing my cart. Leave it there.", "tone":"firm", "look":"camera", "gesture":"stop"}
+  ],
+  "question_spill": [
+    {"id":"dynamic_spill_question", "speaker":"customer", "voice":"shopper", "text":"Why did you knock that down?", "tone":"confused", "look":"camera", "gesture":"open"}
+  ],
+  "object_spill": [
+    {"id":"dynamic_spill_object", "speaker":"customer", "voice":"shopper", "text":"Leave the shelf alone. Look at the mess you've made.", "tone":"irritated", "look":"camera", "gesture":"stop"}
+  ],
+  "warn": [
+    {"id":"dynamic_warn", "speaker":"customer", "voice":"shopper", "text":"Enough. Leave people alone or I'm getting security.", "tone":"firm", "look":"subject", "gesture":"stop"},
+    {"clip":"dex_hundred", "speaker":"dex", "look":"customer", "gesture":"nod", "when":"dex_near", "gap":0.36}
+  ],
+  "warn_filming": [
+    {"id":"dynamic_warn_camera", "speaker":"customer", "voice":"shopper", "text":"I've asked you to stop filming. I'm going to get someone who works here.", "tone":"firm", "look":"camera", "gesture":"fold"}
+  ],
+  "security_warning": [
+    {"clip":"l2_guard_gents", "speaker":"authority", "look":"dex", "gesture":"open", "gap":0.18},
+    {"clip":"l2_guard_video", "speaker":"dex", "look":"authority", "gesture":"shrug", "gap":0.16},
+    {"clip":"l2_guard_customers", "speaker":"authority", "look":"camera", "gesture":"stop", "when":"filming", "gap":0.34},
+    {"id":"dynamic_guard_space", "speaker":"authority", "voice":"guard", "text":"Give the other shoppers some space. I don't want another complaint.", "tone":"firm", "look":"camera", "gesture":"stop", "unless":"filming", "gap":0.34},
+    {"clip":"l2_guard_help", "speaker":"ricky", "look":"authority", "when":"ricky_near", "gap":0.18},
+    {"clip":"l2_guard_ask", "speaker":"authority", "look":"ricky", "when":"ricky_near", "gap":0.32},
+    {"clip":"dex_hundred", "speaker":"dex", "look":"authority", "gesture":"nod", "gap":0.26}
+  ],
+  "security_escort": [
+    {"clip":"l2_guard_report", "speaker":"authority", "look":"dex", "gesture":"open", "gap":0.20},
+    {"id":"dynamic_report_witness", "speaker":"witness", "voice":"shopper", "text":"I'm the one who called. I just want to finish shopping.", "tone":"blunt", "look":"authority", "gesture":"open", "when":"witness", "gap":0.28},
+    {"clip":"l2_guard_video", "speaker":"dex", "look":"authority", "gesture":"shrug", "gap":0.19},
+    {"clip":"l2_guard_help", "speaker":"ricky", "look":"authority", "when":"ricky_near", "gap":0.12},
+    {"clip":"l2_guard_ask", "speaker":"authority", "look":"ricky", "when":"ricky_near", "gap":0.30},
+    {"id":"dynamic_guard_leave", "speaker":"authority", "voice":"guard", "text":"I've got enough complaints for one afternoon. Everyone with the camera, let's go outside.", "tone":"firm", "look":"exit", "gesture":"indicate", "gap":0.38},
+    {"edit":"brake", "gap":0.06},
+    {"clip":"dex_both", "speaker":"dex", "look":"authority", "unless":"ricky_near", "gap":0.28},
+    {"clip":"l2_return_him", "speaker":"ricky", "look":"dex", "when":"ricky_near", "gap":0.24},
+    {"clip":"l2_guard_both", "speaker":"authority", "look":"dex", "gesture":"stop", "when":"ricky_near", "gap":0.25}
+  ],
+  "police_escort": [
+    {"id":"dynamic_officer_intro", "speaker":"authority", "voice":"officer", "text":"Hey, I'm with Bayside Police. What happened here?", "tone":"plain", "look":"dex", "gesture":"open", "gap":0.19},
+    {"id":"dynamic_police_witness", "speaker":"witness", "voice":"shopper", "text":"I asked for help a while ago. It got louder after that.", "tone":"plain", "look":"authority", "gesture":"nod", "when":"witness", "gap":0.26},
+    {"clip":"dex_polite", "speaker":"dex", "look":"authority", "gesture":"open", "gap":0.22},
+    {"clip":"l2_exit_paying", "speaker":"ricky", "look":"authority", "gesture":"fold", "when":"ricky_near", "gap":0.24},
+    {"edit":"bass", "when":"ricky_near", "gap":0.04},
+    {"clip":"l2_guard_dex_aside", "speaker":"dex", "look":"camera", "when":"ricky_near", "gap":0.35},
+    {"id":"dynamic_officer_explains", "speaker":"authority", "voice":"officer", "text":"The store wants your group outside. We can talk there.", "tone":"firm", "look":"exit", "gesture":"indicate", "gap":0.45},
+    {"clip":"l2_guard_yes", "speaker":"dex", "look":"authority", "gesture":"nod", "gap":0.32}
+  ],
+  "player_stop": [
+    {"id":"dynamic_player_stop", "speaker":"authority", "voice":"officer", "text":"Stand still. That's enough.", "tone":"firm", "look":"camera", "gesture":"stop", "gap":0.02}
+  ],
+  "player_arrest": [
+    {"id":"dynamic_player_arrest", "speaker":"authority", "voice":"officer", "text":"You're under arrest.", "tone":"firm", "look":"camera", "gap":0.02}
+  ],
+  "player_pursuit": [
+    {"id":"dynamic_player_pursuit", "speaker":"authority", "voice":"officer", "text":"Stop right there!", "tone":"raised", "look":"camera", "gap":0.02}
+  ],
+  "walkout": [
+    {"clip":"l2_exit_dex", "speaker":"dex", "look":"camera", "gap":1.15},
+    {"clip":"l2_exit_service", "speaker":"ricky", "look":"authority", "when":"ricky", "gap":2.0},
+    {"clip":"l2_exit_keep", "speaker":"authority", "look":"dex", "unless":"police", "gap":0.37},
+    {"id":"dynamic_officer_walk", "speaker":"authority", "voice":"officer", "text":"This way. Keep walking, please.", "tone":"firm", "look":"dex", "when":"police", "gap":0.37},
+    {"clip":"exit_recording", "speaker":"dex", "look":"camera", "gap":1.60}
+  ],
+  "outro": [
+    {"clip":"outro_embarrassed", "speaker":"dex", "look":"camera", "gesture":"shrug", "gap":0.32},
+    {"clip":"l2_out_gotit", "speaker":"dex", "look":"camera", "when":"ricky", "gap":0.29},
+    {"id":"dynamic_ricky_outside", "speaker":"ricky", "voice":"ricky", "text":"Did you get the part where I said I was shopping? I should've bought something.", "tone":"amused", "look":"dex", "gesture":"shrug", "when":"ricky", "gap":0.33},
+    {"clip":"james_how", "speaker":"james", "look":"dex", "when":"james", "gap":0.31},
+    {"clip":"dex_pretty_good", "speaker":"dex", "look":"james", "when":"james", "gap":0.42},
+    {"clip":"james_kicked", "speaker":"james", "look":"dex", "gesture":"fold", "when":"james", "gap":0.20},
+    {"clip":"dex_technically", "speaker":"dex", "look":"james", "when":"james", "gap":0.66},
+    {"clip":"outro_present", "speaker":"dex", "look":"camera", "gesture":"present", "gap":0.62}
+  ]
+}

@@ -2,6 +2,7 @@ extends Node
 
 const GAME := preload("res://game.tscn")
 const ACTOR := preload("res://gameplay/npc/npc_actor.tscn")
+const CAMERAMAN := preload("res://gameplay/cameraman.tscn")
 const LOOK_COUNT := 4096
 
 var _game: Node
@@ -15,6 +16,10 @@ func _ready() -> void:
 	var passed: bool
 	if args.has("capture") or args.has("crowd"):
 		passed = await _check_levels(args.has("capture"))
+	elif args.has("simulation"):
+		passed = await _check_character_contacts() and await _check_shopping_visits()
+	elif args.has("props"):
+		passed = await _check_prop_contacts()
 	else:
 		passed = _check_library() and _check_generation() and _check_facial_playback_and_save()
 		passed = passed and await _check_walker_and_cart()
@@ -228,6 +233,223 @@ func _check_walker_and_cart() -> bool:
 	while Time.get_ticks_msec() < release_at:
 		await get_tree().process_frame
 	return passed
+
+
+func _check_character_contacts() -> bool:
+	var course := Node3D.new()
+	add_child(course)
+	var geometry := SetGeometry.new(course)
+	geometry.collider(Vector3(0, -0.15, 0), Vector3(14, 0.3, 10))
+	geometry.collider(Vector3(1.5, 0.8, 0), Vector3(0.2, 1.6, 2.4))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 449
+	var bystander := ACTOR.instantiate() as NpcActor
+	bystander.look = _kit.generator.make_look(rng)
+	course.add_child(bystander)
+	var player := CAMERAMAN.instantiate() as Cameraman
+	player.position = Vector3(-1.0, 0, 0)
+	player.rotation.y = -PI * 0.5
+	course.add_child(player)
+	Input.action_press(&"move_forward")
+	for frame in 125:
+		await get_tree().physics_frame
+	Input.action_release(&"move_forward")
+	assert(bystander.position.x > 0.5 and bystander.position.x < 1.23)
+	assert(player.position.distance_to(bystander.position) > 0.51)
+	var walker := BaysideCastActor.place(
+		course, "Walker", ACTOR, Vector3(-2.4, 0, 3), _kit.generator.make_look(rng)
+	)
+	player.position = Vector3(-1.4, 0, 3)
+	player.velocity = Vector3.ZERO
+	walker.route(PackedVector3Array([Vector3(0.6, 0, 3)]), 1.75)
+	for frame in 130:
+		await get_tree().physics_frame
+		walker.advance_walk(1.0 / 60.0)
+	assert(player.position.x > -1.25, "An approaching NPC nudges the stationary player.")
+	bystander.position = Vector3(-1.4, 0, -3)
+	walker.position = Vector3(-2.4, 0, -3)
+	walker.route(PackedVector3Array([Vector3(0.6, 0, -3)]), 1.75)
+	for frame in 130:
+		await get_tree().physics_frame
+		walker.advance_walk(1.0 / 60.0)
+	assert(bystander.position.x > -1.25, "The same collision response works between NPCs.")
+	await _check_return_to_mark(walker, player)
+	course.queue_free()
+	await course.tree_exited
+	print("Player and NPCs give way on contact and stop at solid scenery")
+	return true
+
+
+func _check_return_to_mark(actor: BaysideCastActor, player: Cameraman) -> void:
+	var mark := Vector3(-2.4, 0.0, 2.4)
+	actor.halt()
+	actor.position = mark
+	actor.return_to_mark_on_push = true
+	actor.look_at_node(player.camera)
+	actor.speak(null, [], "plain", 0.0, 8.0)
+	player.position = mark - Vector3.RIGHT
+	player.velocity = Vector3.ZERO
+	Input.action_press(&"move_forward")
+	for frame in 72:
+		await get_tree().physics_frame
+	Input.action_release(&"move_forward")
+	assert(actor.position.distance_to(mark) > 0.75, "The performer still yields to a shove.")
+	player.position = mark
+	player.velocity = Vector3.ZERO
+	for frame in 105:
+		await get_tree().physics_frame
+	var distance := actor.position.distance_to(mark)
+	assert(distance > 0.48 and distance < 0.78, "The performer waits at the occupied mark.")
+	assert(player.position.distance_to(mark) < 0.10, "The performer gives the player room.")
+	player.position = mark + Vector3.BACK * 2.1
+	for frame in 100:
+		var before := actor.position
+		await get_tree().physics_frame
+		assert(actor.position.distance_to(before) < 0.045, "The performer walks back in steps.")
+	assert(actor.position.distance_to(mark) < 0.075, "The performer returns when the mark clears.")
+	assert(actor.speaking() and actor.aim_node == player.camera and not actor.walking())
+
+	player.position = mark - Vector3.RIGHT
+	player.velocity = Vector3.ZERO
+	Input.action_press(&"move_forward")
+	for frame in 54:
+		await get_tree().physics_frame
+	Input.action_release(&"move_forward")
+	assert(actor.position.distance_to(mark) > 0.45)
+	player.position = mark + Vector3.BACK * 2.1
+	player.velocity = Vector3.ZERO
+	var next_mark := mark + Vector3(0.7, 0.0, -1.3)
+	actor.route(PackedVector3Array([next_mark]), 1.40)
+	for frame in 135:
+		actor.advance_walk(1.0 / 60.0)
+		await get_tree().physics_frame
+	assert(actor.position.distance_to(next_mark) < 0.075, "The next cue replaces the old mark.")
+
+	var blocked_mark := next_mark + Vector3.RIGHT
+	player.position = blocked_mark
+	player.set_physics_process(false)
+	actor.route(PackedVector3Array([blocked_mark]), 1.40)
+	actor._push_along(Vector3.LEFT, 1.6)
+	for frame in 150:
+		actor.advance_walk(1.0 / 60.0)
+		await get_tree().physics_frame
+	assert(not actor.walking() and actor.position.distance_to(blocked_mark) > 0.48)
+	player.position = blocked_mark + Vector3.BACK * 2.1
+	player.set_physics_process(true)
+	for frame in 100:
+		await get_tree().physics_frame
+	assert(actor.position.distance_to(blocked_mark) < 0.075, "They finish getting into place.")
+	print("Speaking performers walk back after shoves and move on at the next cue")
+
+
+func _check_prop_contacts() -> bool:
+	var course := Node3D.new()
+	add_child(course)
+	var geo := BaysideMeshes.new(course)
+	geo.collider(Vector3(0.0, -0.15, 0.0), Vector3(16.0, 0.3, 12.0))
+	var first := BaysideShoppingCart.place(course, Vector3.ZERO, -PI * 0.5)
+	var second := BaysideShoppingCart.place(course, Vector3(1.5, 0, 0), -PI * 0.5)
+	var shelf_at := Vector3(1, 0, 3.25)
+	var produce_at := Vector3(1, 0, -3.25)
+	BaysideShelf.place(course, geo, &"ShelfBay", shelf_at, Vector3(1.60, 2.03, 1.98))
+	BaysideShelf.place(course, geo, &"ProduceBin", produce_at, Vector3(1.64, 0.91, 2.5))
+	geo.finish()
+	var shelf := course.get_node("ShelfBay") as BaysideShelf
+	var produce := course.get_node("ProduceBin") as BaysideShelf
+	assert(course.find_children("*", "RigidBody3D", true, false).is_empty())
+	var player := CAMERAMAN.instantiate() as Cameraman
+	player.position = Vector3(-1.5, 0.0, 0.07)
+	player.rotation.y = -PI * 0.5
+	course.add_child(player)
+	Input.action_press(&"move_forward")
+	for frame in 100:
+		await get_tree().physics_frame
+	Input.action_release(&"move_forward")
+	assert(first.position.x > 0.45 and second.position.x > 1.8, "Cart bumps pass momentum along.")
+	assert(absf(first.rotation.y + PI * 0.5) > 0.02, "An off-centre bump turns the cart.")
+	player.position = Vector3(-1.5, 0, shelf_at.z)
+	player.velocity = Vector3.ZERO
+	Input.action_press(&"move_forward")
+	for frame in 52:
+		await get_tree().physics_frame
+	Input.action_release(&"move_forward")
+	var produce_cart := BaysideShoppingCart.place(
+		course, Vector3(-0.77, 0, produce_at.z), -PI * 0.5
+	)
+	var produce_spills: Array[PhysicsBody3D] = []
+	produce.stock_spilled.connect(
+		func(_at: Vector3, instigator: PhysicsBody3D) -> void: produce_spills.append(instigator)
+	)
+	produce_cart.shove(player)
+	for frame in 115:
+		await get_tree().physics_frame
+	assert(produce_spills.has(player), "A coasting cart keeps the source of the shove.")
+	assert(player.position.x < 0.10 and produce_cart.position.x < -0.30)
+	for display in [shelf, produce]:
+		var loose: Array[Node] = display.find_children("LooseGrocery*", "RigidBody3D", true, false)
+		assert(loose.size() >= 1 and loose.size() < 48)
+		assert(
+			loose.any(func(item: RigidBody3D) -> bool: return item.global_position.y < 0.32),
+			(
+				"The loose items from %s should reach the floor. Final positions %s"
+				% [
+					display.name,
+					loose.map(func(item: RigidBody3D) -> Vector3: return item.global_position)
+				]
+			)
+		)
+	assert(not (first.rolling() or second.rolling() or produce_cart.rolling()))
+	course.queue_free()
+	await course.tree_exited
+	var release_at := Time.get_ticks_msec() + 150
+	while Time.get_ticks_msec() < release_at:
+		await get_tree().process_frame
+	print("Cart nudges and chain impacts, shelf and produce spills, and solid fixtures verified")
+	return true
+
+
+func _check_shopping_visits() -> bool:
+	Profile.unlock_all()
+	_game = GAME.instantiate()
+	add_child(_game)
+	for level in [0, 1]:
+		_game._start_level(level)
+		if DisplayServer.get_name() == "headless":
+			_game.set_process(false)
+		var take := _game.get_node("Stage").get_child(0) as BaysideTake
+		var guests: Array[BaysideStoreVisits.Visit] = []
+		for person: BaysideShoppers.Shopper in take._shoppers.people.values():
+			if person.visit:
+				guests.append(person.visit)
+		var incoming := take._shoppers.people["PlazaWalker"].visit as BaysideStoreVisits.Visit
+		var entered := false
+		var left := false
+		var previous := incoming.actor.position.z
+		for frame in 12000:
+			await get_tree().physics_frame
+			var at := incoming.actor.position
+			if previous > -125.0 and at.z <= -125.0:
+				entered = absf(at.x - 167.0) < 1.20
+			if previous < -120.0 and at.z >= -120.0 and incoming.scanned == incoming.goods.size():
+				left = absf(at.x - 173.0) < 1.20
+			previous = at.z
+			if guests.all(
+				func(visit: BaysideStoreVisits.Visit) -> bool: return visit.completed > 0
+			):
+				break
+		assert(entered and left, "A shopper walks in, checks out, and exits through the doors.")
+		for visit in guests:
+			assert(visit.completed > 0, "%s was unable to finish their visit." % visit.actor.name)
+		print("Level %d completed %d independent supermarket visits" % [level + 1, guests.size()])
+		_game._show_main_menu()
+		await get_tree().process_frame
+	_game._ui.stop_audio()
+	_game.queue_free()
+	await _game.tree_exited
+	var release_at := Time.get_ticks_msec() + 150
+	while Time.get_ticks_msec() < release_at:
+		await get_tree().process_frame
+	return true
 
 
 func _check_levels(capture: bool) -> bool:

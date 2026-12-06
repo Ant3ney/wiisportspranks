@@ -1,0 +1,56 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/waterfront/waterfront_geometry.scn" id="1_geometry"]
+[ext_resource type="Shader" path="res://gameplay/bayside/bayside_sky.gdshader" id="2_sky"]
+[ext_resource type="Shader" path="res://gameplay/waterfront/ocean.gdshader" id="3_water"]
+
+[sub_resource type="ShaderMaterial" id="SkyMaterial"]
+shader = ExtResource("2_sky")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMaterial")
+
+[sub_resource type="Environment" id="Daylight"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.94, 0.98, 1, 1)
+ambient_light_energy = 0.53
+reflected_light_source = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.62, 0.82, 0.94, 1)
+fog_sky_affect = 0.0
+fog_depth_begin = 2500.0
+fog_depth_end = 4600.0
+fog_depth_curve = 1.0
+
+[sub_resource type="ShaderMaterial" id="SeaMaterial"]
+shader = ExtResource("3_water")
+
+[sub_resource type="PlaneMesh" id="SeaSurface"]
+material = SubResource("SeaMaterial")
+size = Vector2(12000, 6000)
+
+[node name="BaysideWaterfront" type="Node3D"]
+
+[node name="Daylight" type="WorldEnvironment" parent="."]
+environment = SubResource("Daylight")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-45, -38, 0)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 0.84
+shadow_enabled = true
+shadow_bias = 0.20
+shadow_normal_bias = 1.25
+directional_shadow_mode = 1
+directional_shadow_max_distance = 145.0
+directional_shadow_split_1 = 0.28
+
+[node name="Ocean" type="MeshInstance3D" parent="."]
+position = Vector3(800, 0, 3000)
+cast_shadow = 0
+mesh = SubResource("SeaSurface")
+
+[node name="WaterfrontGeometry" parent="." instance=ExtResource("1_geometry")]

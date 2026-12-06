@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FilmingAngerRules" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://gameplay/filming/anger_rules.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+patience_by_name = Dictionary[String, float]({"cal": 1.12, "tariq": 1.03, "mara": 0.88, "guard": 0.90})
+temperament_by_name = Dictionary[String, int]({"cal": 0, "tariq": 1, "mara": 2, "FrontWindow": 3, "PantryBrowser": 2, "BackShelfShopper": 3})
+weapon_by_name = Dictionary[String, int]({"FrontWindow": 2})
+security_delay = 10.0
+police_delay = 23.0
+escort_disruption = 56.0

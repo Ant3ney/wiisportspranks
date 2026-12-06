@@ -50,6 +50,8 @@ func _process_modification_with_delta(delta: float) -> void:
 			tilt = (0.18 + absf(sin(gesture_time * 13.0)) * 0.12) * gesture_weight
 		"flinch":
 			tilt = -0.24 * gesture_weight
+		"push_back", "swing":
+			tilt = 0.24 * gesture_weight * sin(clampf(gesture_time * 3.6, 0.0, 1.0) * PI * 0.5)
 	tilt += reach_weight * 0.14
 	var glance := gaze.x * 0.22
 	_rotate(rig, _spine, Quaternion(Vector3.UP, glance) * Quaternion(Vector3.RIGHT, tilt))
@@ -78,7 +80,16 @@ func _process_modification_with_delta(delta: float) -> void:
 			target_hand = hand.lerp(_gesture_hand(rig, arm.x, target_hand, side), gesture_weight)
 		if carrying_basket and side > 0.0:
 			target_hand = Vector3(0.34, 0.70, 0.10)
-		if is_instance_valid(reach) and reach_weight > 0.001 and (reach_both or side > 0.0):
+		var gesture_hand := (
+			gesture in ["push_back", "swing", "detain"]
+			or (side < 0.0 and gesture in ["radio", "call"])
+		)
+		if (
+			not (gesture_hand and gesture_weight > 0.01)
+			and is_instance_valid(reach)
+			and reach_weight > 0.001
+			and (reach_both or side > 0.0)
+		):
 			var grip := rig.to_local(reach.to_global(Vector3(-side * 0.17, 0.04, 0.025)))
 			target_hand = target_hand.lerp(grip, reach_weight)
 		if not hand.is_equal_approx(target_hand):
@@ -115,6 +126,9 @@ func _gesture_hand(rig: Skeleton3D, upper: int, hand: Vector3, side: float) -> V
 		"radio":
 			if side < 0.0:
 				return Vector3(-0.15, 1.30, 0.24)
+		"call":
+			if side < 0.0:
+				return Vector3(-0.19, 1.46, 0.08)
 		"laugh":
 			if side < 0.0:
 				return Vector3(-0.10, 1.08 + sin(gesture_time * 8.0) * 0.05, 0.24)
@@ -122,6 +136,14 @@ func _gesture_hand(rig: Skeleton3D, upper: int, hand: Vector3, side: float) -> V
 			return Vector3(-side * 0.11, 0.94 + side * 0.045, 0.20)
 		"flinch":
 			return Vector3(side * 0.27, 1.16, 0.25)
+		"push_back", "detain":
+			var reach_amount := smoothstep(0.04, 0.22, gesture_time)
+			return Vector3(side * 0.22, 1.08, lerpf(0.20, 0.46, reach_amount))
+		"swing":
+			if side < 0.0:
+				var arc := smoothstep(0.07, 0.26, gesture_time)
+				return Vector3(lerpf(-0.43, -0.03, arc), lerpf(1.44, 1.11, arc), 0.15 + arc * 0.33)
+			return Vector3(0.20, 1.02, 0.22)
 		"browse", "stock", "phone", "compare":
 			if side < 0.0:
 				if gesture == "stock":

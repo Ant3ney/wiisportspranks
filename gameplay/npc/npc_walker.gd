@@ -1,5 +1,5 @@
 class_name NpcWalker
-extends CharacterBody3D
+extends WalkingBody
 
 const WORLD_LAYER := 1
 const PLAYER_LAYER := 2
@@ -29,13 +29,14 @@ func configure_body(radius: float, height: float) -> void:
 	add_child(capsule(radius, height))
 
 
-func step(motion: Vector3, slide := true) -> Vector3:
-	var start := global_position
-	var hit := move_and_collide(motion)
-	if hit and slide:
-		var along := hit.get_remainder().slide(hit.get_normal())
-		move_and_collide(Vector3(along.x, 0.0, along.z))
-	return global_position - start
+func _physics_process(delta: float) -> void:
+	var shove := take_push(delta)
+	if not shove.is_zero_approx():
+		_bump_step(shove, delta)
+
+
+func _bump_step(shove: Vector3, _delta: float) -> void:
+	step(shove)
 
 
 func detour_to(goal: Vector3, companion: PhysicsBody3D = null) -> Vector3:

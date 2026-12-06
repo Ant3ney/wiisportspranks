@@ -33,6 +33,7 @@ const AWNINGS := [
 ]
 
 var doors: Array[BaysideDoor] = []
+var shelves: Array[BaysideShelf] = []
 var _parent: Node3D
 var _geo: BaysideMeshes
 var _glass := StandardMaterial3D.new()
@@ -244,13 +245,29 @@ func _customer_floor() -> void:
 	_mark_floor()
 	for x in [151.4, 154.6, 158.0, 161.6]:
 		for north in [129.8, 133.2, 141.0, 145.1]:
-			_fixture(&"ProduceBin", x, north, Vector3(1.64, 0.91, 2.50))
+			shelves.append(
+				BaysideShelf.place(
+					_parent,
+					_geo,
+					&"ProduceBin",
+					BaysideMeshes.point(x, north, BaysideMeshes.FLOOR),
+					Vector3(1.64, 0.91, 2.50)
+				)
+			)
 	for x_index in range(11):
 		var x := 170.8 + x_index * 4.61
 		for row in [138.0, 152.2]:
 			var count := 5 if is_equal_approx(row, 138.0) else 3
 			for i in count:
-				_fixture(&"ShelfBay", x, row + 0.99 + 1.98 * i, Vector3(1.60, 2.03, 1.98))
+				shelves.append(
+					BaysideShelf.place(
+						_parent,
+						_geo,
+						&"ShelfBay",
+						BaysideMeshes.point(x, row + 0.99 + 1.98 * i, BaysideMeshes.FLOOR),
+						Vector3(1.60, 2.03, 1.98)
+					)
+				)
 		_sign(
 			"%02d  %s" % [x_index + 1, ["CEREAL", "BEVERAGES", "PANTRY", "BAKING"][x_index % 4]],
 			x,

@@ -1,11 +1,29 @@
 class_name BaysideShoppers
 extends Node3D
 
+signal item_scanned
+signal disturbance(event: String, at: Vector3, radius: float, source: RID)
+
 const NPC := preload("res://gameplay/npc/npc_actor.tscn")
 const NINA := preload("res://assets/bayside/nina_cole.glb")
 const RESIDENTS := preload("res://data/npc/presets/residents.tres")
 const MANAGER_LOOK := preload("res://data/npc/looks/bayside_manager.tres")
+const AUTHORED_VOICES := [
+	"marcos",
+	"renee",
+	"owen",
+	"lena",
+	"nina",
+	"clerk",
+	"manager",
+	"cal",
+	"tariq",
+	"mara",
+	"leila",
+	"guard"
+]
 const ATTENTION := FilmingAwareness.State
+const VISIT := BaysideStoreVisits.Stage
 const CAST_PARTS := {
 	"marcos": {&"body": &"regular", &"hair": &"crop"},
 	"renee": {&"hair": &"bob", &"accessory": &"square_glasses"},
@@ -22,7 +40,9 @@ const CAST_PARTS := {
 
 class Shopper:
 	var actor: BaysideCastActor
+	var voice := "shopper_male"
 	var cart: BaysideShoppingCart
+	var visit: BaysideStoreVisits.Visit
 	var awareness := FilmingAwareness.new()
 	var automatic := true
 	var routine := ""
@@ -44,10 +64,13 @@ class Shopper:
 var people: Dictionary[String, Shopper] = {}
 var encounters: Array[Shopper] = []
 var _rng := RandomNumberGenerator.new()
+var _visits: BaysideStoreVisits
 
 
 func _ready() -> void:
 	_rng.seed = _seed()
+	_visits = BaysideStoreVisits.new(_seed())
+	_visits.item_scanned.connect(item_scanned.emit)
 	_populate()
 
 
@@ -78,46 +101,46 @@ func _populate() -> void:
 	_place("Robyn", at(175.58, 118.55), "linen", "chat", -1.6)
 	var phone := _place("PhoneShopper", at(180.62, 118.5), "lavender", "phone", 0.46)
 	phone.actor.set_prop("phone", Color("#3a4b6b"))
-	_patrol(
-		_place("PlazaWalker", at(184.0, 115.60), "pine", "", 1.57),
-		route([Vector2(184.0, 115.60), Vector2(200.0, 115.60)])
-	)
+	_place("PlazaWalker", at(184.0, 115.60), "pine", "", -1.57)
+	_visit("PlazaWalker", Vector2(205.4, 115.4), [&"cereal", &"milk"], VISIT.PLAZA, 2.6)
 	var plaza_cart := _place("PlazaCart", at(197, 117.0), "lemon", "", -PI * 0.5)
 	attach_cart(plaza_cart, at(196.03, 117.0), PI * 0.5)
 	_patrol(plaza_cart, route([Vector2(197, 117.0), Vector2(186.0, 117.0)]), true)
 	_place("CafeShopper", at(160.2, 116.38), "pine", "chat", 0.1)
+	_visit("CafeShopper", Vector2(157.0, 116.30), [&"fruit"], VISIT.PLAZA, 14.3)
 	var cereal := _place("CerealBrowser", at(174.12, 145.25), "seafoam", "compare", PI * 0.5)
 	cereal.actor.set_prop("box", Color("#e6ab52"))
+	_visit("CerealBrowser", Vector2(189.9, 116.55), [&"cereal", &"bread"], VISIT.SHOP, 12.0)
 	var stocker := _place("PantryStocker", at(181.32, 138.80), "pine", "stock", -PI * 0.5)
 	stocker.actor.set_prop("box", Color("#dc8a64"))
-	_patrol(
-		_place("CrossAisleShopper", at(181.7, 135.22), "lemon", "", -PI * 0.5),
-		route([Vector2(181.7, 135.22), Vector2(168.45, 135.22)])
-	)
+	_patrol(stocker, route([Vector2(181.32, 138.80), Vector2(181.32, 142.20)]))
+	_place("CrossAisleShopper", at(181.7, 135.22), "lemon", "", -PI * 0.5)
+	_visit("CrossAisleShopper", Vector2(181.65, 115.15), [&"milk"], VISIT.SHOP, 9.0)
 	_place("ProduceBrowser", at(160.10, 140.25), "pool", "browse", 0.91)
+	_visit("ProduceBrowser", Vector2(148.4, 115.8), [&"greens", &"fruit"], VISIT.SHOP, 4.0)
 	_place("ProduceNeighbor", at(162.92, 141.24), "lavender", "browse", -1.44)
 	var produce_cart := _place("ProduceCart", at(155.64, 136.59), "plum", "", PI * 0.5)
 	attach_cart(produce_cart, at(156.61, 136.59), -PI * 0.5)
 	_patrol(produce_cart, route([Vector2(155.64, 136.59), Vector2(162.56, 136.59)]), true)
 	_place("Cashier", at(179.55, 128.25), "pine", "stock", -PI * 0.5)
-	var cashier_customer := _place("CheckoutCustomer", at(177.40, 128.10), "seafoam", "chat", 1.28)
-	attach_cart(cashier_customer, at(176.48, 127.6), -0.08)
-	_place("LineCustomer", at(177.7, 130.65), "linen", "phone", PI)
+	_place("CheckoutCustomer", at(177.05, 133.80), "seafoam", "chat", 1.28)
+	_visit("CheckoutCustomer", Vector2(184.3, 116.45), [&"fruit", &"bread"], VISIT.TO_CHECKOUT, 1.7)
+	_place("LineCustomer", at(180.72, 130.65), "linen", "phone", PI)
 	var drinks := _place("BackAisleCart", at(184.75, 150.6), "lemon", "", 1.57)
 	attach_cart(drinks, at(185.72, 150.6), -PI * 0.5)
 	_patrol(drinks, route([Vector2(184.75, 150.6), Vector2(193.75, 150.6)]), true)
 
 
-func advance(delta: float) -> void:
+func advance(delta: float, held: Array[BaysideCastActor] = []) -> void:
 	for person: Shopper in people.values():
+		if person.actor in held or person.actor.using_device():
+			person.actor.stand()
+			continue
 		var cart := (
 			person.cart if person.driving and person.cart and not person.cart.rolling() else null
 		)
-		var driving := cart != null and person.actor.walking()
 		if person.cart:
 			person.cart.set_driver(person.actor if cart else null)
-			if not driving:
-				person.cart.coast(delta)
 		person.actor.advance_walk(delta, cart)
 		if person.collecting:
 			_collect(person)
@@ -128,7 +151,11 @@ func advance(delta: float) -> void:
 			else:
 				_resume(person)
 		if person.awareness.state in [ATTENTION.SHOPPING, ATTENTION.RESUMING]:
-			_shop(person, delta)
+			if person.visit:
+				person.awareness.state = ATTENTION.SHOPPING
+				_visits.advance(person.visit, delta)
+			else:
+				_shop(person, delta)
 
 
 func disturb(event: String, source: Vector3, radius: float, body := RID()) -> void:
@@ -149,7 +176,7 @@ func disturb(event: String, source: Vector3, radius: float, body := RID()) -> vo
 				actor.head(), source, NpcWalker.WORLD_LAYER | NpcWalker.CART_LAYER, excluded
 			)
 			visible = space.intersect_ray(ray).is_empty()
-		var audible := distance < radius
+		var audible := actor.hears(source, radius)
 		if not person.awareness.register(event, visible, audible):
 			continue
 		if person.automatic and _rng.randf() < person.curiosity:
@@ -160,6 +187,7 @@ func disturb(event: String, source: Vector3, radius: float, body := RID()) -> vo
 				_rng.randf_range(0.18, 1.48),
 				_rng.randf_range(1.1, 4.6)
 			)
+	disturbance.emit(event, source, radius, body)
 
 
 func presenter_reactions(dex: Vector3, camera: Vector3) -> void:
@@ -172,6 +200,8 @@ func presenter_reactions(dex: Vector3, camera: Vector3) -> void:
 func _notice(
 	person: Shopper, source: Vector3, reaction: String, delay: float, duration: float
 ) -> void:
+	if person.visit and person.awareness.state == ATTENTION.SHOPPING:
+		person.focus = person.actor.target()
 	person.noticed_at = source
 	person.reaction = reaction
 	person.awareness.notice(delay, duration)
@@ -243,6 +273,10 @@ func _place(
 	var performer := BaysideCastActor.place(self, id, scene, at_point, look)
 	performer.rotation.y = yaw
 	var person := Shopper.new(performer)
+	if id in AUTHORED_VOICES:
+		person.voice = id
+	elif look and look.parts.get(&"hair", &"") in [&"bob", &"pony"]:
+		person.voice = "shopper_female"
 	person.routine = routine
 	person.focus = at_point + performer.global_basis.z * 0.48 + Vector3.UP * 1.12
 	person.curiosity = _rng.randf_range(0.25, 0.95)
@@ -259,11 +293,31 @@ func _patrol(person: Shopper, path: PackedVector3Array, with_cart := false) -> v
 		person.actor.reach_for(person.cart.grip)
 
 
+func _visit(
+	id: String,
+	home: Vector2,
+	goods: Array[StringName],
+	stage: BaysideStoreVisits.Stage,
+	delay: float
+) -> void:
+	var person := people[id]
+	person.visit = _visits.assign(person.actor, home, goods, stage, delay)
+
+
 func _shop(person: Shopper, delta: float) -> void:
 	if person.actor.walking():
 		return
 	person.timer -= delta
 	if person.timer > 0.0:
+		if (
+			person.routine == "stock"
+			and not person.home_route.is_empty()
+			and not person.actor.gesture_active()
+		):
+			var shelf := person.actor.position + Vector3.LEFT + Vector3.UP * 1.1
+			person.actor.face(shelf, 0.67)
+			person.actor.look_at_point(shelf)
+			person.actor.gesture("stock", minf(2.2, person.timer))
 		return
 	person.timer = _rng.randf_range(2.4, 5.7)
 	person.awareness.state = ATTENTION.SHOPPING

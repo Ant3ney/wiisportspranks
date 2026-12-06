@@ -1,11 +1,24 @@
 @tool
 class_name NpcActor
-extends Node3D
+extends NpcWalker
 
 const FACIAL_SHAPES := [
-	&"viseme_AA", &"viseme_EE", &"viseme_IH", &"viseme_OH", &"viseme_OO", &"viseme_MBP",
-	&"viseme_FV", &"blink_L", &"blink_R", &"smile", &"frown", &"surprise",
-	&"gaze_left", &"gaze_right", &"gaze_up", &"gaze_down",
+	&"viseme_AA",
+	&"viseme_EE",
+	&"viseme_IH",
+	&"viseme_OH",
+	&"viseme_OO",
+	&"viseme_MBP",
+	&"viseme_FV",
+	&"blink_L",
+	&"blink_R",
+	&"smile",
+	&"frown",
+	&"surprise",
+	&"gaze_left",
+	&"gaze_right",
+	&"gaze_up",
+	&"gaze_down",
 ]
 
 @export var look: NpcLook
@@ -42,7 +55,7 @@ func _ready() -> void:
 	add_child(kit.new_contact_shadow())
 	_play_setup()
 	if blocks_player and not preview:
-		_add_collider(body.body_scale)
+		configure_body(0.30 * body.body_scale, 1.75 * body.body_scale)
 
 
 func _process(delta: float) -> void:
@@ -89,11 +102,3 @@ func _play_setup() -> void:
 		var animation := animator.get_animation(animator.current_animation)
 		animator.seek(animation.length * phase, true)
 	_animation_delta = phase * 0.06
-
-
-func _add_collider(body_scale: float) -> void:
-	var body := StaticBody3D.new()
-	body.collision_layer = NpcWalker.ACTOR_LAYER
-	body.collision_mask = 0
-	body.add_child(NpcWalker.capsule(0.30 * body_scale, 1.75 * body_scale))
-	add_child(body)

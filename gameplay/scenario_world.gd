@@ -12,6 +12,9 @@ signal captions_changed(lines: Array[String])
 @export var playable_ending := false
 
 var scenario: ScenarioData
+var development_tools := false
+var free_play := false
+var terminal_result := ""
 
 @onready var player_spawn: Marker3D = $PlayerSpawn
 
@@ -26,6 +29,10 @@ func prepare_player(player: Cameraman) -> void:
 
 func start_recording() -> void:
 	pass
+
+
+func continue_simulation() -> void:
+	free_play = true
 
 
 func take_summary() -> String:

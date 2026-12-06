@@ -1,11 +1,16 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://gameplay/cameraman.gd" id="1"]
+[ext_resource type="Shader" path="res://gameplay/zoom_defocus.gdshader" id="2"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule"]
 resource_local_to_scene = true
 radius = 0.32
 height = 1.65
+
+[sub_resource type="ShaderMaterial" id="ZoomDefocus"]
+resource_local_to_scene = true
+shader = ExtResource("2")
 
 [node name="Cameraman" type="CharacterBody3D"]
 collision_layer = 2
@@ -24,3 +29,28 @@ current = true
 fov = 70.0
 near = 0.06
 far = 100.0
+
+[node name="RecordingListener" type="AudioListener3D" parent="Camera"]
+
+[node name="ZoomEffect" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Defocus" type="ColorRect" parent="ZoomEffect"]
+visible = false
+material = SubResource("ZoomDefocus")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="EndingShade" type="ColorRect" parent="ZoomEffect"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.02, 0.025, 0.04, 0)

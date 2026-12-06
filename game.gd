@@ -13,6 +13,7 @@ var _screen := Screen.MAIN
 var _settings_parent := Screen.MAIN
 var _level_index := -1
 var _world: ScenarioWorld
+var _result_detail := ""
 var _mouse_capture_grace := 0.0
 var _restore_web_fullscreen := false
 var _quitting := false
@@ -113,6 +114,7 @@ func _start_level(index: int) -> void:
 		push_warning("Scenario scene must extend ScenarioWorld: %s" % scenario.id)
 		_world = PRACTICE_SET.instantiate() as ScenarioWorld
 	_world.configure(scenario)
+	_world.development_tools = show_development_controls and OS.is_debug_build()
 	_stage.add_child(_world)
 	_world.succeeded.connect(_on_world_success.bind(_world), CONNECT_DEFERRED)
 	_world.failed.connect(_on_world_failure.bind(_world), CONNECT_DEFERRED)
@@ -148,6 +150,11 @@ func _start_recording() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
+func _continue_scenario() -> void:
+	_world.continue_simulation()
+	_start_recording()
+
+
 func _show_pause() -> void:
 	var dialog := MenuDialog.new("Paused", "%02d  %s" % [_level_index + 1, _scenario().title])
 	var resume := dialog.add_action("Resume", _start_recording, UiKit.Action.PRIMARY)
@@ -157,8 +164,10 @@ func _show_pause() -> void:
 	dialog.body.add_child(choices)
 	dialog.add_action("Restart Level", _restart_level, UiKit.Action.OUTLINE, choices)
 	dialog.add_action("Settings", _open_settings, UiKit.Action.OUTLINE, choices)
+	if _world.free_play:
+		dialog.add_action("Scenario Results", _show_result.bind(true))
 	dialog.add_action("Return to Main Menu", _show_main_menu)
-	if show_development_controls:
+	if show_development_controls and not _world.free_play:
 		dialog.body.add_child(UiKit.rule())
 		dialog.body.add_child(UiKit.label("Level testing", 17, UiKit.MUTED, UiKit.font_bold()))
 		var testing := UiKit.row(10)
@@ -188,16 +197,27 @@ func _restart_level() -> void:
 
 
 func _on_world_success(world: ScenarioWorld) -> void:
-	if world == _world and _screen in [Screen.PLAYING, Screen.PAUSED]:
+	if (
+		world == _world
+		and _world
+		and (not _world.free_play or not _world.terminal_result.is_empty())
+		and _screen in [Screen.PLAYING, Screen.PAUSED]
+	):
 		_succeed_level()
 
 
 func _on_world_failure(world: ScenarioWorld) -> void:
-	if world == _world and _screen in [Screen.PLAYING, Screen.PAUSED]:
+	if (
+		world == _world
+		and _world
+		and not _world.free_play
+		and _screen in [Screen.PLAYING, Screen.PAUSED]
+	):
 		_fail_level()
 
 
 func _succeed_level() -> void:
+	_result_detail = _world.take_summary()
 	Profile.record_completion(_scenario().id)
 	if _world.playable_ending:
 		_show_result(true)
@@ -214,28 +234,37 @@ func _fail_level() -> void:
 
 
 func _show_result(success: bool) -> void:
-	var take_detail := _world.take_summary() if success and _world else ""
-	_close_world()
+	if not success:
+		_close_world()
 	var next := _level_index + 1
 	var has_next := Progression.CAMPAIGN.contains(next)
+	var terminal := success and not _world.terminal_result.is_empty()
 	var title := "Level Failed"
 	var caption := _scenario().title
 	if success:
 		title = "Level Complete" if has_next else "Campaign Complete"
 		if not has_next:
 			caption = "%d of %d scenarios completed" % [Progression.completed_count(), next]
+	if terminal:
+		title = _world.terminal_result
 
 	var dialog := MenuDialog.new(title, caption, false)
-	if not take_detail.is_empty():
-		dialog.body.add_child(UiKit.label(take_detail, 18, UiKit.MUTED))
+	if not _result_detail.is_empty():
+		dialog.body.add_child(UiKit.label(_result_detail, 18, UiKit.MUTED))
+	if success and not terminal:
+		var keep_playing := dialog.add_action("Continue", _continue_scenario, UiKit.Action.PRIMARY)
+		keep_playing.action_mode = BaseButton.ACTION_MODE_BUTTON_PRESS
 	if success and has_next:
-		dialog.add_action("Continue to Next Level", _start_level.bind(next), UiKit.Action.PRIMARY)
+		var next_style := UiKit.Action.PRIMARY if terminal else UiKit.Action.OUTLINE
+		dialog.add_action("Continue to Next Level", _start_level.bind(next), next_style)
 	var replay := "Replay Level" if success else "Retry Level"
-	var replay_style := UiKit.Action.OUTLINE if success and has_next else UiKit.Action.PRIMARY
+	var replay_style := (
+		UiKit.Action.OUTLINE if success and (has_next or not terminal) else UiKit.Action.PRIMARY
+	)
 	dialog.add_action(replay, _restart_level, replay_style)
 	dialog.add_action("Scenario Select", _show_scenarios)
 	_present(Screen.RESULT, dialog, dialog.primary)
-	if success:
+	if success and (terminal or not _world.free_play):
 		_ui.play_completion()
 
 
@@ -277,6 +306,7 @@ func _close_world() -> void:
 		_stage.remove_child(node)
 		node.queue_free()
 	_world = null
+	_result_detail = ""
 
 
 func _scenario() -> ScenarioData:

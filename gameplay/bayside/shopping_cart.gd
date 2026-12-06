@@ -7,17 +7,21 @@ const PAVER_ROLL := preload("res://assets/audio/bayside/cart_roll_plaza.ogg")
 const CLANK := preload("res://assets/audio/bayside/cart_bump.ogg")
 const WHEEL_RADIUS := 0.061
 const DRAG := 2.65
+const SPIN_DRAG := 5.0
 
 var grip: Node3D
 var shove_count := 0
 var _wheels: Array[Node3D] = []
 var _coast := Vector3.ZERO
+var _spin := 0.0
+var _last_move := -1
 var _roll: AudioStreamPlayer3D
 var _tile_roll: AudioStreamOggVorbis
 var _paver_roll: AudioStreamOggVorbis
 var _clank: AudioStreamPlayer3D
 var _collision_cooldown := 0.0
 var _driver: PhysicsBody3D
+var _impact_source: PhysicsBody3D
 
 
 static func place(parent: Node3D, at: Vector3, heading: float) -> BaysideShoppingCart:
@@ -76,20 +80,52 @@ func roll_toward(at: Vector3, actor: PhysicsBody3D, delta: float) -> Vector3:
 	return move_with(actor, (at - global_position).limit_length(delta * 1.21), delta)
 
 
-func shove() -> void:
+func shove(instigator: PhysicsBody3D = null) -> void:
+	_impact_source = instigator
 	_coast = -global_basis.z * 2.77
+	_spin = 0.0
 	shove_count += 1
 	_clank.play()
 	_collision_cooldown = 0.22
 
 
 func rolling() -> bool:
-	return _coast.length_squared() > 0.001
+	return _coast.length_squared() > 0.001 or absf(_spin) > 0.02
 
 
-func coast(delta: float) -> void:
-	_move(_coast * delta, delta)
+func receive_impact(push: Vector3, contact: Vector3, instigator: PhysicsBody3D = null) -> void:
+	var speed := push.length()
+	if speed < 0.43:
+		return
+	if _collision_cooldown <= 0.0 and speed > 0.95:
+		_clank.pitch_scale = clampf(0.92 + speed * 0.045, 0.95, 1.12)
+		_clank.play()
+		_collision_cooldown = 0.29
+	if is_instance_valid(_driver):
+		return
+	var direction := push / speed
+	var wanted := minf(speed * 0.56, 2.45)
+	var change := maxf(0.0, wanted - _coast.dot(direction))
+	_coast = (_coast + direction * change).limit_length(2.85)
+	if change > 0.05:
+		_impact_source = instigator
+	var torque := (contact - global_position).cross(push).y * 1.15
+	_spin = lerpf(_spin, clampf(torque, -2.15, 2.15), 0.67)
+
+
+func _physics_process(delta: float) -> void:
+	if _last_move == Engine.get_physics_frames():
+		return
+	if not (rolling() or _roll.playing or _collision_cooldown > 0.0):
+		return
+	var instigator := _impact_source if is_instance_valid(_impact_source) else null
+	_move(_coast * delta, delta, instigator)
 	_coast = _coast.move_toward(Vector3.ZERO, DRAG * delta)
+	if absf(_spin) > 0.02:
+		var proposed := global_transform.rotated_local(Vector3.UP, _spin * delta)
+		if not test_move(proposed, Vector3.ZERO, null, 0.003, true):
+			global_transform = proposed
+	_spin = move_toward(_spin, 0.0, delta * SPIN_DRAG)
 
 
 func set_driver(actor: PhysicsBody3D) -> void:
@@ -100,9 +136,16 @@ func set_driver(actor: PhysicsBody3D) -> void:
 		_driver.remove_collision_exception_with(self)
 	_driver = actor
 	if _driver:
+		_coast = Vector3.ZERO
+		_spin = 0.0
+		_impact_source = null
 		# The pair advances by the same distance. The cart keeps colliding with everyone else.
 		add_collision_exception_with(_driver)
 		_driver.add_collision_exception_with(self)
+
+
+func is_driven_by(actor: PhysicsBody3D) -> bool:
+	return _driver == actor
 
 
 func steer_around(owner: Vector3, motion: Vector3, delta: float) -> void:
@@ -120,30 +163,37 @@ func steer_around(owner: Vector3, motion: Vector3, delta: float) -> void:
 		global_transform = proposed
 
 
-func move_with(actor: PhysicsBody3D, travel: Vector3, delta: float) -> Vector3:
+func move_with(
+	actor: PhysicsBody3D, travel: Vector3, delta: float, drive := Vector3.ZERO
+) -> Vector3:
 	var start := global_position
 	var actor_hit := actor.move_and_collide(travel, true)
 	if actor_hit:
+		if actor is WalkingBody:
+			actor.transfer_contact(actor_hit, drive)
 		var direction := travel.normalized()
 		travel = direction * clampf(actor_hit.get_travel().dot(direction), 0.0, travel.length())
-	_move(travel, delta)
+	_move(travel, delta, actor)
 	return global_position - start
 
 
-func _move(travel: Vector3, delta: float) -> void:
+func _move(travel: Vector3, delta: float, instigator: PhysicsBody3D) -> void:
+	_last_move = Engine.get_physics_frames()
 	_collision_cooldown = maxf(0, _collision_cooldown - delta)
 	var start := global_position
 	if travel.length_squared() > 0.0000003:
 		var impact := move_and_collide(travel)
-		if impact and _coast.length_squared() > 0.35:
-			_coast *= 0.12
-			if _collision_cooldown <= 0.0 and global_position.distance_to(start) < travel.length():
-				_clank.play()
-				_collision_cooldown = 0.30
-	var distance := global_basis.z.dot(global_position - start)
-	for wheel in _wheels:
-		wheel.rotation.x = fposmod(wheel.rotation.x + distance / WHEEL_RADIUS, TAU)
-	var speed := global_position.distance_to(start) / maxf(delta, 0.001)
+		if impact:
+			_collide(impact, travel / delta, instigator)
+	var moved := global_position - start
+	if moved.length_squared() > 0.0000003:
+		var local := global_basis.inverse() * moved
+		var caster := wrapf(atan2(local.x, local.z) + PI * 0.5, 0.0, PI) - PI * 0.5
+		for wheel in _wheels:
+			wheel.rotation.y = lerp_angle(wheel.rotation.y, caster, delta * 12.0)
+			var distance := local.dot(Vector3(sin(wheel.rotation.y), 0.0, cos(wheel.rotation.y)))
+			wheel.rotation.x = fposmod(wheel.rotation.x + distance / WHEEL_RADIUS, TAU)
+	var speed := moved.length() / maxf(delta, 0.001)
 	if speed > 0.09:
 		var surface := (
 			_tile_roll if BaysideSupermarket.on_store_tile(global_position) else _paver_roll
@@ -158,6 +208,23 @@ func _move(travel: Vector3, delta: float) -> void:
 		_roll.volume_db = move_toward(_roll.volume_db, -55.0, delta * 95.0)
 		if _roll.volume_db <= -51.0:
 			_roll.stop()
+
+
+func _collide(hit: KinematicCollision3D, drive: Vector3, instigator: PhysicsBody3D) -> void:
+	var push := WalkingBody.contact_pressure(hit, drive)
+	var body := hit.get_collider()
+	if body and body.has_method(&"receive_impact"):
+		body.call(&"receive_impact", push * 1.45, hit.get_position(), instigator)
+	elif body is WalkingBody and _coast.length_squared() > 0.35:
+		body._push_along(push.normalized(), minf(push.length() * 0.40, 0.72))
+	if not push.is_zero_approx() and rolling():
+		var axis := push.normalized()
+		_coast = _coast.slide(axis) * 0.57 - _coast.project(axis) * 0.06
+	elif rolling():
+		_coast *= 0.12
+	if _collision_cooldown <= 0.0 and push.length_squared() > 0.58:
+		_clank.play()
+		_collision_cooldown = 0.30
 
 
 func _sound(stream: AudioStream, volume: float) -> AudioStreamPlayer3D:
