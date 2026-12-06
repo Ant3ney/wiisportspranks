@@ -3,43 +3,95 @@ extends CharacterBody3D
 
 const WALK_SPEED := 4.0
 const SPRINT_SPEED := 9.0
+const CROUCH_SPEED := 2.0
 const ACCELERATION := 10.0
 const DECELERATION := 18.0
 const TURN_DECELERATION := 32.0
+const AIR_CONTROL := 0.35
+const JUMP_SPEED := 4.0
+const CROUCH_HEIGHT := 1.05
+const CROUCH_RATE := 5.0
+const CLAMBER_MIN_RISE := 0.30
+const CLAMBER_MAX_RISE := 1.35
+const CLAMBER_REACH := 0.50
+const CLAMBER_CLEARANCE := 0.04
+const CLAMBER_SPEED := 4.8
+
 const LOOK_RADIANS_PER_PIXEL := 0.0024
 const MAX_PITCH := deg_to_rad(85.0)
+const ZOOM_FOV_STEP := 0.10
+const ZOOM_IN_STEPS := 5
+const ZOOM_OUT_STEPS := 2
+const ZOOM_RATE := 100.0
 const BOB_OFFSET := Vector3(0.012, 0.035, 0.0)
 const BOB_FADE_RATE := 5.0
 const MIN_STRIDE_LENGTH := 4.0
 const MAX_STRIDE_LENGTH := 6.0
 
+var _jump_requested := false
+var _clambering := false
+var _clamber_target := Vector3.ZERO
+var _zoom_base_fov := 0.0
+var _zoom_steps := 0
 var _bob_phase := 0.0
 var _bob_strength := 0.0
 
 @onready var camera: Camera3D = $Camera
 @onready var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
+@onready var _collider: CollisionShape3D = $CollisionShape3D
+@onready var _capsule: CapsuleShape3D = _collider.shape
+@onready var _standing_height := _capsule.height
 @onready var _camera_rest_position := camera.position
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		return
+	if event is InputEventMouseMotion:
 		var look: Vector2 = event.screen_relative * (LOOK_RADIANS_PER_PIXEL * Profile.sensitivity)
 		rotate_y(-look.x)
 		camera.rotation.x = clampf(camera.rotation.x - look.y, -MAX_PITCH, MAX_PITCH)
+	elif event.is_action_pressed("jump"):
+		_jump_requested = true
+	elif event.is_action_pressed("zoom_in"):
+		_adjust_zoom(-1)
+	elif event.is_action_pressed("zoom_out"):
+		_adjust_zoom(1)
 
 
 func _physics_process(delta: float) -> void:
+	var travel := Vector3.ZERO
+	if _clambering:
+		_advance_clamber(delta)
+	else:
+		travel = _move_player(delta)
+	_jump_requested = false
+	_update_camera(delta, travel)
+
+
+func _move_player(delta: float) -> Vector3:
+	_update_crouch(delta)
+	var grounded := is_on_floor()
+	var crouched := not is_equal_approx(_capsule.height, _standing_height)
 	var movement := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var direction := transform.basis * Vector3(movement.x, 0.0, movement.y)
+	direction.y = 0.0
+	if _jump_requested and grounded and not crouched:
+		if _try_clamber(direction):
+			return Vector3.ZERO
+		velocity.y = JUMP_SPEED
+	elif not grounded:
+		velocity.y -= gravity * delta
+
 	var speed := SPRINT_SPEED if Input.is_action_pressed("sprint") else WALK_SPEED
-	var horizontal := _steer(Vector3(direction.x, 0.0, direction.z) * speed, delta)
+	if crouched:
+		speed = CROUCH_SPEED
+	var horizontal := _steer(direction * speed, delta if grounded else delta * AIR_CONTROL)
 
 	velocity.x = horizontal.x
 	velocity.z = horizontal.z
-	if not is_on_floor():
-		velocity.y -= gravity * delta
 	move_and_slide()
-	_update_head_bob(delta)
+	return get_position_delta() if is_on_floor() else Vector3.ZERO
 
 
 func _steer(target: Vector3, delta: float) -> Vector3:
@@ -55,15 +107,97 @@ func _steer(target: Vector3, delta: float) -> Vector3:
 	return (aligned + lateral).move_toward(target, rate * delta)
 
 
-func _update_head_bob(delta: float) -> void:
-	var strength := 0.0
-	if is_on_floor():
-		var travel := get_position_delta()
-		var distance := Vector2(travel.x, travel.z).length()
-		strength = minf(distance / (SPRINT_SPEED * delta), 1.0)
-		var stride_length := lerpf(MIN_STRIDE_LENGTH, MAX_STRIDE_LENGTH, strength)
-		_bob_phase = fposmod(_bob_phase + TAU * distance / stride_length, TAU)
+func _update_crouch(delta: float) -> void:
+	var crouch := Input.is_action_pressed("crouch")
+	if not crouch and not is_equal_approx(_capsule.height, _standing_height):
+		# Sweeping the shorter capsule upward covers the volume added by standing.
+		var extension := Vector3.UP * (_standing_height - _capsule.height)
+		crouch = test_move(global_transform, extension, null, safe_margin)
+	var target := CROUCH_HEIGHT if crouch else _standing_height
+	var height := move_toward(_capsule.height, target, CROUCH_RATE * delta)
+	if not is_equal_approx(height, _capsule.height):
+		_capsule.height = height
+		_collider.position.y = height * 0.5
+
+
+func _try_clamber(direction: Vector3) -> bool:
+	if direction.is_zero_approx():
+		return false
+
+	var heading := direction.normalized()
+	var feet := global_position
+	var face_start := feet + Vector3.UP * CLAMBER_MIN_RISE
+	var face := _ledge_ray(face_start, face_start + heading * (_capsule.radius + CLAMBER_REACH))
+	if not face.get("collider") is StaticBody3D:
+		return false
+	var face_normal: Vector3 = face["normal"]
+	if face_normal.dot(heading) > -0.35:
+		return false
+
+	var landing: Vector3 = face["position"]
+	landing.y = feet.y
+	landing += heading * (_capsule.radius + CLAMBER_CLEARANCE)
+	var top := _ledge_ray(
+		landing + Vector3.UP * (CLAMBER_MAX_RISE + CLAMBER_CLEARANCE),
+		landing + Vector3.UP * CLAMBER_MIN_RISE
+	)
+	if not top.get("collider") is StaticBody3D:
+		return false
+	var top_normal: Vector3 = top["normal"]
+	var top_position: Vector3 = top["position"]
+	var rise := top_position.y - feet.y
+	if rise > CLAMBER_MAX_RISE or top_normal.y < cos(floor_max_angle):
+		return false
+
+	var lift := Vector3.UP * (rise + CLAMBER_CLEARANCE)
+	if (
+		test_move(global_transform, lift, null, safe_margin)
+		or test_move(global_transform.translated(lift), landing - feet, null, safe_margin)
+	):
+		return false
+	_clamber_target = landing + lift
+	_clambering = true
+	velocity = Vector3.ZERO
+	return true
+
+
+func _ledge_ray(start: Vector3, finish: Vector3) -> Dictionary:
+	var ray := PhysicsRayQueryParameters3D.create(start, finish, NpcWalker.WORLD_LAYER, [get_rid()])
+	return get_world_3d().direct_space_state.intersect_ray(ray)
+
+
+func _advance_clamber(delta: float) -> void:
+	var remaining := _clamber_target - global_position
+	var lifting := remaining.y > safe_margin
+	var motion := Vector3.UP * remaining.y if lifting else Vector3(remaining.x, 0.0, remaining.z)
+	var heading := motion.normalized()
+	var distance := motion.length()
+	var step := minf(distance, CLAMBER_SPEED * delta)
+	velocity = heading * (step / delta)
+	move_and_slide()
+	# The capsule can brush the ledge face while still moving upward.
+	var blocked := get_position_delta().dot(heading) < step - safe_margin
+	if blocked or (not lifting and step == distance):
+		_clambering = false
+		velocity = Vector3.ZERO
+
+
+func _adjust_zoom(step: int) -> void:
+	if _zoom_base_fov == 0.0:
+		_zoom_base_fov = camera.fov
+	_zoom_steps = clampi(_zoom_steps + step, -ZOOM_IN_STEPS, ZOOM_OUT_STEPS)
+
+
+func _update_camera(delta: float, travel: Vector3) -> void:
+	var distance := Vector2(travel.x, travel.z).length()
+	var strength := minf(distance / (SPRINT_SPEED * delta), 1.0)
+	var stride_length := lerpf(MIN_STRIDE_LENGTH, MAX_STRIDE_LENGTH, strength)
+	_bob_phase = fposmod(_bob_phase + TAU * distance / stride_length, TAU)
 
 	_bob_strength = move_toward(_bob_strength, strength, BOB_FADE_RATE * delta)
 	var offset := Vector3(sin(_bob_phase), sin(2.0 * _bob_phase), 0.0) * BOB_OFFSET
-	camera.position = _camera_rest_position + offset * _bob_strength
+	var crouch_offset := Vector3.UP * (_capsule.height - _standing_height)
+	camera.position = _camera_rest_position + crouch_offset + offset * _bob_strength
+	if _zoom_base_fov > 0.0:
+		var target_fov := _zoom_base_fov * (1.0 + _zoom_steps * ZOOM_FOV_STEP)
+		camera.fov = move_toward(camera.fov, target_fov, ZOOM_RATE * delta)

@@ -10,7 +10,9 @@ Read this index first. Open only the documents relevant to your task.
 | Build or debug the browser version | [Browser build](browser-build.md) | Check export settings, browser input, storage, and audio. |
 | Design a scenario, character, or visual | [Design direction](design-direction.md) | Find the game concept, Story Mode draft, art style guide, and reference art. |
 | Edit Level 1 dialogue or gameplay | [First Day on the Job](first-day-on-the-job.md) | Find the take, blocking, cart behavior, and recording pipeline. |
+| Edit Level 2 dialogue or gameplay | [I'm on Your Side, Bro](im-on-your-side-bro.md) | Find the encounter blocking, witness memory, and Dex-centered scoring. |
 | Edit the supermarket or plaza | [Site plan](level-01-site-plan.md) · [SVG drawing](Wii_Sports_Pranks_Level_01_Site_Plan.svg) | Find the measured Bayside layout, Godot scene, and Blender models. |
+| Change the Bayside ambience or store radio | [Store and plaza audio](bayside-audio.md) | Find sound placement, the indoor mix, and asset regeneration. |
 | Build an NPC or populate a scene | [NPC creator and crowds](npc-crowds.md) | Find the Blender kit, editor controls, preset data, and spawning contract. |
 | Research prank-video dialogue and pacing | [Prank-video references](prank-video-references.md) | Find the DavidUploads and Zachcray transcript collections. |
 

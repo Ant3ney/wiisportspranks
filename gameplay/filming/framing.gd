@@ -2,7 +2,7 @@ class_name FilmingFrame
 extends RefCounted
 
 const MAX_RANGE := 13.5
-const SIGHT_MASK := 3
+const SIGHT_MASK := NpcWalker.WORLD_LAYER | NpcWalker.CART_LAYER | NpcWalker.ACTOR_LAYER
 const OPENING_AREA := Rect2(0.18, 0.09, 0.64, 0.83)
 const RECORDING_AREA := Rect2(0.055, 0.055, 0.89, 0.89)
 
@@ -29,10 +29,10 @@ func steady() -> bool:
 	return _turn_rate < 0.80
 
 
-func person(head: Vector3, chest: Vector3, opening := false) -> bool:
+func person(head: Vector3, chest: Vector3, opening := false, body := RID()) -> bool:
 	var area := OPENING_AREA if opening else RECORDING_AREA
-	var head_visible := _within(head, area) and unobstructed(head)
-	var chest_visible := _within(chest, area) and unobstructed(chest)
+	var head_visible := _within(head, area) and unobstructed(head, body)
+	var chest_visible := _within(chest, area) and unobstructed(chest, body)
 	return (head_visible and chest_visible) if opening else (head_visible or chest_visible)
 
 

@@ -27,6 +27,12 @@ VOICES = {
     "clerk": ("cjVigY5qzO86Huf0OWal", 0.99),  # Eric
     "manager": ("XrExE9yKIg1WjnnlVkGX", 0.96),  # Matilda
     "pa": ("hpp4J3VqNfWAUOO0d1Us", 0.95),  # Bella
+    "ricky": ("iP95p4xoKVk53GoZ742B", 1.02),  # Chris
+    "cal": ("bIHbv24MWmeRgasZH58o", 0.97),  # Will
+    "tariq": ("CwhRBWXzGAHq8TQ4Fs17", 0.98),  # Roger
+    "mara": ("hpp4J3VqNfWAUOO0d1Us", 1.02),  # Bella
+    "leila": ("FGY2WhTYpPnrIDTdsKH5", 1.04),  # Laura
+    "guard": ("nPczCjzI2devNBz1zQrb", 0.94),  # Brian
 }
 DIRECTION = {
     "call": "[calling out]",
@@ -42,6 +48,11 @@ DIRECTION = {
     "raised": "[raises voice]",
     "defensive": "[defensive]",
     "amused": "[stifling a laugh]",
+    "deadpan": "[evenly, completely serious]",
+    "offended": "[indignant, holding back]",
+    "firm": "[calm but firm]",
+    "friendly": "[relaxing, smiling]",
+    "weary": "[weary]",
 }
 EFFECTS = {
     "cart_roll": (4.0, True, "Dry close shopping cart rolling at a steady walking pace over smooth "
@@ -51,21 +62,75 @@ EFFECTS = {
                   "a hand jolts a lightweight metal basket. Short hollow metallic chatter, dry."),
     "door": (0.9, False, "Soft electric motor and short rail slide of an automatic glass "
              "supermarket sliding door. Realistic, dry, no bell or voices."),
-    "step_tile": (0.52, False, "One isolated soft rubber sneaker footstep on supermarket linoleum, "
-                  "close dry faint heel and toe, no squeak, no reverb, no other sounds."),
-    "step_plaza": (0.52, False, "One isolated light rubber sneaker step on smooth outdoor concrete "
-                   "paving. Dry, close, no other sounds."),
-    "store_bed": (17.0, True, "Quiet ordinary supermarket room tone from the grocery aisle, gentle "
-                  "air conditioning and refrigeration with very distant indistinct friendly adult "
-                  "conversation and a rare mechanical checkout beep. No intelligible words, no music."),
-    "plaza_bed": (15.0, True, "Calm sunny shopping plaza outdoors. Soft distant suburban tire hiss, "
-                  "a little wind and a couple of very distant small birds. No music or clear speech."),
+    "step_tile": (0.6, False, "One close distinct rubber sneaker heel-to-toe step on supermarket tile, "
+                  "dull heel contact and a tiny sole flex. Isolated dry game foley, no other sounds."),
+    "step_tile_alt": (0.6, False, "One close flat sneaker footfall on smooth hard grocery store tile, "
+                      "a rounded heel knock and a little sole grip, no squeak or second step."),
+    "step_plaza": (0.6, False, "One close sneaker step on flat concrete plaza paving, dry firm heel "
+                   "and soft rubber toe. Isolated game foley with no other sounds."),
+    "step_plaza_alt": (0.6, False, "One close sneaker footstep on brushed concrete. Firm short thud "
+                       "followed by a small dry toe scrape. One step only, no air or voices."),
+    "step_asphalt": (0.6, False, "One running shoe footfall on dense dry street asphalt, small "
+                     "gritty heel thump and soft toe brush. Close dry foley, one step, no traffic."),
+    "store_bed": (22.0, True, "Seamless ordinary suburban supermarket floor ambience. Refrigeration "
+                  "fans and soft air vents behind a gentle indistinct wash of adults shopping in "
+                  "the distance. Occasional soft shuffling and packaging. No foreground dialogue, "
+                  "no distinct checkout beeps, no music. Consistent active daytime room tone."),
+    "radio_cue": (0.65, False, "Single soft walkie-talkie push to talk chirp and a short puff of "
+                  "portable radio static at low volume. Tiny store staff radio, no speech or music."),
+    "plaza_bed": (20.0, True, "Seamless gentle outdoor wind in leafy planters at an open suburban "
+                  "shopping plaza. Soft broad air and intermittent small leaf rustles, barely audible "
+                  "distant road wash. No hard gusts or microphone rumble, no close cars, birds or voices."),
+    "checkout_scan": (0.6, False, "One short clear real grocery checkout barcode scanner confirmation "
+                      "beep with a tiny package tap just before it. A dry sharp high-pitch retail beep, "
+                      "then silence. One scan only, no melody, register opening, or voices."),
+    "plaza_birds": (3.5, False, "Brief natural daytime sparrow chatter from a small leafy tree, two "
+                     "or three short calls with gaps. Clean isolated single-source field recording "
+                     "without wind, music, people, or traffic."),
+    "plaza_birds_alt": (3.0, False, "Two spaced clear soft songbird chirps from one tree on a bright "
+                         "suburban morning, natural and brief, isolated field recording with no other noise."),
+    "plaza_car": (8.0, True, "Seamless stable exterior sound of one compact car rolling at slow "
+                  "parking-lot speed, soft low engine and steady rubber tires on pavement. Same "
+                  "perspective throughout, dry mono, no gear change, brakes, horn, or pass-by pan."),
+    "cart_roll_plaza": (6.0, True, "Seamless close shopping trolley rolling at walking pace on "
+                        "outdoor concrete square paving. Small caster ticks at tile joints and a "
+                        "light wire basket tremble. Steady motion, no footsteps, voices or impacts."),
+}
+BACKGROUND_EXCHANGES = {
+    "chatter_aisles": [
+        ("marcos", "They moved the oatmeal again."),
+        ("lena", "It's still down there. By the end of the shelf."),
+    ],
+    "chatter_checkout": [
+        ("renee", "Do you want a bag for this?"),
+        ("james", "I'm good, thanks. I've got one in the cart."),
+    ],
+    "chatter_plaza": [
+        ("leila", "Let me grab the keys."),
+        ("clerk", "Yeah, I'll meet you by the car."),
+    ],
+}
+EFFECT_LEVELS = {
+    "store_bed": -23.0,
+    "plaza_bed": -24.0,
+    "step_tile": -24.0,
+    "step_tile_alt": -24.0,
+    "step_plaza": -25.0,
+    "step_plaza_alt": -25.0,
+    "step_asphalt": -25.0,
+    "checkout_scan": -25.0,
+    "plaza_birds": -25.0,
+    "plaza_birds_alt": -25.0,
+    "plaza_car": -24.0,
+    "cart_roll_plaza": -26.0,
 }
 MUSIC = (
-    "Instrumental background music playing through the ceiling of a quiet, sunny coastal "
-    "supermarket. Friendly bossa nova around 104 bpm, brushed kit, soft electric piano, clean "
-    "nylon guitar, understated upright bass. Easy continuous groove, consistent dynamics, no "
-    "intro fanfare, no dramatic changes, no vocals, no big ending. All original."
+    "An original bright, relaxed radio pop song playing in a sunny suburban supermarket. "
+    "Around 108 bpm, regular pop drum backbeat, a warm electric bass, clean syncopated rhythm "
+    "guitar, light synth pads and a clear melodic chorus. Verse then chorus, sung by a mellow "
+    "adult lead with soft harmony. Clean everyday lyrics about taking the long way home and "
+    "having time for a brighter day. Conversational singing and a steady unhurried groove. "
+    "No spoken intro, big drop, dramatic ending, sound effects, applause, or artist imitation."
 )
 
 
@@ -80,11 +145,11 @@ def pcm(mp3, extra_filter="highpass=f=75"):
     return array("h", decoded)
 
 
-def encode(name, samples, rate=RATE, channels=1, quality="3"):
+def encode(folder, name, samples, rate=RATE, channels=1, quality="3"):
     output = run("ffmpeg", "-v", "error", "-f", "s16le", "-ar", str(rate), "-ac", str(channels),
                  "-i", "pipe:0", "-c:a", "libvorbis", "-q:a", quality, "-f", "ogg", "pipe:1",
                  data=samples.tobytes())
-    (OUT / f"{name}.ogg").write_bytes(output)
+    (folder / f"{name}.ogg").write_bytes(output)
 
 
 def mouth_track(samples, timing):
@@ -120,7 +185,7 @@ def mouth_track(samples, timing):
     return track
 
 
-def render_voice(cli, line):
+def render_voice(cli, line, folder):
     voice, speed = VOICES[line["speaker"]]
     text = line.get("delivery") or f'{DIRECTION[line["tone"]]} {line["text"]}'.strip()
     response = json.loads(run(cli, "text-to-speech", "convert_with_timestamps",
@@ -140,31 +205,50 @@ def render_voice(cli, line):
         del samples[-hop:]
     samples.extend([0] * round(0.065 * RATE))
     name = line["id"]
-    encode(name, samples)
+    encode(folder, name, samples)
     return mouth_track(samples, timing)
 
 
-def render_bed(cli, name):
-    with tempfile.TemporaryDirectory(prefix="bayside-audio-") as folder:
-        path = Path(folder) / "take.mp3"
+def level_effect(samples, target_db):
+    rms = math.sqrt(sum(sample * sample for sample in samples) / len(samples))
+    peak = max(abs(sample) for sample in samples)
+    target = 32767 * 10 ** (target_db / 20.0)
+    gain = min(target / max(rms, 1), 22000 / max(peak, 1))
+    return array("h", (round(sample * gain) for sample in samples))
+
+
+def render_bed(cli, name, folder):
+    with tempfile.TemporaryDirectory(prefix="bayside-audio-") as temporary:
+        path = Path(temporary) / "take.mp3"
         if name == "store_music":
-            request = {"prompt": MUSIC, "music_length_ms": 34000, "force_instrumental": True,
-                       "model_id": "music_v1"}
+            request = {"prompt": MUSIC, "music_length_ms": 68000, "model_id": "music_v2"}
             run(cli, "music", "compose", "--json", "-", "--output", str(path),
                 data=json.dumps(request).encode())
             data = path.read_bytes()
             output = run("ffmpeg", "-v", "error", "-i", "pipe:0",
                          "-filter_complex", "[0:a]asplit[a][b];[a]atrim=start=0:end=1.4,"
                          "asetpts=PTS-STARTPTS[head];[b]atrim=start=1.4,asetpts=PTS-STARTPTS[tail];"
-                         "[tail][head]acrossfade=d=1.4", "-c:a", "libvorbis", "-q:a", "4",
+                         "[tail][head]acrossfade=d=1.4,highpass=f=155,lowpass=f=4450,"
+                         "loudnorm=I=-19:TP=-3:LRA=10", "-ar", "48000",
+                         "-c:a", "libvorbis", "-q:a", "4",
                          "-f", "ogg", "pipe:1", data=data)
-            (OUT / f"{name}.ogg").write_bytes(output)
+            (folder / f"{name}.ogg").write_bytes(output)
+        elif name in BACKGROUND_EXCHANGES:
+            inputs = [{"voice_id": VOICES[speaker][0], "text": text}
+                      for speaker, text in BACKGROUND_EXCHANGES[name]]
+            run(cli, "text-to-dialogue", "convert", "--inputs", json.dumps(inputs),
+                "--model-id", "eleven_v3", "--output", str(path))
+            samples = pcm(path.read_bytes(), "highpass=f=260,lowpass=f=2900")
+            encode(folder, name, level_effect(samples, -23.0))
         else:
             length, loop, prompt = EFFECTS[name]
             run(cli, "text-to-sound-effects", "convert", "--text", prompt,
-                "--model-id", "eleven_text_to_sound_v2", "--duration-seconds", str(length),
+                "--model-id", "eleven_text_to_sound_v3", "--duration-seconds", str(length),
                 "--loop", str(loop).lower(), "--output", str(path))
-            encode(name, pcm(path.read_bytes()))
+            samples = pcm(path.read_bytes())
+            if name in EFFECT_LEVELS:
+                samples = level_effect(samples, EFFECT_LEVELS[name])
+            encode(folder, name, samples)
 
 
 def main():
@@ -172,23 +256,29 @@ def main():
     parser.add_argument("--cli", default="elevenlabs", help="Path to an authenticated ElevenLabs CLI")
     parser.add_argument("--only", nargs="+", help="Render selected clip IDs")
     parser.add_argument("--jobs", type=int, default=2)
+    parser.add_argument("--take", choices=("first_day", "on_your_side"), default="first_day")
     args = parser.parse_args()
-    OUT.mkdir(parents=True, exist_ok=True)
-    script = json.loads((DATA / "first_day_dialogue.json").read_text())
+    folder = OUT if args.take == "first_day" else OUT / args.take
+    folder.mkdir(parents=True, exist_ok=True)
+    script = json.loads((DATA / f"{args.take}_dialogue.json").read_text())
     lines = {line["id"]: line for scene in script.values() for line in scene if "id" in line}
-    track_file = DATA / "first_day_mouth.json"
+    track_file = DATA / f"{args.take}_mouth.json"
     tracks = json.loads(track_file.read_text()) if track_file.exists() else {}
-    names = args.only or list(EFFECTS) + ["store_music"] + list(lines)
+    ambience = ([name for name in EFFECTS if name != "radio_cue"]
+                + list(BACKGROUND_EXCHANGES) + ["store_music"]
+                if args.take == "first_day" else ["radio_cue"])
+    names = args.only or ambience + list(lines)
     failures = []
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:
         tasks = []
         for name in names:
-            if name not in lines and name not in EFFECTS and name != "store_music":
+            if (name not in lines and name not in EFFECTS and name not in BACKGROUND_EXCHANGES
+                    and name != "store_music"):
                 parser.error(f"Unknown clip {name}")
-            if not args.only and (OUT / f"{name}.ogg").exists() and (name in tracks or name not in lines):
+            if not args.only and (folder / f"{name}.ogg").exists() and (name in tracks or name not in lines):
                 continue
-            future = (pool.submit(render_voice, args.cli, lines[name]) if name in lines
-                      else pool.submit(render_bed, args.cli, name))
+            future = (pool.submit(render_voice, args.cli, lines[name], folder) if name in lines
+                      else pool.submit(render_bed, args.cli, name, folder))
             tasks.append((name, future))
         for name, task in tasks:
             try:

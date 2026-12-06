@@ -3,11 +3,13 @@
 [ext_resource type="Script" path="res://gameplay/cameraman.gd" id="1"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule"]
+resource_local_to_scene = true
 radius = 0.32
 height = 1.65
 
 [node name="Cameraman" type="CharacterBody3D"]
-collision_mask = 3
+collision_layer = 2
+collision_mask = 15
 motion_mode = 0
 floor_snap_length = 0.25
 script = ExtResource("1")

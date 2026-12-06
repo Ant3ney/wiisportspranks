@@ -1,5 +1,5 @@
 class_name BaysideCastActor
-extends Node3D
+extends NpcWalker
 
 signal footstep(at: Vector3)
 
@@ -15,12 +15,16 @@ const VISEMES := [
 const LOUDNESS := {"quiet": -9.0, "call": 1.5, "presenter": 1.0, "raised": 0.0}
 const MOUTH_STEP := 0.04
 const STRIDE := 0.55
+const ARRIVAL_DISTANCE := 0.035
 
 var pose: FilmingPerformerPose
 var head_height := 1.50
 var aim_node: Node3D
 var aim_point := Vector3.ZERO
 var gaze_active := false
+var basket: Node3D
+var _character_face := &""
+var _face_weights: Dictionary[StringName, float] = {}
 
 var _rig: Skeleton3D
 var _animator: AnimationPlayer
@@ -35,6 +39,9 @@ var _expression_seconds := 0.0
 var _path := PackedVector3Array()
 var _mark := 0
 var _pace := 0.0
+var _detour := Vector3.INF
+var _blocked := 0.0
+var _retry := 0.0
 var _stride_travel := 0.0
 var _clip := &""
 var _gesture := ""
@@ -70,6 +77,7 @@ func _ready() -> void:
 	_animator = find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	_face = _npc.skeleton.get_node("face") if _npc else find_child("Face", true, false)
 	head_height = to_local(_face.to_global(_face.get_aabb().get_center())).y + 0.04
+	configure_body(clampf(head_height * 0.165, 0.22, 0.28), head_height + 0.14)
 	for index in _face.get_blend_shape_count():
 		_shapes[_face.mesh.get_blend_shape_name(index)] = index
 	if not _npc:
@@ -105,7 +113,16 @@ func _process(delta: float) -> void:
 	if pose.gesture_weight < 0.005 or goal > 0:
 		pose.gesture = _gesture
 	pose.reach_weight = move_toward(pose.reach_weight, _reach_goal, delta * 5.8)
+	pose.carrying_basket = is_instance_valid(basket)
+	if pose.carrying_basket:
+		basket.global_transform = Transform3D(global_basis, pose.palms[0] + global_basis.z * 0.02)
 	_animate_face(delta)
+
+
+func character_face(face: StringName) -> void:
+	_character_face = face
+	if not face.is_empty() and not _face_weights.has(face):
+		_face_weights[face] = 0.0
 
 
 func head() -> Vector3:
@@ -138,13 +155,19 @@ func target() -> Vector3:
 func face(at: Vector3, smoothing := 1.0) -> void:
 	var direction := at - global_position
 	if Vector2(direction.x, direction.z).length_squared() > 0.005:
-		rotation.y = lerp_angle(rotation.y, atan2(direction.x, direction.z), smoothing)
+		global_rotation.y = lerp_angle(
+			global_rotation.y, atan2(direction.x, direction.z), smoothing
+		)
 
 
 func gesture(kind: String, duration := 1.0) -> void:
 	_gesture = kind
 	_gesture_timer = 0.0
 	_gesture_length = duration
+
+
+func gesture_active() -> bool:
+	return _gesture_timer < _gesture_length
 
 
 func gesture_finished() -> void:
@@ -165,13 +188,13 @@ func mood(tone: String) -> void:
 	match tone:
 		"presenter":
 			_expression_goal = Vector3(0.68, 0.0, 0.21)
-		"amused":
+		"amused", "friendly":
 			_expression_goal = Vector3(0.50, 0.0, 0.0)
 		"polite":
 			_expression_goal = Vector3(0.22, 0.0, 0.0)
-		"blunt":
+		"blunt", "firm":
 			_expression_goal = Vector3(0.0, 0.36, 0.0)
-		"raised", "irritated":
+		"raised", "irritated", "offended":
 			_expression_goal = Vector3(0.0, 0.81, 0.0)
 		"nervous":
 			_expression_goal = Vector3(0.0, 0.35, 0.37)
@@ -207,7 +230,13 @@ func set_prop(kind: String, tint: Color) -> void:
 		hand.bone_name = "mixamorig_RightHand"
 	_rig.add_child(hand)
 	var box := BoxMesh.new()
-	box.size = Vector3(0.061, 0.12, 0.023) if kind == "phone" else Vector3(0.097, 0.165, 0.056)
+	match kind:
+		"phone":
+			box.size = Vector3(0.061, 0.12, 0.023)
+		"radio":
+			box.size = Vector3(0.048, 0.105, 0.033)
+		_:
+			box.size = Vector3(0.097, 0.165, 0.056)
 	var paint := StandardMaterial3D.new()
 	paint.albedo_color = tint
 	box.material = paint
@@ -215,12 +244,23 @@ func set_prop(kind: String, tint: Color) -> void:
 	_prop.mesh = box
 	_prop.position = Vector3(0.0, 0.073, -0.034)
 	hand.add_child(_prop)
+	if kind == "radio":
+		var antenna := MeshInstance3D.new()
+		var rod := BoxMesh.new()
+		rod.size = Vector3(0.009, 0.067, 0.009)
+		rod.material = paint
+		antenna.mesh = rod
+		antenna.position = Vector3(0.017, 0.070, 0)
+		_prop.add_child(antenna)
 
 
 func route(points: PackedVector3Array, pace: float) -> void:
 	_path = points
 	_mark = 0
 	_pace = pace
+	_detour = Vector3.INF
+	_blocked = 0.0
+	_retry = 0.0
 
 
 func walking() -> bool:
@@ -228,7 +268,7 @@ func walking() -> bool:
 
 
 func near_remaining_route(at: Vector3, margin: float) -> bool:
-	var start := position
+	var start := global_position
 	for index in range(_mark, _path.size()):
 		var finish := _path[index]
 		var near := Geometry3D.get_closest_point_to_segment(at, start, finish)
@@ -247,25 +287,63 @@ func halt() -> void:
 	_motion(&"Idle")
 
 
-func advance_walk(delta: float) -> void:
+func advance_walk(delta: float, cart: BaysideShoppingCart = null) -> void:
 	if not walking():
 		return
-	var goal := _path[_mark]
-	var start := position
-	face(goal, 1.0 - exp(-delta * 11.0))
-	position = position.move_toward(goal, _pace * delta)
-	var travel := position.distance_to(start)
-	if travel > 0.001:
-		_motion(&"Walk")
-		_animator.speed_scale = clampf(_pace * 0.61, 0.63, 1.45)
-		_stride_travel += travel
-		if _stride_travel >= STRIDE:
-			_stride_travel -= STRIDE
-			footstep.emit(global_position)
-	if position.is_equal_approx(goal):
+	var mark := _path[_mark]
+	if _detour.distance_squared_to(global_position) <= ARRIVAL_DISTANCE * ARRIVAL_DISTANCE:
+		_detour = Vector3.INF
+	var goal := _detour if _detour.is_finite() else mark
+	var motion := (goal - global_position).limit_length(_pace * delta)
+	var traveled: Vector3
+	var gait := _pace
+	var turn := 1.0 - exp(-delta * 11.0)
+	if cart:
+		cart.steer_around(global_position, motion, delta)
+		face(cart.center(), turn)
+		traveled = step(cart.move_with(self, motion, delta), false)
+		if motion.dot(global_basis.z) < 0.0:
+			gait = -gait
+	else:
+		face(goal, turn)
+		traveled = step(motion)
+	_walk_animation(traveled.length(), gait)
+	_retry = maxf(0.0, _retry - delta)
+	if motion.dot(traveled) < motion.length_squared() * 0.22:
+		_blocked += delta
+		if _blocked >= 0.24 and _retry <= 0.0:
+			var around := detour_to(mark, cart)
+			_detour = around if not around.is_equal_approx(global_position) else Vector3.INF
+			_retry = 0.46 + fposmod(head_height, 0.17)
+	else:
+		_blocked = 0.0
+	var distance := global_position.distance_to(mark)
+	if distance <= ARRIVAL_DISTANCE or (_blocked > 1.4 and distance < 0.64):
 		_mark += 1
+		_detour = Vector3.INF
+		_blocked = 0.0
 		if not walking():
 			_motion(&"Idle")
+
+
+func pull_step(motion: Vector3) -> void:
+	_walk_animation(step(motion, false).length(), -1.1)
+
+
+func _walk_animation(travel: float, speed: float) -> void:
+	if travel <= 0.001:
+		stand()
+		return
+	if _clip != &"Walk" and speed < 0.0:
+		_clip = &"Walk"
+		_animator.play(&"Walk", 0.16, 1.0, true)
+	else:
+		_motion(&"Walk")
+	_animator.speed_scale = clampf(absf(speed) * 0.61, 0.63, 1.45) * signf(speed)
+	_stride_travel += travel
+	if _stride_travel >= STRIDE:
+		_stride_travel -= STRIDE
+		footstep.emit(global_position)
 
 
 func stand() -> void:
@@ -291,6 +369,10 @@ func _animate_face(delta: float) -> void:
 	_shape(&"smile", _expression.x)
 	_shape(&"frown", _expression.y)
 	_shape(&"surprise", _expression.z)
+	for shape in _face_weights:
+		var weight := 0.66 if shape == _character_face else 0.0
+		_face_weights[shape] = move_toward(_face_weights[shape], weight, delta * 4.7)
+		_shape(shape, _face_weights[shape])
 	_shape(&"gaze_left", clampf(pose.gaze.x * 1.32, 0.0, 1.0))
 	_shape(&"gaze_right", clampf(-pose.gaze.x * 1.32, 0.0, 1.0))
 	_shape(&"gaze_up", clampf(pose.gaze.y * 2.4, 0.0, 1.0))

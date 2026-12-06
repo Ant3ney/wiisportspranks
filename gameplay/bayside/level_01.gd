@@ -1,14 +1,11 @@
 class_name BaysideLevel
-extends ScenarioWorld
+extends BaysideTake
 
 enum Phase {
 	FIND_DEX, INTRO, ENTRY, CEREAL, TO_DRINKS, DRINKS, TO_PRODUCE, PRODUCE, EXIT, OUTRO, FINISHED
 }
 
-const DEX := preload("res://assets/bayside/dex_daring.glb")
 const JAMES := preload("res://assets/bayside/james_park.glb")
-const DIALOGUE := "res://data/bayside/first_day_dialogue.json"
-const MOUTH_TRACKS := "res://data/bayside/first_day_mouth.json"
 const AUDIO_FOLDER := "res://assets/audio/bayside"
 const ATTENTION := FilmingAwareness.State
 const NAMES := {
@@ -26,43 +23,23 @@ const CALLS := ["call_one", "call_two", "call_three"]
 const CALL_AT := [0.25, 5.7, 12.1]
 const ENCOUNTERS := ["cereal", "beverages", "produce"]
 const OWNERS := ["marcos", "renee", "owen"]
-const SITE_LIMIT := Rect2(-32.0, -32.0, 304.0, 264.0)
-const FOLLOW_RANGE := 11.6
 const OPENING_HOLD := 0.74
-const LEAVE_TIME := 7.0
 
 var phase := Phase.FIND_DEX
 var footage := PackedFloat32Array([0.0, 0.0, 0.0])
 
-var _player: Cameraman
-var _dex: BaysideCastActor
 var _james: BaysideCastActor
-var _audio: BaysideTakeAudio
-var _framing: FilmingFrame
-var _dialogue: FilmingConversation
-var _viewport: Viewport
-var _previous_msaa := Viewport.MSAA_DISABLED
-var _roll := false
 var _age := 0.0
-var _away := 0.0
-var _hold := 0.0
 var _calls := 0
 var _entry_pause := 0.0
 var _entry_comment := false
 var _entry_inspected := false
 var _scene_started := false
 var _encounter := 0
-var _cart: BaysideShoppingCart
-var _push_age := 0.0
-var _contact_age := 0.0
 var _staging := 0.0
 var _report := 0
 var _escort := false
 var _reframe_until := 0.0
-
-@onready var _site: BaysideSite = $Site
-@onready var _shoppers: BaysideShoppers = $Shoppers
-@onready var _traffic: BaysideTraffic = $Traffic
 
 
 func _ready() -> void:
@@ -71,43 +48,9 @@ func _ready() -> void:
 	_dex.face(player_spawn.position)
 	_james.face($DexMark.position)
 	_james.hide()
-	var scenes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIALOGUE))
-	var mouth: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MOUTH_TRACKS))
-	_dialogue = FilmingConversation.new(scenes, NAMES, AUDIO_FOLDER, mouth)
-	_dialogue.line_started.connect(_play_line)
-	_dialogue.cue_reached.connect(_cue)
-	_dialogue.captions_changed.connect(captions_changed.emit)
-	_audio = BaysideTakeAudio.new()
-	_audio.name = "TakeAudio"
-	add_child(_audio)
-	for door in _site.store.doors:
-		_audio.connect_door(door)
-	for person in _shoppers.people.values():
-		person.actor.footstep.connect(_audio.step)
-	_dex.footstep.connect(_audio.step)
+	_james.collision_layer = 0
+	_prepare_take("first_day", NAMES, AUDIO_FOLDER)
 	_james.footstep.connect(_audio.step)
-
-
-func prepare_player(player: Cameraman) -> void:
-	super.prepare_player(player)
-	_player = player
-	_player.camera.fov = 55.0
-	_player.camera.far = 4200.0
-	_framing = FilmingFrame.new(_player.camera, _player.get_rid())
-	_viewport = player.get_viewport()
-	_previous_msaa = _viewport.msaa_3d
-	if _previous_msaa == Viewport.MSAA_DISABLED:
-		_viewport.msaa_3d = Viewport.MSAA_2X
-
-
-func _exit_tree() -> void:
-	if is_instance_valid(_viewport):
-		_viewport.msaa_3d = _previous_msaa
-
-
-func start_recording() -> void:
-	_player.camera.make_current()
-	_roll = true
 
 
 func take_summary() -> String:
@@ -122,17 +65,12 @@ func _physics_process(delta: float) -> void:
 	if not _roll or phase == Phase.FINISHED:
 		return
 	_age += delta
-	_framing.sample_motion(delta)
-	var manager := _shoppers.actor("manager")
-	_site.store.update_doors(delta, [_player.position, _dex.position, manager.position])
-	_traffic.drive(delta, _player.position)
-	_audio.advance(delta, _player, not _dialogue.scene.is_empty())
-	_shoppers.advance(delta)
 	_james.advance_walk(delta)
-	if _outside_site(delta):
+	if not _advance_store(delta):
 		return
 	_update_report()
-	_advance_push(delta)
+	if _shove.advance(delta):
+		_sound_cart_push()
 	_update_arrivals()
 	_dialogue.advance(delta)
 
@@ -140,7 +78,7 @@ func _physics_process(delta: float) -> void:
 		Phase.FIND_DEX:
 			_opening(delta)
 		Phase.INTRO:
-			framing_changed.emit(_framing.steady() and _framing.person(_dex.head(), _dex.chest()))
+			framing_changed.emit(_framing.steady() and _dex_visible())
 			if _dialogue.scene.is_empty():
 				_start_travel(Phase.ENTRY, $Routes/ToCereal, 2.0, 0)
 		Phase.ENTRY, Phase.TO_DRINKS, Phase.TO_PRODUCE, Phase.EXIT:
@@ -152,15 +90,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _opening(delta: float) -> void:
-	_dex.look_at_node(_player.camera)
-	_dex.face(_player.position, minf(delta * 1.5, 1.0))
-	var aligned := _framing.person(_dex.head(), _dex.chest(), true)
-	var stable := aligned and _framing.steady()
-	_hold = move_toward(_hold, OPENING_HOLD if stable else 0.0, delta * (1.0 if stable else 2.2))
-	var detail := "Hold the shot." if aligned else _look_hint(_dex)
-	direction_changed.emit("Point your camera at Dex.", detail, _hold / OPENING_HOLD)
-	framing_changed.emit(stable)
-	if _hold >= OPENING_HOLD and _dialogue.scene.is_empty():
+	if _hold_opening_shot(delta, OPENING_HOLD) and _dialogue.scene.is_empty():
 		_phase(Phase.INTRO)
 		_dialogue.play("intro")
 		direction_changed.emit("", "", -1.0)
@@ -193,9 +123,8 @@ func _follow(delta: float) -> void:
 			target_hint = "Follow Dex outside."
 			_walk_escort()
 
-	var distance := _dex.position.distance_to(_player.position)
-	var waiting := distance > FOLLOW_RANGE and not _dex.near_remaining_route(_player.position, 5.6)
-	var in_frame := _framing.person(_dex.head(), _dex.chest())
+	var waiting := _waiting_for_camera()
+	var in_frame := _dex_visible()
 	var detail := ""
 	if phase == Phase.ENTRY and _dex.waypoint() < 4:
 		detail = "WASD to move. Keep Dex in the shot."
@@ -219,7 +148,7 @@ func _follow(delta: float) -> void:
 		_dex.stand()
 		if waiting:
 			_dex.look_at_node(_player.camera)
-			if distance > 13.0:
+			if _dex.position.distance_to(_player.position) > 13.0:
 				_dex.face(_player.position, minf(1.0, delta * 3.5))
 		return
 	if _dialogue.scene.is_empty() and not _dex.walking():
@@ -259,12 +188,12 @@ func _stage_encounter(index: int, next: Phase) -> void:
 func _encounter_update(delta: float) -> void:
 	_dex.advance_walk(delta)
 	var subject := _shoppers.actor(OWNERS[_encounter])
-	var dex_visible := _framing.person(_dex.head(), _dex.chest())
-	var subject_visible := _framing.person(subject.head(), subject.chest())
+	var dex_visible := _dex_visible()
+	var subject_visible := _actor_visible(subject)
 	var cart_visible := _framing.object(_cart.center(), _cart.get_rid())
 	var distance := _dex.global_position.distance_to(_player.global_position)
 	if not _scene_started:
-		var clear := _framing.unobstructed(_dex.head())
+		var clear := _framing.unobstructed(_dex.head(), _dex.get_rid())
 		var available := distance < 7.4 and distance > 0.95 and clear
 		_staging = move_toward(_staging, 1.1 if available else 0.0, delta)
 		var ready := available and (dex_visible or subject_visible or cart_visible)
@@ -289,7 +218,7 @@ func _encounter_update(delta: float) -> void:
 		for id in ["lena", "nina", "clerk", "manager"]:
 			var actor := _shoppers.actor(id)
 			if actor.position.distance_squared_to(_dex.position) < 24.0:
-				subject_visible = subject_visible or _framing.person(actor.head(), actor.chest())
+				subject_visible = subject_visible or _actor_visible(actor)
 	var usable := (
 		_framing.steady()
 		and (
@@ -321,7 +250,7 @@ func _encounter_update(delta: float) -> void:
 
 func _outro(delta: float) -> void:
 	var distance := _dex.position.distance_to(_player.position)
-	var in_frame := _framing.person(_dex.head(), _dex.chest())
+	var in_frame := _dex_visible()
 	framing_changed.emit(in_frame and _framing.steady())
 	if not _scene_started:
 		_dex.look_at_node(_player.camera)
@@ -346,12 +275,7 @@ func _cue(cue: String) -> void:
 		"plaza_notice":
 			_shoppers.presenter_reactions(_dex.head(), _player.camera.global_position)
 		"push_cart":
-			_push_age = 0.001
-			_contact_age = 0.0
-			_dex.look_at_node(_cart.grip)
-			_dex.face(_cart.center())
-			_dex.reach_for(_cart.grip)
-			_dex.route(PackedVector3Array([_cart.behind(0.29)]), 0.63)
+			_shove.begin(_dex, _cart)
 		"cereal_turn":
 			_start_reaction("marcos", ATTENTION.CONFUSED, Vector2(173.71, 141.92))
 		"drinks_turn":
@@ -395,36 +319,12 @@ func _cue(cue: String) -> void:
 			_shoppers.resume("clerk")
 		"james_approaches":
 			_james.show()
+			_james.collision_layer = NpcWalker.ACTOR_LAYER
 			_james.route(_path([Vector2(186.62, 117.21)]), 1.52)
 			_james.look_at_node(_dex)
 
 
-func _advance_push(delta: float) -> void:
-	if _push_age <= 0.0:
-		return
-	_push_age += delta
-	if _contact_age > 0.0:
-		_contact_age += delta
-		if _contact_age >= 0.17:
-			_dex.release()
-			_push_age = 0.0
-		return
-	if _push_age < 0.30:
-		return
-	var left := _cart.grip.to_global(Vector3(-0.17, 0.04, 0.025))
-	var right := _cart.grip.to_global(Vector3(0.17, 0.04, 0.025))
-	var palms := _dex.pose.palms
-	var contact := (
-		minf(palms[0].distance_to(left), palms[0].distance_to(right)) < 0.131
-		and minf(palms[1].distance_to(left), palms[1].distance_to(right)) < 0.131
-	)
-	if contact:
-		_sound_cart_push()
-		_contact_age = 0.001
-
-
 func _sound_cart_push() -> void:
-	_cart.shove()
 	var event: String = ENCOUNTERS[_encounter]
 	_shoppers.disturb(event, _cart.center(), 8.5, _cart.get_rid())
 	if event == "beverages":
@@ -441,56 +341,32 @@ func _start_reaction(id: String, state: int, sidestep: Vector2) -> void:
 	_dex.route(_path([sidestep]), 1.87)
 
 
-func _play_line(line: Dictionary, stream: AudioStream, mouth: Array) -> void:
-	var speaker: String = line["speaker"]
-	var at := _actor(speaker)
-	var target: String = line.get("look", "")
-	var duration := stream.get_length() if stream else float(String(line["text"]).length()) * 0.071
-	at.speak(stream, mouth, line["tone"], duration)
-	if line.has("gesture"):
-		at.gesture(line["gesture"], duration + 0.12)
-	if not target.is_empty():
-		_direct_look(at, target)
+func _after_line(line: Dictionary, performer: BaysideCastActor) -> void:
 	if phase == Phase.PRODUCE and line["tone"] == "raised":
-		_shoppers.disturb("voices_in_produce", at.head(), 8.0)
+		_shoppers.disturb("voices_in_produce", performer.head(), 8.0)
 
 
-func _direct_look(at: BaysideCastActor, target: String) -> void:
+func _direct_look(performer: BaysideCastActor, target: String) -> void:
 	match target:
-		"camera":
-			at.look_at_node(_player.camera)
-			if not at.walking():
-				at.face(_player.position, 0.71)
-		"entrance":
-			at.look_at_point(BaysideShoppers.at(167.0, 120.0) + Vector3.UP * 2.05)
-		"exit":
-			at.look_at_point(BaysideShoppers.at(173.0, 120.0) + Vector3.UP * 1.6)
-		"cart":
-			at.look_at_node(_cart.grip)
 		"aisle":
 			var clear_spot := (
 				Vector2(176.78, 144.85) if phase == Phase.DRINKS else Vector2(167.67, 138.46)
 			)
-			at.look_at_point(BaysideShoppers.at(clear_spot.x, clear_spot.y) + Vector3.UP * 0.65)
+			performer.look_at_point(
+				BaysideShoppers.at(clear_spot.x, clear_spot.y) + Vector3.UP * 0.65
+			)
 		"report":
-			at.look_at_node(_shoppers.actor("renee"))
+			performer.look_at_node(_shoppers.actor("renee"))
 		_:
-			var partner := _actor(target)
-			at.look_at_node(partner)
-			if not at.walking():
-				at.face(partner.position, 0.69)
-			if not partner.walking() and partner != _james and partner.aim_node != _player.camera:
-				partner.look_at_node(at)
+			super._direct_look(performer, target)
+
+
+func _responds_to_speaker(partner: BaysideCastActor) -> bool:
+	return partner != _james and super._responds_to_speaker(partner)
 
 
 func _actor(id: String) -> BaysideCastActor:
-	match id:
-		"dex":
-			return _dex
-		"james":
-			return _james
-		_:
-			return _shoppers.actor(id)
+	return _james if id == "james" else super._actor(id)
 
 
 func _update_report() -> void:
@@ -563,46 +439,8 @@ func _walk_escort() -> void:
 	)
 
 
-func _outside_site(delta: float) -> bool:
-	if (
-		SITE_LIMIT.has_point(Vector2(_player.position.x, -_player.position.z))
-		and _player.position.y > -2.0
-	):
-		_away = 0.0
-		return false
-	_away += delta
-	direction_changed.emit(
-		"Return to the shopping center.", "Leaving ends the take.", 1.0 - _away / LEAVE_TIME
-	)
-	framing_changed.emit(false)
-	if _away >= LEAVE_TIME:
-		_phase(Phase.FINISHED)
-		failed.emit()
-	return true
-
-
-func _look_hint(person: BaysideCastActor) -> String:
-	if _player.position.distance_to(person.position) > 10.0:
-		return "Move closer to Dex."
-	var offset := _player.camera.to_local(person.head())
-	if offset.z > 0.0 or absf(offset.x) > absf(offset.z) * 0.76:
-		return "Turn right with the mouse." if offset.x > 0.0 else "Turn left with the mouse."
-	return "Keep Dex in the viewfinder."
-
-
 func _phase(next: Phase) -> void:
 	phase = next
 	_age = 0.0
 	_staging = 0.0
 	_scene_started = false
-
-
-static func _path(points: Array[Vector2]) -> PackedVector3Array:
-	return BaysideShoppers.route(points)
-
-
-static func _marks(parent: Node3D) -> PackedVector3Array:
-	var points := PackedVector3Array()
-	for mark: Marker3D in parent.get_children():
-		points.append(mark.global_position)
-	return points

@@ -33,11 +33,17 @@ Duplicate the [Friendship Cup crowd layout](../data/npc/friendship_cup_crowd.tre
 - Add **Keep Clear** boxes around routes, camera staging areas, and entrances. Use **Placement Mask** to select the floor and obstacle layers. The spawner checks for walkable ground, space for the NPC, spacing from other actors, and a gap around the player spawn. Each zone can also disable player collision for its NPCs.
 - The crowd appears at the first active physics frame after loading. The same seed, catalog, zone geometry, and collision setup reproduce the crowd. A zone with too little usable space reports the number placed.
 
-**World's Best Coach** and **International Content** use these layouts in the shared practice environments. [World hook](../gameplay/scenario_world.gd) · [Crowd placement](../gameplay/npc/crowd_spawner.gd)
+**Collab with the Other Side** and **International Content** use these layouts in the shared practice environments. [World hook](../gameplay/scenario_world.gd) · [Crowd placement](../gameplay/npc/crowd_spawner.gd)
+
+## Move an NPC
+
+Use the [walking body](../gameplay/npc/npc_walker.gd) for performers who travel between marks. Its capsule sweeps against the scenery, cameraman, other characters, and carts. Blocked performers check nearby routes against those same bodies. Keep authored marks on walkable ground. The walk animation and footsteps follow actual movement. Stationary crowd actors share the character collision layer. The camera can be blocked by another character and excludes the person it is evaluating. [Performer routes](../gameplay/bayside/cast_actor.gd) · [Framing](../gameplay/filming/framing.gd)
+
+The supermarket's speaking shoppers pin selected kit parts to their recorded roles. The manager loads a saved look and recurring leads load their individual rigs. Cart drivers and carts move the same distance and check both bodies for clearance. The cart turns about the driver and stays at the handle when it backs up. [Speaking cast parts](../gameplay/bayside/shoppers.gd) · [Cart movement](../gameplay/bayside/shopping_cart.gd)
 
 ## Verification
 
-Run the [NPC smoke test](../tests/npc_smoke.tscn) with a temporary profile. The default mode checks 4,096 distinct mesh combinations with skin, hair, and outfit colors held fixed, validates imported skin weights, and reopens a saved look for animation and face tests. The `crowd` mode checks both campaign scenarios and compares the Friendship Cup crowd before and after restart.
+Run the [NPC smoke test](../tests/npc_smoke.tscn) with a temporary profile. The default mode checks 4,096 distinct mesh combinations, skin weights, saved looks, and a shopper guiding a cart around a solid fixture in both directions. The `crowd` mode checks both campaign scenarios and compares the Friendship Cup crowd before and after restart.
 
 ~~~sh
 npc_test_data="$(mktemp -d)"

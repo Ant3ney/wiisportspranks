@@ -93,11 +93,7 @@ func _play_setup() -> void:
 
 func _add_collider(body_scale: float) -> void:
 	var body := StaticBody3D.new()
-	var collision := CollisionShape3D.new()
-	var capsule := CapsuleShape3D.new()
-	capsule.radius = 0.30 * body_scale
-	capsule.height = 1.75 * body_scale
-	collision.shape = capsule
-	collision.position.y = capsule.height * 0.5
-	body.add_child(collision)
+	body.collision_layer = NpcWalker.ACTOR_LAYER
+	body.collision_mask = 0
+	body.add_child(NpcWalker.capsule(0.30 * body_scale, 1.75 * body_scale))
 	add_child(body)

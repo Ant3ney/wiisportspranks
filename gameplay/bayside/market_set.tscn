@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://gameplay/bayside/site.gd" id="2_site"]
+[ext_resource type="Shader" path="res://gameplay/bayside/bayside_sky.gdshader" id="4_sky"]
+
+[ext_resource type="Script" path="res://gameplay/bayside/traffic.gd" id="5_traffic"]
+
+[sub_resource type="ShaderMaterial" id="SkyMaterial"]
+shader = ExtResource("4_sky")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMaterial")
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.93, 0.97, 1, 1)
+ambient_light_energy = 0.66
+reflected_light_source = 2
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.62, 0.82, 0.94, 1)
+fog_sky_affect = 0.0
+fog_depth_begin = 1500.0
+fog_depth_end = 2800.0
+fog_depth_curve = 1.0
+
+[node name="Set" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-46, -34, 0)
+light_color = Color(1, 0.93, 0.80, 1)
+light_energy = 0.86
+shadow_enabled = true
+shadow_bias = 0.11
+shadow_normal_bias = 0.9
+directional_shadow_mode = 1
+directional_shadow_max_distance = 68.0
+directional_shadow_split_1 = 0.27
+
+[node name="Site" type="Node3D" parent="."]
+script = ExtResource("2_site")
+
+[node name="Traffic" type="Node3D" parent="."]
+script = ExtResource("5_traffic")
+

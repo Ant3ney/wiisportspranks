@@ -26,16 +26,27 @@ func sphere(position: Vector3, size: Vector3, color: Color) -> MeshInstance3D:
 	return _mesh(_sphere, position, size, color)
 
 
-func disc(position: Vector3, diameter: float, height: float, color: Color) -> MeshInstance3D:
+func disc(
+	position: Vector3, diameter: float, height: float, color: Color, solid := false
+) -> MeshInstance3D:
+	if solid:
+		var shape := CylinderShape3D.new()
+		shape.radius = diameter * 0.5
+		shape.height = height
+		_place_collider(position, shape)
 	return _mesh(_cylinder, position, Vector3(diameter, height / 2.0, diameter), color)
 
 
 func collider(position: Vector3, size: Vector3) -> void:
+	var shape := BoxShape3D.new()
+	shape.size = size
+	_place_collider(position, shape)
+
+
+func _place_collider(position: Vector3, shape: Shape3D) -> void:
 	var body := StaticBody3D.new()
 	var collision := CollisionShape3D.new()
-	var shape := BoxShape3D.new()
 	body.position = position
-	shape.size = size
 	collision.shape = shape
 	body.add_child(collision)
 	_parent.add_child(body)

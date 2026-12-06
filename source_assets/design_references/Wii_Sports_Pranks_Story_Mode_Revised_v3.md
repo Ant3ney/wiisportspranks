@@ -65,6 +65,7 @@ The humor works best if Dex is exceptionally obnoxious while the people around h
 | --- | --- | --- |
 | **The Cameraman (player)** | A mostly silent, newly hired camera operator. Tries to do the job well despite increasingly impossible conditions. | Hired by James; constantly directed by Dex; eventually becomes the person everyone needs for the footage. |
 | **Dex Daring** | The prankster. Loud, theatrical, self-absorbed, and obsessed with views. Interprets every disaster as a content opportunity. | Works with James, annoys Walt and Bev, antagonizes Bell, embarrasses both governments. |
+| **Ricky Mercer** | Dex's fellow prankster. He can play an aggrieved stranger with a straight face even as the argument stops making sense. | Pretends to oppose Dex in the supermarket until security walks them both out. |
 | **James Park** | Dex's producer, a Black man in his late sixties with short gray hair and simple glasses. An experienced, practical, quietly exasperated professional who constantly wonders why he is still doing this job. | Arranges access through Toby; negotiates with Bell and the officials; works with Dot to broadcast the truth. |
 | **Walt Miller** | Town maintenance worker. Just wants the park and public spaces left in good condition. | Knows Bev, regularly complains to Mayor Pike, and later helps evacuate his neighborhood with Bell. |
 | **Bev Santos** | Owns a boardwalk café. Friendly to customers, not to Dex. Keeps a running record of the damage he causes. | Friends with Nina and Walt; distrusts Dex; later opens her café as a temporary shelter. |
@@ -97,7 +98,7 @@ The humor works best if Dex is exceptionally obnoxious while the people around h
 | # | Scenario | Location | Main gameplay progression |
 | --- | --- | --- | --- |
 | 1 | First Day on the Job | Bayside Supermarket | Aiming, holding a shot, and following Dex |
-| 2 | World's Best Coach | Sports center | Moving and following Dex |
+| 2 | I'm on Your Side, Bro | Bayside Supermarket | Keeping Dex in frame through a moving crowd |
 | 3 | Everything Is Free | Boardwalk and café | Following Dex through crowds |
 | 4 | A Very Important Person | Town hall | Changing positions and escaping angry people |
 | 5 | International Content | Friendship Cup grounds | Tracking a running subject through busy events |
@@ -143,27 +144,29 @@ The player follows Dex out through the automatic exit. Dex admits the shoot went
 
 ---
 
-### Scenario 2 — World's Best Coach
+### Scenario 2 — I'm on Your Side, Bro
 
-**Location:** A public sports center with tennis courts, a running track, and a gymnasium.
+**Location**
 
-**Characters:** Dex, James, Nina, Gus, Felix.
+Bayside Supermarket and the storefront plaza.
 
-**Opening cutscene**
+**Characters**
 
-Dex notices that a real coach gets more attention than he does. He puts on a whistle and declares himself an internationally recognized athletic expert. Nina recognizes him immediately and warns Gus.
+Dex, the cameraman, Ricky Mercer, the shoppers, security, and the supermarket manager.
+
+**Opening**
+
+Dex returns to the supermarket and introduces Ricky to the camera. Ricky will pose as a customer. He takes a basket inside ahead of Dex.
 
 **Gameplay**
 
-Dex runs between sporting activities, offering awful advice and trying to demonstrate exercises he cannot perform. He interrupts Nina and Felix's friendly practice match, claims their points for himself, and celebrates imaginary victories.
+Ricky defends a cereal shopper after Dex moves his cart. In pantry, Dex pushes Ricky's cart and Ricky picks a fight with the shopper who sided with him. By the time they reach produce, even returning a cart can't get Ricky to drop the argument.
 
-The player learns to walk and jog while keeping Dex in frame. The filming is still fairly forgiving, but Dex is no longer standing in one place.
+Security arrives for Dex and keeps getting interrupted by Ricky. The shoppers give their own accounts. The manager remembers Dex and asks the whole crew to leave. The cameraman follows Dex through the checkout lanes while security walks Ricky out.
 
-**Ending cutscene**
+**Ending**
 
-Gus takes away the whistle and tells Dex never to coach again. Felix politely asks Nina whether this is normal in Bluewater. She answers, "Apparently."
-
-The clip of Gus staring silently at Dex's celebration becomes popular. James receives an invitation from Toby, the Friendship Cup director, to discuss promotional content.
+Once security goes back inside, Ricky drops the act and asks whether he was any good. Dex cracks up at the fact that Ricky got kicked out for coming to someone's defense.
 
 ---
 

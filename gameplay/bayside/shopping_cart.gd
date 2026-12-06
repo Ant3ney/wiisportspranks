@@ -3,6 +3,7 @@ extends CharacterBody3D
 
 const MODEL := preload("res://assets/bayside/rolling_cart.glb")
 const ROLL := preload("res://assets/audio/bayside/cart_roll.ogg")
+const PAVER_ROLL := preload("res://assets/audio/bayside/cart_roll_plaza.ogg")
 const CLANK := preload("res://assets/audio/bayside/cart_bump.ogg")
 const WHEEL_RADIUS := 0.061
 const DRAG := 2.65
@@ -12,8 +13,11 @@ var shove_count := 0
 var _wheels: Array[Node3D] = []
 var _coast := Vector3.ZERO
 var _roll: AudioStreamPlayer3D
+var _tile_roll: AudioStreamOggVorbis
+var _paver_roll: AudioStreamOggVorbis
 var _clank: AudioStreamPlayer3D
 var _collision_cooldown := 0.0
+var _driver: PhysicsBody3D
 
 
 static func place(parent: Node3D, at: Vector3, heading: float) -> BaysideShoppingCart:
@@ -25,8 +29,8 @@ static func place(parent: Node3D, at: Vector3, heading: float) -> BaysideShoppin
 
 
 func _ready() -> void:
-	collision_layer = 2
-	collision_mask = 3
+	collision_layer = NpcWalker.CART_LAYER
+	collision_mask = NpcWalker.WALK_MASK
 	motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 	var model := MODEL.instantiate() as Node3D
 	add_child(model)
@@ -39,8 +43,14 @@ func _ready() -> void:
 	collider.shape = shape
 	collider.position.y = 0.48
 	add_child(collider)
-	_roll = _sound(ROLL, -23.0)
-	(_roll.stream as AudioStreamOggVorbis).loop = true
+	_tile_roll = ROLL.duplicate() as AudioStreamOggVorbis
+	_paver_roll = PAVER_ROLL.duplicate() as AudioStreamOggVorbis
+	_tile_roll.loop = true
+	_paver_roll.loop = true
+	_roll = _sound(_tile_roll, -80.0)
+	_roll.name = "RollingCasters"
+	_roll.unit_size = 4.1
+	_roll.max_distance = 21.0
 	_clank = _sound(CLANK, -12.0)
 
 
@@ -51,6 +61,19 @@ func behind(distance := 0.48) -> Vector3:
 
 func center() -> Vector3:
 	return global_position + Vector3.UP * 0.72
+
+
+func hands_on_handle(palms: Array[Vector3]) -> bool:
+	var left := grip.to_global(Vector3(-0.17, 0.04, 0.025))
+	var right := grip.to_global(Vector3(0.17, 0.04, 0.025))
+	for hand in palms:
+		if minf(hand.distance_to(left), hand.distance_to(right)) >= 0.131:
+			return false
+	return true
+
+
+func roll_toward(at: Vector3, actor: PhysicsBody3D, delta: float) -> Vector3:
+	return move_with(actor, (at - global_position).limit_length(delta * 1.21), delta)
 
 
 func shove() -> void:
@@ -69,18 +92,42 @@ func coast(delta: float) -> void:
 	_coast = _coast.move_toward(Vector3.ZERO, DRAG * delta)
 
 
-func tow(owner: Vector3, heading: float, delta: float) -> void:
-	if rolling():
-		coast(delta)
+func set_driver(actor: PhysicsBody3D) -> void:
+	if _driver == actor:
 		return
-	var yaw := lerp_angle(rotation.y, heading + PI, 1.0 - exp(-delta * 8.0))
-	var test := global_transform
-	test.basis = Basis(Vector3.UP, yaw)
-	if not test_move(test, Vector3.ZERO):
-		rotation.y = yaw
-	var center_at := owner - transform.basis.z * 0.97
-	var travel := (center_at - global_position).limit_length(delta * 1.85)
+	if is_instance_valid(_driver):
+		remove_collision_exception_with(_driver)
+		_driver.remove_collision_exception_with(self)
+	_driver = actor
+	if _driver:
+		# The pair advances by the same distance. The cart keeps colliding with everyone else.
+		add_collision_exception_with(_driver)
+		_driver.add_collision_exception_with(self)
+
+
+func steer_around(owner: Vector3, motion: Vector3, delta: float) -> void:
+	if motion.length_squared() < 0.000001:
+		return
+	var desired := motion.normalized()
+	if -global_basis.z.dot(desired) < 0.0:
+		desired = -desired
+	var current_yaw := global_rotation.y
+	var goal := atan2(-desired.x, -desired.z)
+	var turn := clampf(angle_difference(current_yaw, goal), -2.65 * delta, 2.65 * delta)
+	var pivot := Basis(Vector3.UP, turn)
+	var proposed := Transform3D(pivot * global_basis, owner + pivot * (global_position - owner))
+	if not test_move(proposed, Vector3.ZERO, null, 0.005, true):
+		global_transform = proposed
+
+
+func move_with(actor: PhysicsBody3D, travel: Vector3, delta: float) -> Vector3:
+	var start := global_position
+	var actor_hit := actor.move_and_collide(travel, true)
+	if actor_hit:
+		var direction := travel.normalized()
+		travel = direction * clampf(actor_hit.get_travel().dot(direction), 0.0, travel.length())
 	_move(travel, delta)
+	return global_position - start
 
 
 func _move(travel: Vector3, delta: float) -> void:
@@ -98,10 +145,15 @@ func _move(travel: Vector3, delta: float) -> void:
 		wheel.rotation.x = fposmod(wheel.rotation.x + distance / WHEEL_RADIUS, TAU)
 	var speed := global_position.distance_to(start) / maxf(delta, 0.001)
 	if speed > 0.09:
-		_roll.volume_db = lerpf(-29.0, -16.5, minf(speed / 2.5, 1.0))
+		var surface := (
+			_tile_roll if BaysideSupermarket.on_store_tile(global_position) else _paver_roll
+		)
+		if _roll.stream != surface:
+			_roll.stream = surface
+		_roll.volume_db = lerpf(-21.0, -9.5, minf(speed / 2.5, 1.0))
 		_roll.pitch_scale = clampf(0.72 + speed * 0.19, 0.78, 1.19)
 		if not _roll.playing:
-			_roll.play()
+			_roll.play(fposmod(global_position.x + global_position.z * 0.41, surface.get_length()))
 	elif _roll.playing:
 		_roll.volume_db = move_toward(_roll.volume_db, -55.0, delta * 95.0)
 		if _roll.volume_db <= -51.0:
@@ -116,4 +168,5 @@ func _sound(stream: AudioStream, volume: float) -> AudioStreamPlayer3D:
 	audio.max_distance = 13.0
 	audio.position.y = 0.28
 	add_child(audio)
+	audio.tree_exiting.connect(audio.stop)
 	return audio

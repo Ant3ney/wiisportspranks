@@ -5,13 +5,13 @@
 **Revision:** 1.0 (proposed geometry, in meters)\
 **Authority:** The numeric coordinates and dimensions in this document govern the scene. The concept art governs appearance, not measurement.
 
-## Level 1 in Godot
+## The supermarket in Godot
 
-**First Day on the Job** uses this site as the first campaign scenario. The player starts facing the lot, turns to film Dex, follows him through the automatic entrance, films three cart encounters, and returns through the exit for the outro with James. The play route uses the reserved customer floor and the plan's entrance and outro marks. [Scenario catalogue](../data/campaign.tres) · [Scene and route marks](../gameplay/bayside/level_01.tscn) · [Filming rules](../gameplay/bayside/level_01.gd)
+Both supermarket takes instance the same [market set](../gameplay/bayside/market_set.tscn). **First Day on the Job** uses this site as the first campaign scenario. The player starts facing the lot, turns to film Dex, follows him through the automatic entrance, films three cart encounters, and returns through the exit for the outro with James. The play route uses the reserved customer floor and the plan's entrance and outro marks. [Scenario catalogue](../data/campaign.tres) · [Scene and route marks](../gameplay/bayside/level_01.tscn) · [Filming rules](../gameplay/bayside/level_01.gd)
 
 - The site maps plan coordinates `(X, Y, Z)` to Godot `(X, Z, -Y)`. The parcel builder places the two parking banks, ramps, and storefront plaza. The district builder places the surrounding roads and lots and samples the eight hills over the 6 km terrain. [Parcel](../gameplay/bayside/parcel.gd) · [District](../gameplay/bayside/district.gd)
 - The editable Blender library supplies the supermarket arch, shopfronts, carts, cars, landscaping, grocery fixtures, and neighborhood buildings. Export it to Godot with the adjacent export script. The script preserves the model origins and packs most of the model colors into one mesh surface per model. [Blender library](../source_assets/level_01/bayside_models.blend) · [Export script](../source_assets/level_01/export_models.py) · [Game models](../assets/bayside/level_01_models.glb)
-- The route takes Dex through cereal, beverages, and produce before returning to the plaza. Keep the aisle crossovers and door approaches clear when editing fixtures. [Gameplay and framing](first-day-on-the-job.md) · [Level 1 smoke test](../tests/level_01_smoke.gd)
+- Level 1 runs through cereal, beverages, and produce. [Level 2](im-on-your-side-bro.md) uses cereal, pantry, and produce, then takes Dex past checkout on the way out. Keep the aisle crossovers and door approaches clear when editing fixtures. [Gameplay and framing](first-day-on-the-job.md) · [Level 1 smoke test](../tests/level_01_smoke.gd)
 
 ## 1. Design intent and scope
 

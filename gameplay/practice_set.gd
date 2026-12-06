@@ -72,11 +72,10 @@ func _build_park() -> void:
 	_set.box(Vector3(0, 0.012, -5.8), Vector3(26, 0.024, 10), GRASS)
 	_set.box(Vector3(0, 0.026, -5.8), Vector3(4.5, 0.02, 10), PAVING)
 	_set.box(Vector3(0, 0.016, 1.7), Vector3(9.4, 0.023, 7.8), Color("#eee2c9"))
-	_set.disc(Vector3(-4.8, 0.22, -2.9), 3.2, 0.44, WHITE)
+	_set.disc(Vector3(-4.8, 0.22, -2.9), 3.2, 0.44, WHITE, true)
 	_set.disc(Vector3(-4.8, 0.447, -2.9), 2.83, 0.04, WATER)
-	_set.disc(Vector3(-4.8, 0.79, -2.9), 0.42, 0.72, WHITE)
-	_set.disc(Vector3(-4.8, 1.18, -2.9), 1.18, 0.12, Color("#c9e5ee"))
-	_set.collider(Vector3(-4.8, 0.22, -2.9), Vector3(2.65, 0.44, 2.65))
+	_set.disc(Vector3(-4.8, 0.79, -2.9), 0.42, 0.72, WHITE, true)
+	_set.disc(Vector3(-4.8, 1.18, -2.9), 1.18, 0.12, Color("#c9e5ee"), true)
 	_bench(Vector3(-7, 0, 2.2))
 	_bench(Vector3(6, 0, 0.4))
 	_kiosk(Vector3(6.9, 0, -7.5), _accent)
@@ -159,7 +158,7 @@ func _bench(position: Vector3) -> void:
 	_set.box(position + Vector3(0, 0.38, 0), Vector3(2.05, 0.17, 0.66), WOOD, true)
 	_set.box(position + Vector3(0, 0.67, -0.27), Vector3(2.05, 0.28, 0.12), WOOD, true)
 	for x in [-0.8, 0.8]:
-		_set.box(position + Vector3(x, 0.17, 0), Vector3(0.15, 0.34, 0.55), BLUE)
+		_set.box(position + Vector3(x, 0.17, 0), Vector3(0.15, 0.34, 0.55), BLUE, true)
 
 
 func _sign_board(width: float, color: Color) -> void:

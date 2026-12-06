@@ -12,7 +12,7 @@
     {"gap":0.55, "cue":"straighten_shirt"},
     {"id":"rolling", "speaker":"dex", "text":"We're good? We're rolling?", "tone":"casual", "look":"camera", "gesture":"nod", "gap":0.55},
     {"id":"youtube_hello", "speaker":"dex", "text":"Yo! What's good, guys! We're back with another video!", "tone":"presenter", "look":"camera", "gesture":"present", "gap":0.72, "cue":"plaza_notice"},
-    {"id":"youtube_bayside", "speaker":"dex", "text":"Bayside Supermarket, baby! I've been saving this one.", "tone":"presenter", "look":"entrance", "gesture":"point"},
+    {"id":"youtube_bayside", "speaker":"dex", "text":"Bayside Supermarket, baby! I've been saving this one.", "tone":"presenter", "look":"entrance", "gesture":"indicate"},
     {"id":"youtube_plan", "speaker":"dex", "text":"I'm gonna move people's carts and see how long it takes them to say something.", "tone":"presenter", "look":"camera", "gesture":"present", "gap":0.23},
     {"id":"youtube_doubt", "speaker":"dex", "text":"It sounded better in the car. Hang on.", "tone":"nervous", "look":"entrance", "gesture":"glance", "gap":0.48},
     {"id":"youtube_subscribe", "speaker":"dex", "text":"Hit subscribe and let's get straight into it!", "tone":"presenter", "look":"camera", "gesture":"present", "gap":0.30},

@@ -5,6 +5,7 @@ Read this when adding a playable scenario, changing scenario order, or working o
 ## Scenario scene contract
 
 - Campaign array order sets menu numbering and the predecessor used for sequential unlocking. Each `ScenarioData.id` is a stable save key. Changing a title leaves its completion intact. Changing an ID requires migrating any existing completion entries for that ID. [Campaign catalogue](../data/campaign.tres) · [Scenario resource](../data/scenario.gd)
+- Slot 2 displays **I'm on Your Side, Bro** and keeps the `best-coach` save key used by the earlier practice scenario. `everything-free` remains the Level 3 key. [Campaign catalogue](../data/campaign.tres)
 - Assign the scenario's `scene` in the campaign catalogue. The root extends `ScenarioWorld` and provides a `PlayerSpawn` child of type `Marker3D`. The game calls `configure()` before adding the world to the stage, then instantiates the shared cameraman at the marker's global transform. An unassigned scene uses the shared practice set. [World contract](../gameplay/scenario_world.gd) · [Scene loading](../game.gd)
 - Emit `succeeded` or `failed` from the scenario world. The game defers those callbacks and accepts them only from the active world during play or pause. The `show_development_controls` property exposes the temporary outcome buttons in Pause. [Outcome handling](../game.gd)
 

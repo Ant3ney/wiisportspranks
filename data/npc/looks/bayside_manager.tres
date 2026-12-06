@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="NpcLook" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/npc/npc_look.gd" id="1_look"]
+
+[resource]
+script = ExtResource("1_look")
+label = "Bayside Supermarket Manager"
+parts = Dictionary[StringName, StringName]({&"body": &"regular", &"top": &"polo", &"bottom": &"chinos", &"outfit": &"linen", &"head": &"oval", &"face": &"kind", &"hair": &"pony", &"accessory": &"none", &"shoes": &"trainer", &"skin": &"porcelain", &"hair_color": &"silver"})

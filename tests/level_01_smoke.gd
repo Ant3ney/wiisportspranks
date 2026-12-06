@@ -46,6 +46,8 @@ func _ready() -> void:
 			Vector2(167, 119.2),
 			Vector2(167, 122.5),
 			Vector2(167, 125.8),
+			Vector2(167.98, 127.29),
+			Vector2(167.98, 134.32),
 			Vector2(167, 135.5),
 			Vector2(177.61, 135.5),
 			Vector2(177.61, 139.0)
@@ -78,8 +80,9 @@ func _ready() -> void:
 	await _path(
 		[
 			Vector2(173.94, 141.15),
-			Vector2(173.94, 146.65),
-			Vector2(173.94, 149.55),
+			Vector2(173.99, 143.78),
+			Vector2(173.46, 144.38),
+			Vector2(173.46, 149.55),
 			Vector2(177.61, 149.55),
 			Vector2(177.61, 148.4)
 		]
@@ -180,6 +183,10 @@ func _ready() -> void:
 	print("PASS Level 1 site, voice, carts, obstruction, missed footage, pause, restart and unlock")
 	_press("ScenarioSelect")
 	_press("MainMenu")
+	# Fixed FPS advances the game clock faster than the audio mixer drains.
+	var release_at := Time.get_ticks_msec() + 120
+	while Time.get_ticks_msec() < release_at:
+		await get_tree().process_frame
 	_press("Quit")
 
 
@@ -235,7 +242,7 @@ func _stop_cart_at_shelf() -> void:
 
 
 func _measure_site() -> void:
-	var site := _world.get_node("Site") as BaysideSite
+	var site := _world.get_node("Set/Site") as BaysideSite
 	var parcel := site.parcel
 	assert(
 		parcel.ordinary.size() == 428 and parcel.accessible.size() == 10 and parcel.parked == 282
@@ -355,6 +362,8 @@ func _walk_to(at: Vector2) -> void:
 			break
 		await get_tree().physics_frame
 	Input.action_release(WALK)
+	if not found:
+		get_tree().quit(1)
 	assert(found, "Could not walk from %s to %s, stopped at %s" % [start, at, _player.position])
 	await get_tree().create_timer(0.24, false, true).timeout
 

@@ -4,7 +4,20 @@ extends Node3D
 const NPC := preload("res://gameplay/npc/npc_actor.tscn")
 const NINA := preload("res://assets/bayside/nina_cole.glb")
 const RESIDENTS := preload("res://data/npc/presets/residents.tres")
+const MANAGER_LOOK := preload("res://data/npc/looks/bayside_manager.tres")
 const ATTENTION := FilmingAwareness.State
+const CAST_PARTS := {
+	"marcos": {&"body": &"regular", &"hair": &"crop"},
+	"renee": {&"hair": &"bob", &"accessory": &"square_glasses"},
+	"owen": {&"head": &"round", &"hair": &"sweep"},
+	"lena": {&"hair": &"pony", &"accessory": &"none"},
+	"cal": {&"head": &"square", &"hair": &"quiff", &"accessory": &"none"},
+	"tariq": {&"hair": &"curls", &"accessory": &"beard"},
+	"mara": {&"body": &"lean", &"head": &"round", &"hair": &"bob", &"accessory": &"none"},
+	"leila": {&"hair": &"curls", &"accessory": &"round_glasses"},
+	"clerk": {&"hair": &"crop"},
+	"guard": {&"body": &"broad", &"hair": &"bald"}
+}
 
 
 class Shopper:
@@ -34,7 +47,15 @@ var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
-	_rng.seed = 190240
+	_rng.seed = _seed()
+	_populate()
+
+
+func _seed() -> int:
+	return 190240
+
+
+func _populate() -> void:
 	var marcos := _place("marcos", at(172.05, 141.48), "lemon", "compare", -PI * 0.5)
 	var renee := _place("renee", at(178.22, 145.78), "plum", "browse", 2.78)
 	var owen := _place("owen", at(164.80, 138.22), "pool", "browse", PI)
@@ -64,7 +85,7 @@ func _ready() -> void:
 	var plaza_cart := _place("PlazaCart", at(197, 117.0), "lemon", "", -PI * 0.5)
 	attach_cart(plaza_cart, at(196.03, 117.0), PI * 0.5)
 	_patrol(plaza_cart, route([Vector2(197, 117.0), Vector2(186.0, 117.0)]), true)
-	_place("CafeShopper", at(160.2, 117.1), "pine", "chat", 0.1)
+	_place("CafeShopper", at(160.2, 116.38), "pine", "chat", 0.1)
 	var cereal := _place("CerealBrowser", at(174.12, 145.25), "seafoam", "compare", PI * 0.5)
 	cereal.actor.set_prop("box", Color("#e6ab52"))
 	var stocker := _place("PantryStocker", at(181.32, 138.80), "pine", "stock", -PI * 0.5)
@@ -89,12 +110,15 @@ func _ready() -> void:
 
 func advance(delta: float) -> void:
 	for person: Shopper in people.values():
-		person.actor.advance_walk(delta)
+		var cart := (
+			person.cart if person.driving and person.cart and not person.cart.rolling() else null
+		)
+		var driving := cart != null and person.actor.walking()
 		if person.cart:
-			if person.driving:
-				person.cart.tow(person.actor.global_position, person.actor.rotation.y, delta)
-			else:
+			person.cart.set_driver(person.actor if cart else null)
+			if not driving:
 				person.cart.coast(delta)
+		person.actor.advance_walk(delta, cart)
 		if person.collecting:
 			_collect(person)
 		if person.automatic and person.awareness.advance(delta):
@@ -121,7 +145,9 @@ func disturb(event: String, source: Vector3, radius: float, body := RID()) -> vo
 		var forward := actor.global_basis.z.dot(offset.normalized())
 		var visible := distance < 9.0 and forward > -0.13
 		if visible:
-			var ray := PhysicsRayQueryParameters3D.create(actor.head(), source, 3, excluded)
+			var ray := PhysicsRayQueryParameters3D.create(
+				actor.head(), source, NpcWalker.WORLD_LAYER | NpcWalker.CART_LAYER, excluded
+			)
 			visible = space.intersect_ray(ray).is_empty()
 		var audible := distance < radius
 		if not person.awareness.register(event, visible, audible):
@@ -202,11 +228,18 @@ func _place(
 	if scene == NPC:
 		var kit := NpcKit.starter()
 		var choices := {&"outfit": StringName(outfit)}
-		if id in ["clerk", "manager", "Cashier", "PantryStocker"]:
+		if id in ["clerk", "manager", "guard", "Cashier", "PantryStocker"]:
 			choices[&"top"] = &"polo"
 			choices[&"bottom"] = &"chinos"
 			choices[&"accessory"] = &"none"
 		look = kit.generator.make_look(_rng, RESIDENTS, choices)
+		if id == "manager":
+			look = MANAGER_LOOK
+		elif CAST_PARTS.has(id):
+			var cast_rng := RandomNumberGenerator.new()
+			cast_rng.seed = (_seed() + id.hash())
+			choices.merge(CAST_PARTS[id], true)
+			look = kit.generator.make_look(cast_rng, RESIDENTS, choices, look.parts)
 	var performer := BaysideCastActor.place(self, id, scene, at_point, look)
 	performer.rotation.y = yaw
 	var person := Shopper.new(performer)

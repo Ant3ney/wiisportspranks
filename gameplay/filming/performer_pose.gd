@@ -11,6 +11,7 @@ var gesture_at := Vector3.ZERO
 var reach: Node3D
 var reach_weight := 0.0
 var reach_both := true
+var carrying_basket := false
 var palms: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 
 var _head: int
@@ -45,6 +46,8 @@ func _process_modification_with_delta(delta: float) -> void:
 	match gesture:
 		"present", "shirt", "sigh":
 			tilt = 0.14 * gesture_weight
+		"laugh":
+			tilt = (0.18 + absf(sin(gesture_time * 13.0)) * 0.12) * gesture_weight
 		"flinch":
 			tilt = -0.24 * gesture_weight
 	tilt += reach_weight * 0.14
@@ -56,6 +59,8 @@ func _process_modification_with_delta(delta: float) -> void:
 			emphasis = sin(gesture_time * 8.0) * 0.12 * gesture_weight
 		"shake":
 			glance -= sin(gesture_time * 12.0) * 0.22 * gesture_weight
+		"laugh", "smirk":
+			emphasis = sin(gesture_time * 10.0) * 0.09 * gesture_weight
 		"sigh":
 			emphasis = -0.22 * gesture_weight
 	_rotate(
@@ -71,6 +76,8 @@ func _process_modification_with_delta(delta: float) -> void:
 		var target_hand := hand
 		if gesture_weight > 0.001:
 			target_hand = hand.lerp(_gesture_hand(rig, arm.x, target_hand, side), gesture_weight)
+		if carrying_basket and side > 0.0:
+			target_hand = Vector3(0.34, 0.70, 0.10)
 		if is_instance_valid(reach) and reach_weight > 0.001 and (reach_both or side > 0.0):
 			var grip := rig.to_local(reach.to_global(Vector3(-side * 0.17, 0.04, 0.025)))
 			target_hand = target_hand.lerp(grip, reach_weight)
@@ -93,13 +100,24 @@ func _gesture_hand(rig: Skeleton3D, upper: int, hand: Vector3, side: float) -> V
 		"beckon", "stop":
 			if side < 0.0:
 				return Vector3(-0.24, 1.05 + 0.12 * sin(gesture_time * 6.0), 0.34)
-		"point":
+		"point", "indicate":
 			var shoulder := rig.get_bone_global_pose(upper).origin
 			var target := rig.to_local(gesture_at)
-			var direction := (target - shoulder).normalized()
-			var point_side := signf(target.x)
-			if side == point_side or (absf(target.x) < 0.10 and side < 0.0):
-				return shoulder + direction * 0.30 + Vector3.UP * 0.035
+			var point_side := 1.0 if target.x > 0.10 else -1.0
+			if side == point_side:
+				if gesture == "indicate" or target.z < shoulder.z + 0.12:
+					return shoulder + Vector3(side * 0.23, 0.10, 0.17)
+				var direction := (target - shoulder).normalized()
+				direction.x = side * maxf(direction.x * side, 0.05)
+				direction.y = clampf(direction.y, -0.50, 0.44)
+				direction.z = maxf(direction.z, 0.28)
+				return shoulder + direction.normalized() * 0.32
+		"radio":
+			if side < 0.0:
+				return Vector3(-0.15, 1.30, 0.24)
+		"laugh":
+			if side < 0.0:
+				return Vector3(-0.10, 1.08 + sin(gesture_time * 8.0) * 0.05, 0.24)
 		"fold":
 			return Vector3(-side * 0.11, 0.94 + side * 0.045, 0.20)
 		"flinch":
@@ -107,7 +125,12 @@ func _gesture_hand(rig: Skeleton3D, upper: int, hand: Vector3, side: float) -> V
 		"browse", "stock", "phone", "compare":
 			if side < 0.0:
 				if gesture == "stock":
-					return rig.to_local(gesture_at)
+					var shelf := rig.to_local(gesture_at)
+					return Vector3(
+						clampf(shelf.x, -0.52, -0.13),
+						clampf(shelf.y, 0.83, 1.38),
+						clampf(shelf.z, 0.16, 0.38)
+					)
 				return Vector3(-0.15, 1.04 + 0.09 * sin(gesture_time * 2.7), 0.24)
 			if gesture == "compare":
 				return Vector3(0.18, 0.98 + 0.09 * cos(gesture_time * 2.7), 0.29)

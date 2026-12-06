@@ -5,6 +5,14 @@ const BANKS := [20, 124]
 const MODULES := [16, 38, 60, 82]
 const ACCESS_BLOCKS := [35.0, 83.0, 139.0, 175.0, 199.0]
 const CROSSINGS := [39.75, 87.75, 143.75, 179.75, 203.75]
+const PLAZA_PLANTERS := [
+	Vector2(151.5, 118.25),
+	Vector2(210.5, 118.25),
+	Vector2(37.5, 116.3),
+	Vector2(69.5, 116.3),
+	Vector2(101.5, 116.3),
+	Vector2(133.5, 116.3)
+]
 const PAVERS := preload("res://gameplay/bayside/plaza_pavers.gdshader")
 const PARKED_ORDINARY := 278
 const FEATURED_STALLS := [158.5, 164.5, 191.5]
@@ -308,8 +316,8 @@ func _build_plaza() -> void:
 	for band in range(8):
 		_geo.flat(Rect2(116.30 + 0.95 * band, 101.18, 0.45, 2.64), 0.012, BaysideMeshes.PAINT)
 
-	for x in [151.5, 210.5]:
-		BaysideProps.planter(_geo, BaysideMeshes.point(x, 118.25, BaysideMeshes.FLOOR))
+	for planter: Vector2 in PLAZA_PLANTERS:
+		BaysideProps.planter(_geo, BaysideMeshes.point(planter.x, planter.y, BaysideMeshes.FLOOR))
 	for start in [154.0, 198.0]:
 		for index in range(5):
 			_geo.model(
@@ -323,8 +331,6 @@ func _build_plaza() -> void:
 		)
 	for x in [28, 66, 123, 145, 218]:
 		BaysideProps.lamp(_geo, BaysideMeshes.point(x, 116.8, BaysideMeshes.FLOOR), 4.6, x != 218)
-	for x in [37.5, 69.5, 101.5, 133.5]:
-		BaysideProps.planter(_geo, BaysideMeshes.point(x, 116.3, BaysideMeshes.FLOOR))
 
 
 func _pavers(area: Rect2) -> void:

@@ -14,4 +14,8 @@ The cameraman is a shared `CharacterBody3D` with a child camera. Movement follow
 
 The cameraman builds speed gradually, brakes faster than it accelerates, and sheds sideways speed during turns. Head bob follows horizontal ground travel after collision, scales with speed, and fades to the resting camera position. [Cameraman controller](../gameplay/cameraman.gd)
 
-The `controls` smoke mode checks mouse capture, aim, acceleration, braking, turning, head bob, collision, and pause. Run it with a fresh profile and a display backend. On Linux, `xvfb-run` can supply a display for automated runs. [Controls test](../tests/campaign_smoke.gd)
+Jump and clamber share the Space action. A grounded press while moving toward a low ledge checks for a walkable top and room to lift the capsule and move forward. Crouching lowers the camera and shrinks the scene-local capsule at the feet. Releasing crouch checks headroom before the capsule expands. [Cameraman controller](../gameplay/cameraman.gd) · [Player scene](../gameplay/cameraman.tscn)
+
+Wheel zoom steps are relative to the field of view sampled on the first scroll. This lets a scenario set its starting lens in `prepare_player()`. [Cameraman controller](../gameplay/cameraman.gd) · [Scene loading](../game.gd)
+
+The `controls` smoke mode checks movement, aim, jump, clamber, crouch clearance, zoom, collision, and pause. Run it with a fresh profile and a display backend. On Linux, `xvfb-run` can supply a display for automated runs. [Controls test](../tests/campaign_smoke.gd)

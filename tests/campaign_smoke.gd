@@ -68,12 +68,12 @@ func _walk_campaign() -> void:
 		assert(
 			_game.get_node("Stage").get_child(0).scenario == Progression.CAMPAIGN.scenarios[index]
 		)
-		if index > 0:
+		if index >= 2:
 			_press("SkipCutscene")
 		_pause()
 		_press("SucceedLevel")
 		assert(Progression.is_completed(index) and Progression.completed_count() == index + 1)
-		if index > 0:
+		if index >= 2:
 			_press("SkipCutscene")
 		if index < 13:
 			_press("ContinueToNextLevel")
@@ -115,7 +115,7 @@ func _check_unlock_all() -> void:
 func _check_controls() -> void:
 	_press("Play")
 	_press("UnlockAll")
-	_press("Scenario02")
+	_press("Scenario12")
 	_press("SkipCutscene")
 	await get_tree().process_frame
 	assert(Input.mouse_mode == Input.MOUSE_MODE_CAPTURED)
@@ -170,6 +170,8 @@ func _check_controls() -> void:
 	assert(player.camera.position.is_equal_approx(camera_at_rest))
 	_set_key(KEY_SHIFT, false)
 	_set_key(KEY_S, false)
+	await _check_traversal(player, initial)
+	await _check_zoom(player)
 	_pause()
 	assert(Input.mouse_mode == Input.MOUSE_MODE_VISIBLE)
 	var stopped := player.position
@@ -177,11 +179,89 @@ func _check_controls() -> void:
 	assert(player.position.is_equal_approx(stopped))
 
 
+func _check_traversal(player: Cameraman, start: Vector3) -> void:
+	var world: Node3D = _game.get_node("Stage").get_child(0)
+	var geometry := SetGeometry.new(world)
+	geometry.collider(Vector3(2.0, 0.55, start.z), Vector3(1.0, 1.10, 2.0))
+	geometry.collider(Vector3(-2.0, 1.30, start.z), Vector3(1.6, 0.20, 2.0))
+	player.position = start
+	player.velocity = Vector3.ZERO
+	await get_tree().create_timer(0.15, false, true).timeout
+	var eye_height := player.camera.position.y
+	_set_key(KEY_SPACE, true)
+	await get_tree().create_timer(0.23, false, true).timeout
+	assert(player.position.y > 0.55 and not player.is_on_floor(), "Jump leaves the floor")
+	_set_key(KEY_SPACE, false)
+	await get_tree().create_timer(0.70, false, true).timeout
+	assert(player.is_on_floor(), "Jump lands on the floor")
+
+	_set_key(KEY_C, true)
+	_set_key(KEY_SHIFT, true)
+	_set_key(KEY_A, true)
+	await get_tree().create_timer(0.95, false, true).timeout
+	assert(player.position.x < -1.4 and player.position.x > -2.4, "Crouch fits under the shelf")
+	assert(is_equal_approx(player.velocity.x, -Cameraman.CROUCH_SPEED))
+	_set_key(KEY_A, false)
+	_set_key(KEY_SHIFT, false)
+	_set_key(KEY_C, false)
+	await get_tree().create_timer(0.25, false, true).timeout
+	assert(player.camera.position.y < eye_height - 0.45, "Shelf keeps the player crouched")
+
+	_set_key(KEY_D, true)
+	await get_tree().create_timer(1.40, false, true).timeout
+	assert(is_equal_approx(player.camera.position.y, eye_height), "Player stands in clear space")
+	assert(player.position.x > 1.10 and player.position.x < 1.25, "Player reaches the ledge")
+	_set_key(KEY_SPACE, true)
+	await get_tree().create_timer(0.10, false, true).timeout
+	_set_key(KEY_SPACE, false)
+	_set_key(KEY_D, false)
+	await get_tree().create_timer(0.50, false, true).timeout
+	assert(
+		player.position.x > 1.60 and player.position.y > 1.08 and player.is_on_floor(),
+		"Clamber lands on the ledge"
+	)
+
+	geometry.collider(Vector3(2.0, 2.35, start.z), Vector3(1.0, 0.20, 2.0))
+	player.position = start + Vector3.RIGHT
+	player.velocity = Vector3.ZERO
+	_set_key(KEY_D, true)
+	await get_tree().create_timer(0.30, false, true).timeout
+	_set_key(KEY_SPACE, true)
+	await get_tree().create_timer(0.40, false, true).timeout
+	assert(player.position.x < 1.25 and player.position.y < 0.95, "Overhang blocks clamber")
+	_set_key(KEY_SPACE, false)
+	_set_key(KEY_D, false)
+
+
+func _check_zoom(player: Cameraman) -> void:
+	var base_fov := 58.0
+	player.camera.fov = base_fov
+	for _notch in range(6):
+		_scroll(MOUSE_BUTTON_WHEEL_UP)
+	await get_tree().create_timer(0.40, false, true).timeout
+	assert(is_equal_approx(player.camera.fov, base_fov * 0.50), "Zoom-in limit uses the level lens")
+	for _notch in range(5):
+		_scroll(MOUSE_BUTTON_WHEEL_DOWN)
+	await get_tree().create_timer(0.40, false, true).timeout
+	assert(is_equal_approx(player.camera.fov, base_fov), "Zoom out returns to the level lens")
+	_scroll(MOUSE_BUTTON_WHEEL_DOWN)
+	await get_tree().create_timer(0.15, false, true).timeout
+	assert(player.camera.fov > base_fov, "Zoom out widens the shot")
+
+
+func _scroll(button: MouseButton) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = button
+	event.pressed = true
+	get_viewport().push_input(event)
+
+
 func _set_key(code: Key, pressed: bool) -> void:
 	var event := InputEventKey.new()
 	event.physical_keycode = code
 	event.pressed = pressed
 	Input.parse_input_event(event)
+	Input.flush_buffered_events()
 
 
 func _pause() -> void:

@@ -17,6 +17,7 @@ func _ready() -> void:
 		passed = await _check_levels(args.has("capture"))
 	else:
 		passed = _check_library() and _check_generation() and _check_facial_playback_and_save()
+		passed = passed and await _check_walker_and_cart()
 	print("PASS npc " if passed else "FAIL npc ", args)
 	get_tree().quit(0 if passed else 1)
 
@@ -51,7 +52,9 @@ func _check_library() -> bool:
 			for index in NpcActor.FACIAL_SHAPES.size():
 				assert(node.mesh.get_blend_shape_name(index) == NpcActor.FACIAL_SHAPES[index])
 	source.free()
-	print(mesh_nodes.size(), " single-surface modules share a 26-bone skin with normalized weights.")
+	print(
+		mesh_nodes.size(), " single-surface modules share a 26-bone skin with normalized weights."
+	)
 	return true
 
 
@@ -73,7 +76,12 @@ func _check_generation() -> bool:
 	assert(geometry.size() == LOOK_COUNT)
 	assert(_kit.generator.make_look(rng, null, {&"hair": &"quiff", &"accessory": &"cap"}) == null)
 	assert(_kit.generator.make_look(rng, null, {&"body": &"broad", &"top": &"tank"}) == null)
-	assert(_kit.generator.make_look(rng, null, {&"top": &"wave_jersey", &"outfit": &"sunshore"}) == null)
+	assert(
+		(
+			_kit.generator.make_look(rng, null, {&"top": &"wave_jersey", &"outfit": &"sunshore"})
+			== null
+		)
+	)
 	var locked := {&"hair": &"quiff", &"skin": &"sand"}
 	var batch := _kit.generator.batch(rng, 24, null, locked)
 	assert(batch.size() == 24)
@@ -88,7 +96,9 @@ func _check_generation() -> bool:
 func _check_facial_playback_and_save() -> bool:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 9
-	var lead := _kit.generator.make_look(rng, null, {&"top": &"hoodie", &"bottom": &"track", &"hair": &"pony"})
+	var lead := _kit.generator.make_look(
+		rng, null, {&"top": &"hoodie", &"bottom": &"track", &"hair": &"pony"}
+	)
 	lead.label = "Tennis volunteer"
 	var path := "user://npc-creator-smoke-look.tres"
 	assert(ResourceSaver.save(lead, path) == OK)
@@ -105,7 +115,9 @@ func _check_facial_playback_and_save() -> bool:
 		var first := a.skeleton.get_node_or_null(NodePath(slot)) as MeshInstance3D
 		var second := b.skeleton.get_node_or_null(NodePath(slot)) as MeshInstance3D
 		if first:
-			assert(first.mesh == second.mesh and first.material_override == second.material_override)
+			assert(
+				first.mesh == second.mesh and first.material_override == second.material_override
+			)
 	assert(a.socket(&"mixamorig_SocketLeftHand") != null)
 	assert(a.socket(&"mixamorig_SocketHat") != null)
 
@@ -141,7 +153,9 @@ func _check_facial_playback_and_save() -> bool:
 		assert(is_equal_approx(face.get_blend_shape_value(index), 0.8))
 		a.set_face(shape, 0)
 	DirAccess.remove_absolute(path)
-	print("Saved look reopened in two worlds, shared assets verified, sleeves and pants deformed, facial controls held during playback.")
+	print(
+		"Saved look reopened in two worlds, shared assets verified, sleeves and pants deformed, facial controls held during playback."
+	)
 	return true
 
 
@@ -177,6 +191,45 @@ func _max_displacement(a: PackedVector3Array, b: PackedVector3Array) -> float:
 	return maximum
 
 
+func _check_walker_and_cart() -> bool:
+	var course := Node3D.new()
+	add_child(course)
+	var geometry := SetGeometry.new(course)
+	geometry.collider(Vector3(0.0, -0.15, 0.0), Vector3(12.0, 0.3, 9.0))
+	geometry.collider(Vector3(0.0, 0.8, 0.0), Vector3(0.65, 1.6, 1.50))
+	var start := Vector3(-2.45, 0.0, 0.0)
+	var goal := Vector3(2.2, 0.0, 0.0)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 207
+	var actor := BaysideCastActor.place(
+		course, "Driver", ACTOR, start, _kit.generator.make_look(rng)
+	)
+	var cart := BaysideShoppingCart.place(course, start + Vector3.RIGHT * 0.97, -PI * 0.5)
+	var spacing := actor.position.distance_to(cart.position)
+	cart.set_driver(actor)
+	actor.route(PackedVector3Array([goal, start]), 1.35)
+	var went_around := false
+	await get_tree().physics_frame
+	for frame in 660:
+		actor.advance_walk(1.0 / 60.0, cart)
+		assert(absf(actor.position.distance_to(cart.position) - spacing) < 0.08)
+		if absf(actor.position.x) < 0.30:
+			assert(absf(actor.position.z) > 0.75, "NPC crossed through the fixture.")
+			went_around = true
+		if not actor.walking():
+			break
+		await get_tree().physics_frame
+	var passed := went_around and actor.position.distance_to(start) < 0.10
+	print("NPC and cart finish an out-and-back route around a solid fixture: ", passed)
+	course.queue_free()
+	await course.tree_exited
+	# A fixed game clock can end the test before the audio mixer releases the cart sound.
+	var release_at := Time.get_ticks_msec() + 120
+	while Time.get_ticks_msec() < release_at:
+		await get_tree().process_frame
+	return passed
+
+
 func _check_levels(capture: bool) -> bool:
 	_game = GAME.instantiate()
 	add_child(_game)
@@ -203,14 +256,16 @@ func _check_levels(capture: bool) -> bool:
 	_press("SkipCutscene")
 	var replay := await _crowd()
 	assert(_snapshot(replay) == first)
-	print("Friendship Cup: 32 active NPCs in two zones, matching positions, looks, and poses on restart.")
+	print(
+		"Friendship Cup: 32 active NPCs in two zones, matching positions, looks, and poses on restart."
+	)
 
 	if capture:
 		return true
 	get_viewport().push_input(escape)
 	_press("FailLevel")
 	_press("ScenarioSelect")
-	_press("Scenario02")
+	_press("Scenario12")
 	_press("SkipCutscene")
 	var court := await _crowd()
 	if not _check_zone(court, &"PracticeCourt", 11) or not _check_zone(court, &"ParkVisitors", 9):
@@ -228,7 +283,9 @@ func _crowd() -> CrowdSpawner:
 func _snapshot(crowd: CrowdSpawner) -> Array:
 	var result := []
 	for actor in crowd.actors:
-		result.append([actor.position, actor.rotation.y, actor.look.signature(), actor.role, actor.phase])
+		result.append(
+			[actor.position, actor.rotation.y, actor.look.signature(), actor.role, actor.phase]
+		)
 	return result
 
 
@@ -249,10 +306,13 @@ func _check_zone(crowd: CrowdSpawner, zone: StringName, count: int, team_colors 
 		for neighbor in crowd.actors:
 			if actor != neighbor:
 				assert(actor.position.distance_to(neighbor.position) > 1.0)
-		var ray := PhysicsRayQueryParameters3D.create(
-			actor.global_position - Vector3.UP * 0.005,
-			actor.global_position - Vector3.UP * 0.40,
-			crowd.layout.placement_mask,
+		var ray := (
+			PhysicsRayQueryParameters3D
+			. create(
+				actor.global_position - Vector3.UP * 0.005,
+				actor.global_position - Vector3.UP * 0.40,
+				crowd.layout.placement_mask,
+			)
 		)
 		assert(not crowd.get_world_3d().direct_space_state.intersect_ray(ray).is_empty())
 		if actor.role == &"spectator":
@@ -276,7 +336,10 @@ func _capture_gameplay(crowd: CrowdSpawner) -> void:
 	var nearest: NpcActor = crowd.actors[0]
 	var spot := Vector3(-1.25, 0.035, 1.5)
 	for actor in crowd.actors:
-		if actor.role == &"spectator" and actor.position.distance_to(spot) < nearest.position.distance_to(spot):
+		if (
+			actor.role == &"spectator"
+			and actor.position.distance_to(spot) < nearest.position.distance_to(spot)
+		):
 			nearest = actor
 	player.position = spot
 	player.camera.look_at(nearest.global_position + Vector3.UP * 1.14)

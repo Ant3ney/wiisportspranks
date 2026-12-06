@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="CampaignData" load_steps=20 format=3]
+[gd_resource type="Resource" script_class="CampaignData" load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://data/campaign.gd" id="1_campaign"]
 [ext_resource type="Script" path="res://data/scenario.gd" id="2_scenario"]
 [ext_resource type="Resource" path="res://data/npc/sports_center_crowd.tres" id="3_center"]
 [ext_resource type="Resource" path="res://data/npc/friendship_cup_crowd.tres" id="4_cup"]
 [ext_resource type="PackedScene" path="res://gameplay/bayside/level_01.tscn" id="5_market"]
+[ext_resource type="PackedScene" path="res://gameplay/bayside/level_02.tscn" id="6_return"]
 
 [sub_resource type="Resource" id="first_day"]
 script = ExtResource("2_scenario")
@@ -15,14 +16,14 @@ setting = 7
 accent = Color(0.86, 0.26, 0.26, 1)
 scene = ExtResource("5_market")
 
-[sub_resource type="Resource" id="best_coach"]
+[sub_resource type="Resource" id="on_your_side"]
 script = ExtResource("2_scenario")
 id = "best-coach"
-title = "World's Best Coach"
-location = "Bayside Sports Center"
-setting = 1
+title = "I'm on Your Side, Bro"
+location = "Bayside Supermarket"
+setting = 7
 accent = Color(0.16, 0.42, 0.83, 1)
-crowd_layout = ExtResource("3_center")
+scene = ExtResource("6_return")
 
 [sub_resource type="Resource" id="everything_free"]
 script = ExtResource("2_scenario")
@@ -104,6 +105,7 @@ title = "Collab with the Other Side"
 location = "Bayside Sports Center"
 setting = 1
 accent = Color(0.3, 0.58, 0.48, 1)
+crowd_layout = ExtResource("3_center")
 
 [sub_resource type="Resource" id="breaking_news"]
 script = ExtResource("2_scenario")
@@ -123,4 +125,4 @@ accent = Color(0.18, 0.46, 0.87, 1)
 
 [resource]
 script = ExtResource("1_campaign")
-scenarios = Array[ExtResource("2_scenario")]([SubResource("first_day"), SubResource("best_coach"), SubResource("everything_free"), SubResource("very_important_person"), SubResource("international_content"), SubResource("rubber_duck_incident"), SubResource("wrong_country"), SubResource("worst_apology"), SubResource("return_policy"), SubResource("not_a_prank"), SubResource("normal_tuesday"), SubResource("other_side"), SubResource("breaking_news"), SubResource("million_subscribers")])
+scenarios = Array[ExtResource("2_scenario")]([SubResource("first_day"), SubResource("on_your_side"), SubResource("everything_free"), SubResource("very_important_person"), SubResource("international_content"), SubResource("rubber_duck_incident"), SubResource("wrong_country"), SubResource("worst_apology"), SubResource("return_policy"), SubResource("not_a_prank"), SubResource("normal_tuesday"), SubResource("other_side"), SubResource("breaking_news"), SubResource("million_subscribers")])

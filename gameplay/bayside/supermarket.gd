@@ -7,6 +7,9 @@ const METAL := Color("#afc3d4")
 const FLOOR_TINT := Color("#e7e1d2")
 const NAVY := Color("#235374")
 const FLOOR_SHADER := preload("res://gameplay/bayside/plaza_pavers.gdshader")
+const FRONT_NORTH := 120.0
+const VESTIBULE_NORTH := 125.0
+const CHECKOUT_NORTH := 129.4
 const DEPT := [Color("#398352"), Color("#d47540"), Color("#237cab"), Color("#9566a5")]
 const SHOPS := [
 	"Bayside Cafe",
@@ -52,6 +55,18 @@ func build(parent: Node3D) -> void:
 func update_doors(delta: float, travelers: Array[Vector3]) -> void:
 	for door in doors:
 		door.update_open(delta, travelers)
+
+
+static func checkout_at(index: int) -> Vector3:
+	return BaysideMeshes.point(178.62 + index * 3.89, CHECKOUT_NORTH, BaysideMeshes.FLOOR)
+
+
+static func on_store_tile(at: Vector3) -> bool:
+	return at.x > 148.25 and at.x < 219.75 and at.z <= -FRONT_NORTH and at.z > -176.0 and at.y < 6.4
+
+
+static func interior_amount(at: Vector3) -> float:
+	return smoothstep(FRONT_NORTH, VESTIBULE_NORTH + 1.35, -at.z) if on_store_tile(at) else 0.0
 
 
 func _shops() -> void:
@@ -132,8 +147,8 @@ func _front() -> void:
 	for span in [Vector2(148.25, 165.8), Vector2(168.2, 171.8), Vector2(174.2, 219.75)]:
 		_glazing(span.x, span.y, 120, BaysideMeshes.FLOOR, 3.62)
 	for x in [167.0, 173.0]:
-		_door(x, 120.0)
-		_door_header(x, 120.0)
+		_door(x, FRONT_NORTH)
+		_door_header(x, FRONT_NORTH)
 	_geo.label("BAYSIDE SUPERMARKET", BaysideMeshes.point(173.0, 117.972, 4.00), 0.50)
 	_geo.label("ENTRANCE", BaysideMeshes.point(167, 119.895, 2.93), 0.37)
 	_geo.label("EXIT", BaysideMeshes.point(173, 119.895, 2.93), 0.37)
@@ -157,8 +172,8 @@ func _vestibule() -> void:
 	for span in [Vector2(164, 165.8), Vector2(168.2, 171.8), Vector2(174.2, 176)]:
 		_glazing(span.x, span.y, 125, BaysideMeshes.FLOOR, 3.62)
 	for x in [167.0, 173.0]:
-		_door(x, 125.0)
-		_door_header(x, 125.0)
+		_door(x, VESTIBULE_NORTH)
+		_door_header(x, VESTIBULE_NORTH)
 	_geo.flat(
 		BaysideMeshes.bounds(165.6, 174.4, 120.50, 122.10),
 		BaysideMeshes.FLOOR + 0.012,
@@ -244,8 +259,8 @@ func _customer_floor() -> void:
 			DEPT[(x_index + 1) % 4]
 		)
 	for i in range(10):
-		var x := 178.62 + i * 3.89
-		_fixture(&"Checkout", x, 129.4, Vector3(1.13, 1.00, 4.18), PI)
+		var x := checkout_at(i).x
+		_fixture(&"Checkout", x, CHECKOUT_NORTH, Vector3(1.13, 1.00, 4.18), PI)
 		_sign("%02d" % (i + 1), x, 131.6, 0.81, NAVY)
 	for x in [155, 166, 176, 186, 196, 206, 215]:
 		for north in [123.65, 133.12, 144.55, 152.4, 159.8]:
