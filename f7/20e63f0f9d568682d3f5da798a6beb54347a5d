@@ -1,0 +1,239 @@
+data/bayside/authority_mouth.json
+  s_490f69399a09b1::t_e585a931852fdb 1
+gameplay/bayside/escalation.gd
+  s_490f69399a09b1::t_3a3fa92dcb9b6a 143-146,153-157,245-255
+gameplay/bayside/intervention.gd
+  s_490f69399a09b1::t_8979adfcc46eb5 58-63,442-446,452-457,459-462
+gameplay/bayside/player_conflict.gd
+  s_490f69399a09b1::t_09b113802352c9 60-62
+gameplay/bayside/take.gd
+  s_490f69399a09b1::t_19ffbee1055cc4 115-117
+gameplay/cameraman.gd
+  s_490f69399a09b1::t_2f59dd3901e6fe 110-116
+assets/audio/bayside/authority/dynamic_hands_cart_grab_cal.ogg.import
+  s_490f69399a09b1::t_ed8f9f31be58bd 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_grab_clerk.ogg.import
+  s_490f69399a09b1::t_b281129b8e877b 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_grab_guard.ogg.import
+  s_490f69399a09b1::t_c60fd4bf99dcc4 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_grab_leila.ogg.import
+  s_490f69399a09b1::t_d4f2c95ed9fe8a 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_grab_lena.ogg.import
+  s_490f69399a09b1::t_6f3f5a4c33f736 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_grab_manager.ogg.import
+  s_490f69399a09b1::t_e964af57a09c07 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_grab_mara.ogg.import
+  s_490f69399a09b1::t_73f6222c137c77 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_grab_marcos.ogg.import
+  s_490f69399a09b1::t_a69941fcec31dd 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_grab_nina.ogg.import
+  s_490f69399a09b1::t_ef074a9444f064 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_grab_owen.ogg.import
+  s_490f69399a09b1::t_b284d57146317d 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_grab_renee.ogg.import
+  s_490f69399a09b1::t_58fa0058df2867 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_grab_shopper_female.ogg.import
+  s_490f69399a09b1::t_af28e779919602 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_grab_shopper_male.ogg.import
+  s_490f69399a09b1::t_2ea634174d4b3c 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_grab_tariq.ogg.import
+  s_490f69399a09b1::t_f9e0da5e3752b6 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_shove_cal.ogg.import
+  s_490f69399a09b1::t_f04a387107f215 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_shove_clerk.ogg.import
+  s_490f69399a09b1::t_62ac7fc8370cfc 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_shove_guard.ogg.import
+  s_490f69399a09b1::t_874ebb233a0a5e 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_shove_leila.ogg.import
+  s_490f69399a09b1::t_3576ca0e47a50e 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_shove_lena.ogg.import
+  s_490f69399a09b1::t_e4702130f92fad 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_shove_manager.ogg.import
+  s_490f69399a09b1::t_3a8b09f7db93ee 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_shove_mara.ogg.import
+  s_490f69399a09b1::t_cc96295417f5d7 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_shove_marcos.ogg.import
+  s_490f69399a09b1::t_bb9458158a1267 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_shove_nina.ogg.import
+  s_490f69399a09b1::t_ddcff6338472a4 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_shove_owen.ogg.import
+  s_490f69399a09b1::t_d053a696fc50d1 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_shove_renee.ogg.import
+  s_490f69399a09b1::t_d7450398243313 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_shove_shopper_female.ogg.import
+  s_490f69399a09b1::t_eeb71e9be43f51 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_shove_shopper_male.ogg.import
+  s_490f69399a09b1::t_83f55612a8fcbf 1-19
+assets/audio/bayside/authority/dynamic_hands_cart_shove_tariq.ogg.import
+  s_490f69399a09b1::t_68dda91506a1e5 1-19
+assets/audio/bayside/authority/dynamic_hands_grab_cal.ogg.import
+  s_490f69399a09b1::t_df9f63ee1a387e 1-19
+assets/audio/bayside/authority/dynamic_hands_grab_clerk.ogg.import
+  s_490f69399a09b1::t_047fecf88041a4 1-19
+assets/audio/bayside/authority/dynamic_hands_grab_dex.ogg.import
+  s_490f69399a09b1::t_281fd591bc5521 1-19
+assets/audio/bayside/authority/dynamic_hands_grab_guard.ogg.import
+  s_490f69399a09b1::t_7b802d0ed679d7 1-19
+assets/audio/bayside/authority/dynamic_hands_grab_leila.ogg.import
+  s_490f69399a09b1::t_b6aa93a853f2b9 1-19
+assets/audio/bayside/authority/dynamic_hands_grab_lena.ogg.import
+  s_490f69399a09b1::t_f34f6aac77d2b5 1-19
+assets/audio/bayside/authority/dynamic_hands_grab_manager.ogg.import
+  s_490f69399a09b1::t_4f846f7591c4c9 1-19
+assets/audio/bayside/authority/dynamic_hands_grab_mara.ogg.import
+  s_490f69399a09b1::t_1e80bcd436802b 1-19
+assets/audio/bayside/authority/dynamic_hands_grab_marcos.ogg.import
+  s_490f69399a09b1::t_8dce6bfe05a2e4 1-19
+assets/audio/bayside/authority/dynamic_hands_grab_nina.ogg.import
+  s_490f69399a09b1::t_b5d4aa5004dfeb 1-19
+assets/audio/bayside/authority/dynamic_hands_grab_owen.ogg.import
+  s_490f69399a09b1::t_fde6310d0c291c 1-19
+assets/audio/bayside/authority/dynamic_hands_grab_renee.ogg.import
+  s_490f69399a09b1::t_9f8fec2b7f55f7 1-19
+assets/audio/bayside/authority/dynamic_hands_grab_ricky.ogg.import
+  s_490f69399a09b1::t_4800ed0bd8168a 1-19
+assets/audio/bayside/authority/dynamic_hands_grab_shopper_female.ogg.import
+  s_490f69399a09b1::t_421838cdfcf290 1-19
+assets/audio/bayside/authority/dynamic_hands_grab_shopper_male.ogg.import
+  s_490f69399a09b1::t_21e652ecfc7e3d 1-19
+assets/audio/bayside/authority/dynamic_hands_grab_tariq.ogg.import
+  s_490f69399a09b1::t_29c875d9ce72a2 1-19
+assets/audio/bayside/authority/dynamic_hands_item_grab_cal.ogg.import
+  s_490f69399a09b1::t_6687a727df674a 1-19
+assets/audio/bayside/authority/dynamic_hands_item_grab_clerk.ogg.import
+  s_490f69399a09b1::t_671b9433de9ddd 1-19
+assets/audio/bayside/authority/dynamic_hands_item_grab_guard.ogg.import
+  s_490f69399a09b1::t_8f9a539c3e2deb 1-19
+assets/audio/bayside/authority/dynamic_hands_item_grab_leila.ogg.import
+  s_490f69399a09b1::t_35a4025c3da458 1-19
+assets/audio/bayside/authority/dynamic_hands_item_grab_lena.ogg.import
+  s_490f69399a09b1::t_011600ce10d7f6 1-19
+assets/audio/bayside/authority/dynamic_hands_item_grab_manager.ogg.import
+  s_490f69399a09b1::t_fc020a0715e117 1-19
+assets/audio/bayside/authority/dynamic_hands_item_grab_mara.ogg.import
+  s_490f69399a09b1::t_0071f861404786 1-19
+assets/audio/bayside/authority/dynamic_hands_item_grab_marcos.ogg.import
+  s_490f69399a09b1::t_40f2172ee27aba 1-19
+assets/audio/bayside/authority/dynamic_hands_item_grab_nina.ogg.import
+  s_490f69399a09b1::t_d855a803aae0ea 1-19
+assets/audio/bayside/authority/dynamic_hands_item_grab_owen.ogg.import
+  s_490f69399a09b1::t_08e3721e9b13b7 1-19
+assets/audio/bayside/authority/dynamic_hands_item_grab_renee.ogg.import
+  s_490f69399a09b1::t_bc647b1a23aca2 1-19
+assets/audio/bayside/authority/dynamic_hands_item_grab_shopper_female.ogg.import
+  s_490f69399a09b1::t_be7807fa950b04 1-19
+assets/audio/bayside/authority/dynamic_hands_item_grab_shopper_male.ogg.import
+  s_490f69399a09b1::t_7b94230425a549 1-19
+assets/audio/bayside/authority/dynamic_hands_item_grab_tariq.ogg.import
+  s_490f69399a09b1::t_3f8c38a11bfa14 1-19
+assets/audio/bayside/authority/dynamic_hands_item_throw_cal.ogg.import
+  s_490f69399a09b1::t_f6e290f950f0e5 1-19
+assets/audio/bayside/authority/dynamic_hands_item_throw_clerk.ogg.import
+  s_490f69399a09b1::t_dd0a3940cff5be 1-19
+assets/audio/bayside/authority/dynamic_hands_item_throw_guard.ogg.import
+  s_490f69399a09b1::t_337fcbd610c039 1-19
+assets/audio/bayside/authority/dynamic_hands_item_throw_leila.ogg.import
+  s_490f69399a09b1::t_cf016d61bc37a3 1-19
+assets/audio/bayside/authority/dynamic_hands_item_throw_lena.ogg.import
+  s_490f69399a09b1::t_dfdbda045f8792 1-19
+assets/audio/bayside/authority/dynamic_hands_item_throw_manager.ogg.import
+  s_490f69399a09b1::t_29d0d142687683 1-19
+assets/audio/bayside/authority/dynamic_hands_item_throw_mara.ogg.import
+  s_490f69399a09b1::t_62f4c30875d985 1-19
+assets/audio/bayside/authority/dynamic_hands_item_throw_marcos.ogg.import
+  s_490f69399a09b1::t_f8b49e550f9656 1-19
+assets/audio/bayside/authority/dynamic_hands_item_throw_nina.ogg.import
+  s_490f69399a09b1::t_8f66f31480e144 1-19
+assets/audio/bayside/authority/dynamic_hands_item_throw_owen.ogg.import
+  s_490f69399a09b1::t_436cf90cd3e332 1-19
+assets/audio/bayside/authority/dynamic_hands_item_throw_renee.ogg.import
+  s_490f69399a09b1::t_22bb0b7ec79bce 1-19
+assets/audio/bayside/authority/dynamic_hands_item_throw_shopper_female.ogg.import
+  s_490f69399a09b1::t_465db76d71e89c 1-19
+assets/audio/bayside/authority/dynamic_hands_item_throw_shopper_male.ogg.import
+  s_490f69399a09b1::t_a4a0e9e6b85759 1-19
+assets/audio/bayside/authority/dynamic_hands_item_throw_tariq.ogg.import
+  s_490f69399a09b1::t_5628bb94db5517 1-19
+assets/audio/bayside/authority/dynamic_hands_pull_cal.ogg.import
+  s_490f69399a09b1::t_ee70ad774202df 1-19
+assets/audio/bayside/authority/dynamic_hands_pull_clerk.ogg.import
+  s_490f69399a09b1::t_e1d7bab9899808 1-19
+assets/audio/bayside/authority/dynamic_hands_pull_dex.ogg.import
+  s_490f69399a09b1::t_51f7828977fb50 1-19
+assets/audio/bayside/authority/dynamic_hands_pull_guard.ogg.import
+  s_490f69399a09b1::t_32e2f5817196be 1-19
+assets/audio/bayside/authority/dynamic_hands_pull_leila.ogg.import
+  s_490f69399a09b1::t_701c68a346b449 1-19
+assets/audio/bayside/authority/dynamic_hands_pull_lena.ogg.import
+  s_490f69399a09b1::t_b358ba11ce9359 1-19
+assets/audio/bayside/authority/dynamic_hands_pull_manager.ogg.import
+  s_490f69399a09b1::t_92133575b9d07e 1-19
+assets/audio/bayside/authority/dynamic_hands_pull_mara.ogg.import
+  s_490f69399a09b1::t_8f446e299d7a6b 1-19
+assets/audio/bayside/authority/dynamic_hands_pull_marcos.ogg.import
+  s_490f69399a09b1::t_8170ea90c59c2c 1-19
+assets/audio/bayside/authority/dynamic_hands_pull_nina.ogg.import
+  s_490f69399a09b1::t_b8fac7c14c8bcd 1-19
+assets/audio/bayside/authority/dynamic_hands_pull_owen.ogg.import
+  s_490f69399a09b1::t_9f0a18da17cb50 1-19
+assets/audio/bayside/authority/dynamic_hands_pull_renee.ogg.import
+  s_490f69399a09b1::t_f614528297c28c 1-19
+assets/audio/bayside/authority/dynamic_hands_pull_ricky.ogg.import
+  s_490f69399a09b1::t_780ccd42029d35 1-19
+assets/audio/bayside/authority/dynamic_hands_pull_shopper_female.ogg.import
+  s_490f69399a09b1::t_a473e0c156422a 1-19
+assets/audio/bayside/authority/dynamic_hands_pull_shopper_male.ogg.import
+  s_490f69399a09b1::t_a767ab4b1a056f 1-19
+assets/audio/bayside/authority/dynamic_hands_pull_tariq.ogg.import
+  s_490f69399a09b1::t_2b631ef815840b 1-19
+assets/audio/bayside/authority/dynamic_hands_shove_cal.ogg.import
+  s_490f69399a09b1::t_77cf470357bb1e 1-19
+assets/audio/bayside/authority/dynamic_hands_shove_clerk.ogg.import
+  s_490f69399a09b1::t_f03475333e32bf 1-19
+assets/audio/bayside/authority/dynamic_hands_shove_dex.ogg.import
+  s_490f69399a09b1::t_5cbefa85a161ae 1-19
+assets/audio/bayside/authority/dynamic_hands_shove_guard.ogg.import
+  s_490f69399a09b1::t_93abca4caf83f5 1-19
+assets/audio/bayside/authority/dynamic_hands_shove_leila.ogg.import
+  s_490f69399a09b1::t_918a93d16d3c01 1-19
+assets/audio/bayside/authority/dynamic_hands_shove_lena.ogg.import
+  s_490f69399a09b1::t_2330c31ea42e12 1-19
+assets/audio/bayside/authority/dynamic_hands_shove_manager.ogg.import
+  s_490f69399a09b1::t_7c34cb0f20c1c5 1-19
+assets/audio/bayside/authority/dynamic_hands_shove_mara.ogg.import
+  s_490f69399a09b1::t_b64f419e7e085b 1-19
+assets/audio/bayside/authority/dynamic_hands_shove_marcos.ogg.import
+  s_490f69399a09b1::t_482b8168c543fe 1-19
+assets/audio/bayside/authority/dynamic_hands_shove_nina.ogg.import
+  s_490f69399a09b1::t_1ae3db0dd120de 1-19
+assets/audio/bayside/authority/dynamic_hands_shove_owen.ogg.import
+  s_490f69399a09b1::t_a12d092a845b21 1-19
+assets/audio/bayside/authority/dynamic_hands_shove_renee.ogg.import
+  s_490f69399a09b1::t_e4225545f0936f 1-19
+assets/audio/bayside/authority/dynamic_hands_shove_ricky.ogg.import
+  s_490f69399a09b1::t_8cbeb1fcef92b2 1-19
+assets/audio/bayside/authority/dynamic_hands_shove_shopper_female.ogg.import
+  s_490f69399a09b1::t_de19f8b82dbc78 1-19
+assets/audio/bayside/authority/dynamic_hands_shove_shopper_male.ogg.import
+  s_490f69399a09b1::t_aea354f29e6efd 1-19
+assets/audio/bayside/authority/dynamic_hands_shove_tariq.ogg.import
+  s_490f69399a09b1::t_911e619d476c22 1-19
+assets/audio/bayside/authority/dynamic_player_officer_grabbed.ogg.import
+  s_490f69399a09b1::t_cdeda8ce920b50 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f720e63f0f9d568682d3f5da798a6beb54347a5d",
+  "prompts": {},
+  "sessions": {
+    "s_490f69399a09b1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2485f-24c1-7582-ab1b-260c180b5322",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    }
+  }
+}
